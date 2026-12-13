@@ -5026,12 +5026,14 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         function buildSearchQuery(searchTerm) {
             let query = searchTerm.trim();
 
+            const kmQ = query.replace(/"/g, '');
+            const kmPhrase = /\s/.test(kmQ) ? `"${kmQ}"` : kmQ;
             if (currentFilter === 'book') {
-                query = `intitle:${query}`;
+                query = `intitle:${kmPhrase}`;
             } else if (currentFilter === 'author') {
-                query = `inauthor:${query}`;
+                query = `inauthor:${kmPhrase}`;
             } else if (currentFilter === 'publisher') {
-                query = `inpublisher:${query}`;
+                query = `inpublisher:${kmPhrase}`;
             } else if (currentFilter === 'test') {
                 // Test kitabı için daha iyi bir query oluştur
                 // Kullanıcının arama terimi + test kitabı anahtar kelimeleri
@@ -5140,9 +5142,8 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 } else if (filter === 'book') {
                     searchParams = { title: searchTerm, limit: 30 };
                 } else if (filter === 'publisher') {
-                    // Open Library API'de publisher parametresi desteklenmiyor
-                    // Genel arama yapıp sonra yayınevine göre filtreleyeceğiz
-                    searchParams = { q: searchTerm, limit: 50 };
+                    // Open Library 'publisher' parametresini destekliyor
+                    searchParams = { publisher: searchTerm, limit: 40 };
                 } else {
                     // Tümü veya test için genel arama
                     searchParams = { q: searchTerm, limit: 30 };
@@ -7337,6 +7338,56 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 }
             })();
         }
+
+        // ---------- Arama filtreleri: sonuçları gerçekten filtreye göre süz ----------
+        const KM_FILTER_HINTS = {
+            all: 'Kitap, yazar, yayınevi veya ISBN',
+            book: 'Kitap adını yaz (ör. Kürk Mantolu Madonna)',
+            author: 'Yazar adını yaz (ör. Sabahattin Ali)',
+            publisher: 'Yayınevi adını yaz (ör. Can Yayınları)',
+            test: 'Ders veya sınav yaz (ör. TYT Matematik)'
+        };
+        function kmApplyFilter(books, term) {
+            if (!Array.isArray(books) || !term || currentFilter === 'test' || currentFilter === 'all') return books;
+            const q = kmNorm(term);
+            const toks = q.split(' ').filter(w => w.length > 1);
+            if (!toks.length) return books;
+            const has = s => { const n = ' ' + kmNorm(s) + ' '; return toks.every(w => n.includes(w)); };
+            const noAuthor = b => !b.author || /yazar bilgisi yok|bilinmeyen/i.test(b.author);
+            let out;
+            if (currentFilter === 'book') out = books.filter(b => has(b.title));
+            else if (currentFilter === 'author') out = books.filter(b => !noAuthor(b) && has(b.author));
+            else if (currentFilter === 'publisher') out = books.filter(b => !noAuthor(b) && (!b.publisher || has(b.publisher)) && kmNorm(b.title) !== q);
+            else out = books;
+            if (currentOrderBy !== 'relevance') return out;
+            const field = currentFilter === 'book' ? 'title' : currentFilter === 'author' ? 'author' : 'publisher';
+            const score = (b, i) => {
+                const v = kmNorm(b[field] || '');
+                let sc = 0;
+                if (v === q) sc += 3; else if (v.startsWith(q)) sc += 2; else if (v.includes(q)) sc += 1;
+                if (b.thumbnail || (b.fallbackUrls && b.fallbackUrls.length)) sc += 1;
+                if (b.summary && !/özet bilgisi bulunmamaktadır/.test(b.summary)) sc += 0.5;
+                if (b.ratingsCount) sc += Math.min(1, Math.log10(1 + b.ratingsCount) / 3);
+                return sc - i * 0.01;
+            };
+            return out.map((b, i) => [b, score(b, i)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+        }
+        (function () {
+            const ob = buildBooksFromApiResults;
+            buildBooksFromApiResults = function (items, term) {
+                return kmApplyFilter(ob.apply(this, arguments), term);
+            };
+            const sf = setFilter;
+            setFilter = function (filter, btn) {
+                sf.apply(this, arguments);
+                const input = document.getElementById('searchInput');
+                if (input) {
+                    input.placeholder = KM_FILTER_HINTS[filter] || KM_FILTER_HINTS.all;
+                    if (!input.value.trim()) input.focus();
+                }
+            };
+        })();
+
         // Arama kutusuna ISBN yazılırsa Google'a "isbn:" ile sor
         (function () {
             const orig = buildSearchQuery;
