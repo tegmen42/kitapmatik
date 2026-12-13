@@ -1010,6 +1010,11 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public String getBooksKey() {
+            return BuildConfig.BOOKS_API_KEY;
+        }
+
+        @JavascriptInterface
         public void scanIsbn() {
             runOnUiThread(() -> kmScanIsbn());
         }

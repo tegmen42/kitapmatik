@@ -6700,7 +6700,11 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
         // Google Books API anahtarı (opsiyonel). Anahtarsız istekler Google'ın herkesle paylaşılan
         // günlük kotasını kullanır ve sık sık "kota doldu" (429) hatası verir.
-        const GOOGLE_BOOKS_API_KEY = '';
+        // Anahtar koda yazılmaz: uygulamada derleme sırasında local.properties'ten gelir,
+        // web sürümünde /api/books ara sunucusu Vercel ortam değişkenini kullanır.
+        const GOOGLE_BOOKS_API_KEY = (function () {
+            try { return (window.AndroidBridge && AndroidBridge.getBooksKey && AndroidBridge.getBooksKey()) || ''; } catch (e) { return ''; }
+        })();
         // Kota dolunca kullanılan ara sunucu (Vercel /api/books, anahtar sunucuda saklanır, sonuçlar önbelleklenir)
         const KM_PROXY_BASE = 'https://kitapmatik.vercel.app';
 

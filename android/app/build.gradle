@@ -2,6 +2,12 @@ plugins {
     id 'com.android.application'
 }
 
+// Google Books API anahtarı git'e girmez: android/local.properties içindeki BOOKS_API_KEY satırından okunur
+def kmLocalProps = new Properties()
+def kmLocalFile = rootProject.file('local.properties')
+if (kmLocalFile.exists()) { kmLocalFile.withInputStream { kmLocalProps.load(it) } }
+def kmBooksKey = kmLocalProps.getProperty('BOOKS_API_KEY', '')
+
 android {
     namespace 'com.mustafa.KitapMatik'
     compileSdk 36
@@ -12,6 +18,7 @@ android {
         targetSdk 36
         versionCode 16
         versionName "2.3.0"
+        buildConfigField "String", "BOOKS_API_KEY", "\"${kmBooksKey}\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -23,6 +30,10 @@ android {
         }
     }
     
+    buildFeatures {
+        buildConfig true
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
