@@ -929,7 +929,8 @@ public class MainActivity extends AppCompatActivity {
     // ---------- Fiyat karşılaştırma: mağaza sayfalarını telefondan çek ----------
     private final ExecutorService kmFetchPool = Executors.newFixedThreadPool(4);
     private static final String[] KM_FETCH_HOSTS = {
-            "kitapyurdu.com", "dr.com.tr", "bkmkitap.com", "trendyol.com", "hepsiburada.com", "amazon.com.tr"
+            "kitapyurdu.com", "dr.com.tr", "bkmkitap.com", "trendyol.com", "hepsiburada.com", "amazon.com.tr",
+            "bookshop.org", "barnesandnoble.com", "blackwells.co.uk", "thalia.de", "hugendubel.de", "leslibraires.fr", "agapea.com"
     };
 
     private static boolean kmAllowedHost(String host) {

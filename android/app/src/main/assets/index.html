@@ -2031,6 +2031,14 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         .km-empty b { color: var(--km-text); font-size: 1rem; }
         .favorites-modal-content .sponsor-box, .single-book-price-modal .sponsor-box { display: none !important; }
         #ad-placeholder:empty { display: none !important; }
+        /* ---------- 2.5: dil / ülke ---------- */
+        html:not([lang="tr"]) #trendQuote { display: none !important; }
+        .km-region-list { display: flex; flex-direction: column; gap: 8px; }
+        .km-region-list button { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--km-border); background: var(--km-surface);
+            color: var(--km-text); font-size: .95rem; font-weight: 600; text-align: left; cursor: pointer; }
+        .km-region-list button span { font-size: 1.3rem; }
+        .km-region-list button.active { border-color: var(--km-accent); background: rgba(20, 184, 166, .08); }
+        #kmRegionBtn { font-size: 1.15rem !important; }
         .price-modal, .favorites-modal, .badges-modal { z-index: 2100 !important; }
 
 </style>
@@ -2299,6 +2307,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         <a class="km-brand" href="#" onclick="kmGoHome(event)" aria-label="KitapMatik ana sayfa"><span class="km-logo">📚</span><span>KitapMatik</span></a>
         <div class="km-appbar-actions">
             <span id="userTitleBox" class="km-title-chip" title="Ünvanın">🏅 <span id="activeTitle">—</span></span>
+            <button id="kmRegionBtn" class="km-icon-btn" onclick="kmOpenRegion()" aria-label="Ülke ve dil">🌍</button>
             <button class="km-icon-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Tema değiştir" title="Koyu/Açık tema"><span class="icon" id="themeIcon">🌙</span><span id="themeText" class="visually-hidden">Koyu Mod</span></button>
         </div>
     </header>
@@ -2306,7 +2315,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
     <!-- Arama Görünümü -->
     <div id="searchView" class="search-view active">
         <section class="km-hero">
-            <h1 class="km-hero-title">Bugün ne okumak istersin?</h1>
+            <h1 class="km-hero-title" data-i18n="hero">Bugün ne okumak istersin?</h1>
             <div class="search-container">
                 <div class="search-box km-search">
                     <div class="search-input-wrapper">
@@ -2320,21 +2329,21 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 </div>
                 <div class="km-chip-row">
                     <div class="filter-buttons" role="group" aria-label="Arama filtreleri">
-                        <button class="filter-btn active" onclick="setFilter('all', this)" aria-pressed="true" aria-label="Tümü filtresi (seçili)">Tümü</button>
-                        <button class="filter-btn" onclick="setFilter('book', this)" aria-pressed="false" aria-label="Kitap adı filtresi">Kitap Adı</button>
-                        <button class="filter-btn" onclick="setFilter('author', this)" aria-pressed="false" aria-label="Yazar filtresi">Yazar</button>
-                        <button class="filter-btn" onclick="setFilter('publisher', this)" aria-pressed="false" aria-label="Yayınevi filtresi">Yayınevi</button>
-                        <button class="filter-btn" onclick="setFilter('test', this)" aria-pressed="false" aria-label="Test Kitabı filtresi">Test Kitabı</button>
+                        <button class="filter-btn active" onclick="setFilter('all', this)" aria-pressed="true" aria-label="Tümü filtresi (seçili)"><span data-i18n="chip_all">Tümü</span></button>
+                        <button class="filter-btn" onclick="setFilter('book', this)" aria-pressed="false" aria-label="Kitap adı filtresi"><span data-i18n="chip_book">Kitap Adı</span></button>
+                        <button class="filter-btn" onclick="setFilter('author', this)" aria-pressed="false" aria-label="Yazar filtresi"><span data-i18n="chip_author">Yazar</span></button>
+                        <button class="filter-btn" onclick="setFilter('publisher', this)" aria-pressed="false" aria-label="Yayınevi filtresi"><span data-i18n="chip_publisher">Yayınevi</span></button>
+                        <button class="filter-btn" onclick="setFilter('test', this)" aria-pressed="false" aria-label="Test Kitabı filtresi"><span data-i18n="chip_test">Test Kitabı</span></button>
                     </div>
                 </div>
                 <div class="sort-container km-sort">
-                    <label for="sortSelect" class="sort-label">Sırala</label>
+                    <label for="sortSelect" class="sort-label" data-i18n="sort">Sırala</label>
                     <select id="sortSelect" class="sort-select" aria-label="Sıralama seçeneği">
                         <option value="relevance">İlgililik</option>
                         <option value="newest">En Yeni</option>
                         <option value="popular">Popüler</option>
                     </select>
-                    <button class="filter-btn km-trend-btn" id="trend-raft-btn" onclick="kmNav('trend')" aria-pressed="false" aria-label="Trend Rafı">🔥 Trend Rafı</button>
+                    <button class="filter-btn km-trend-btn" id="trend-raft-btn" onclick="kmNav('trend')" aria-pressed="false" aria-label="Trend"><span data-i18n="trend_btn">🔥 Trend Rafı</span></button>
                 </div>
             </div>
         </section>
@@ -2378,7 +2387,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                                                                                                                                     <div id="favoritesModal" class="favorites-modal">
                                                                                                                                         <div class="favorites-modal-content">
                                                                                                                                             <div class="modal-header">
-                                                                                                                                                <h2>⭐ Favorilerim <span id="kmFavCount"></span></h2><button class="km-pm-x" onclick="closeFavoritesModal()" aria-label="Kapat">✕</button>
+                                                                                                                                                <h2><span data-i18n="fav_title">⭐ Favorilerim</span> <span id="kmFavCount"></span></h2><button class="km-pm-x" onclick="closeFavoritesModal()" aria-label="Kapat">✕</button>
                                                                                                                                                     </div>
                                                                                                                                                     <div id="favoritesModalContainer" class="results-container"></div>
                                                                                                                                                     </div>
@@ -2421,7 +2430,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                                                                                                                                                             </div>
 
                                                                                                                                                             <!-- Gizlilik Açıklaması -->
-                                                                                                                                                            <div class="privacy-notice" role="contentinfo" aria-label="Gizlilik açıklaması">
+                                                                                                                                                            <div class="privacy-notice" role="contentinfo" data-i18n-html="privacy">
                                                                                                                                                                 <span class="privacy-notice-icon">🔒</span>
                                                                                                                                                                     <strong>Gizlilik ve Veri Güvenliği:</strong> Uygulama kullanıcı verilerini sunuculara göndermez. Favoriler, tema seçimi ve arama geçmişi yalnızca cihazda yerel olarak saklanır.
                                                                                                                                                                     </div>
@@ -4090,12 +4099,12 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 }
 
                 return `
-                    <div class="book-card" role="listitem" data-book-id="${escapeHtml(bookId)}" aria-label="Kitap: ${escapeHtml(book.title)}, Yazar: ${escapeHtml(book.author)}">
+                    <div class="book-card" role="listitem" data-book-id="${escapeHtml(bookId)}" aria-label="Kitap: ${escapeHtml(book.title)}, ${kmT('author')}: ${escapeHtml(book.author)}">
                         <button class="favorite-btn ${favoriteClass}"
                                 id="${favoriteId}"
                                 onclick="toggleFavorite(${index}, false, event)"
-                                aria-label="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}"
-                                title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
+                                aria-label="${isFav ? kmT('fav_remove') : kmT('fav_add')}"
+                                title="${isFav ? kmT('fav_remove') : kmT('fav_add')}">
                             ${favoriteIcon}
                         </button>
                         ${kmCoverHTML(book, imageId, placeholderId)}
@@ -4386,7 +4395,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             const dunyaTerms = trendingSearchTerms.filter(t => t.lang === '');
             
             // Her periyotta 1 Türk + 1 Dünya terimi seç
-            const turkTerm = turkTerms[periodSeed % turkTerms.length];
+            const turkTerm = kmLang() === 'tr' ? turkTerms[periodSeed % turkTerms.length] : kmLocalTrendTerm(periodSeed, turkTerms[periodSeed % turkTerms.length]);
             const dunyaTerm = dunyaTerms[periodSeed % dunyaTerms.length];
             
             const allBooks = [];
@@ -4417,7 +4426,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             
             try {
                 // Türk edebiyatından kitap çek
-                const turkUrl = `${API_BASE_URL}?q=${encodeURIComponent(turkTerm.query)}&maxResults=20&orderBy=relevance&langRestrict=tr&printType=books`;
+                const turkUrl = `${API_BASE_URL}?q=${encodeURIComponent(turkTerm.query)}&maxResults=20&orderBy=relevance&langRestrict=${kmLang()}&printType=books`;
                 const turkResponse = await kmGoogleFetch(turkUrl);
                 
                 if (turkResponse.ok) {
@@ -4603,19 +4612,19 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     }
 
                     return `
-                    <div class="book-card" role="listitem" data-book-id="${escapeHtml(bookId)}" aria-label="Kitap: ${escapeHtml(book.title)}, Yazar: ${escapeHtml(book.author)}">
+                    <div class="book-card" role="listitem" data-book-id="${escapeHtml(bookId)}" aria-label="Kitap: ${escapeHtml(book.title)}, ${kmT('author')}: ${escapeHtml(book.author)}">
                         <button class="favorite-btn ${favoriteClass}"
                                 id="${favoriteId}"
                                 onclick="toggleFavorite(${index}, false, event)"
-                                aria-label="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}"
-                                title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
+                                aria-label="${isFav ? kmT('fav_remove') : kmT('fav_add')}"
+                                title="${isFav ? kmT('fav_remove') : kmT('fav_add')}">
                             ${favoriteIcon}
                         </button>
                         ${kmCoverHTML(book, imageId, placeholderId)}
                         <div class="book-info">
                             <div class="book-title">${escapeHtml(book.title)}</div>
-                            <div class="book-author">Yazar: ${escapeHtml(book.author)}</div>
-                            <div class="book-year">Basım Yılı: ${escapeHtml(book.year)}${book.publisher ? ` • Yayınevi: ${escapeHtml(book.publisher)}` : ''}</div>
+                            <div class="book-author">${kmT('author')}: ${escapeHtml(book.author)}</div>
+                            <div class="book-year">${kmT('year')}: ${escapeHtml(book.year)}${book.publisher ? ` • ${kmT('publisher')}: ${escapeHtml(book.publisher)}` : ''}</div>
                             <div class="book-summary">${escapeHtml(book.summary)}</div>
                             ${createPurchaseLinksHTML(links, book.title, countryCode)}
                         </div>
@@ -4627,11 +4636,11 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
                 // Periyot bilgisini al (Sabah/Akşam)
                 const hour = new Date().getHours();
-                const periodText = hour < 12 ? '☀️ Sabah Seçkisi' : '🌙 Akşam Seçkisi';
+                const periodText = hour < 12 ? kmT('trend_morning') : kmT('trend_evening');
 
                 // Trend başlığı ve kitapları results-trend'e yaz
                 const trendHeader = `<div style="background: var(--card-bg, rgba(255, 255, 255, 0.1)); backdrop-filter: blur(10px); border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-                    <h2 style="color: var(--text-primary, white); font-size: 1.5em; margin-bottom: 10px; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🔥 Trend Rafı — ${periodText}</h2>
+                    <h2 style="color: var(--text-primary, white); font-size: 1.5em; margin-bottom: 10px; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">${kmT('trend_title')} — ${periodText}</h2>
                     <div id="trendQuote" style="color: var(--text-primary, white); font-size: 1.1em; font-style: italic; text-align: center; margin-bottom: 20px; padding: 15px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; text-shadow: 0 1px 3px rgba(0,0,0,0.3);">
                         <div style="margin-bottom: 8px;">📚</div>
                         <div id="trendQuoteText">${trendData.quote || 'Günün sözü yükleniyor...'}</div>
@@ -4652,7 +4661,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             if (resultsRandom) resultsRandom.style.display = 'none';
             if (resultsTrend) {
                 resultsTrend.style.display = 'block';
-                resultsTrend.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-primary, white);"><div style="font-size: 2em; margin-bottom: 15px;">🔄</div><div>Popüler kitaplar yükleniyor...</div></div>';
+                resultsTrend.innerHTML = `<div style="text-align: center; padding: 40px; color: var(--text-primary, white);"><div style="font-size: 2em; margin-bottom: 15px;">🔄</div><div>${kmT('trend_loading')}</div></div>`;
             }
 
             // Trend Rafı bölümünü göster
@@ -5095,7 +5104,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             
             // Yayınevi araması için langRestrict'i kaldır (daha fazla sonuç için)
             const useLangRestrict = currentFilter !== 'publisher';
-            const langParam = useLangRestrict ? '&langRestrict=tr' : '';
+            const langParam = useLangRestrict ? '&langRestrict=' + kmLang() : '';
             
             let url = `${API_BASE_URL}?q=${encodeURIComponent(query)}&maxResults=${maxApiResults}&startIndex=${startIndex}${langParam}&orderBy=${orderBy}`;
 
@@ -5548,7 +5557,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
             if (!searchTerm) {
                 if (resultsNormal) {
-                    resultsNormal.innerHTML = '<div class="no-results" role="status" aria-live="polite">Lütfen arama terimi girin.</div>';
+                    resultsNormal.innerHTML = `<div class="no-results" role="status" aria-live="polite">${kmT('no_term')}</div>`;
                 }
                 isSearching = false; // Flag'i sıfırla
                 return;
@@ -5563,7 +5572,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 isSearching = false; // Flag'i sıfırla
                 if (searchBtn) {
                     searchBtn.disabled = false;
-                    searchBtn.textContent = 'Ara';
+                    searchBtn.textContent = kmT('btn_search');
                     searchBtn.setAttribute('aria-label', 'Ara');
                 }
                 return;
@@ -5573,7 +5582,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             isSearching = true;
             if (searchBtn) {
                 searchBtn.disabled = true;
-                searchBtn.textContent = 'Aranıyor...';
+                searchBtn.textContent = kmT('searching');
                 searchBtn.setAttribute('aria-label', 'Arama yapılıyor, lütfen bekleyin');
             }
             if (window.AndroidBridge && typeof AndroidBridge.onSearchTriggered === 'function') {
@@ -5593,7 +5602,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             const randomOtherQuote = otherQuotes[Math.floor(Math.random() * otherQuotes.length)];
             const selectedQuote = ataturkQuote;
             if (resultsNormal) {
-                resultsNormal.innerHTML = '<div class="loading" role="status" aria-live="polite">Aranıyor... — <span style="opacity: 0.75; font-size: 0.9em; font-style: italic; margin-left: 4px;">"' + selectedQuote + '"</span></div>';
+                resultsNormal.innerHTML = kmLang() === 'tr' ? ('<div class="loading" role="status" aria-live="polite">Aranıyor... — <span style="opacity: 0.75; font-size: 0.9em; font-style: italic; margin-left: 4px;">"' + selectedQuote + '"</span></div>') : `<div class="loading" role="status" aria-live="polite">${kmT('searching')}</div>`;
             }
 
             // Arama geçmişine ekle
@@ -5631,7 +5640,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     currentBooks = [];
                     if (resultsNormal) {
                         const safeTerm = escapeHtml(searchTerm);
-                        resultsNormal.innerHTML = `<div class="no-results" role="status" aria-live="polite">"${safeTerm}" için sonuç bulunamadı.<br><small>Farklı anahtar kelimeler veya filtreler denemeyi düşünebilirsiniz.</small></div>`;
+                        resultsNormal.innerHTML = `<div class="no-results" role="status" aria-live="polite">${kmT('no_results', { q: safeTerm })}<br><small>${kmT('no_results_hint')}</small></div>`;
                     }
                     return;
                 }
@@ -5642,14 +5651,14 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             } catch (error) {
                 console.error('Hata:', error);
                 if (resultsNormal) {
-                    resultsNormal.innerHTML = '<div class="no-results" role="status" aria-live="polite">Bir hata oluştu. Lütfen tekrar deneyin.<br><small>' + escapeHtml(error.message) + '</small></div>';
+                    resultsNormal.innerHTML = `<div class="no-results" role="status" aria-live="polite">${kmT('error')}<br><small>${escapeHtml(error.message)}</small></div>`;
                 }
             } finally {
                 // Arama bitti: flag'i false yap ve butonu tekrar aktif et
                 isSearching = false;
                 if (searchBtn) {
                     searchBtn.disabled = false;
-                    searchBtn.textContent = 'Ara';
+                    searchBtn.textContent = kmT('btn_search');
                     searchBtn.setAttribute('aria-label', 'Ara');
                 }
             }
@@ -6033,7 +6042,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
                 // Mağazalarda popüler olup olmadığını kontrol et
                 const isPopular = book.isPopularInStores || false;
-                const popularBadge = isPopular ? '<span class="popular-badge" title="Mağazalarda popüler">🔥 Popüler</span>' : '';
+                const popularBadge = isPopular ? `<span class="popular-badge">${kmT('popular')}</span>` : '';
 
                 // BookId'yi güvenli bir şekilde encode et
                 const safeBookId = bookId.replace(/'/g, "\\'");
@@ -6042,12 +6051,12 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 const favoriteSmallClass = isFavoritesView ? 'favorite-small' : '';
 
                 return `
-                <div class="book-card ${isPopular ? 'popular-book' : ''} ${favoriteSmallClass}" role="listitem" data-book-id="${escapeHtml(bookId)}" aria-label="Kitap: ${escapeHtml(book.title)}, Yazar: ${escapeHtml(book.author)}">
+                <div class="book-card ${isPopular ? 'popular-book' : ''} ${favoriteSmallClass}" role="listitem" data-book-id="${escapeHtml(bookId)}" aria-label="Kitap: ${escapeHtml(book.title)}, ${kmT('author')}: ${escapeHtml(book.author)}">
                     <button class="favorite-btn ${favoriteClass}"
                             id="${favoriteId}"
                             onclick="toggleFavorite(${index}, ${isFavoritesView}, event)"
-                            aria-label="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}"
-                            title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
+                            aria-label="${isFav ? kmT('fav_remove') : kmT('fav_add')}"
+                            title="${isFav ? kmT('fav_remove') : kmT('fav_add')}">
                         ${favoriteIcon}
                     </button>
                     ${kmCoverHTML(book, imageId, placeholderId)}
@@ -6056,8 +6065,8 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                             ${escapeHtml(book.title)}
                             ${popularBadge}
                         </div>
-                        <div class="book-author">Yazar: ${escapeHtml(book.author)}</div>
-                        <div class="book-year">Basım Yılı: ${escapeHtml(book.year)}${book.publisher ? ` • Yayınevi: ${escapeHtml(book.publisher)}` : ''}</div>
+                        <div class="book-author">${kmT('author')}: ${escapeHtml(book.author)}</div>
+                        <div class="book-year">${kmT('year')}: ${escapeHtml(book.year)}${book.publisher ? ` • ${kmT('publisher')}: ${escapeHtml(book.publisher)}` : ''}</div>
                         <div class="book-summary">${escapeHtml(book.summary)}</div>
                         ${createPurchaseLinksHTML(links, book.title, countryCode)}
                     </div>
@@ -6266,7 +6275,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 const favoriteClass = isFav ? 'active' : '';
                 const favoriteIcon = isFav ? '⭐' : '☆';
                 const isPopular = book.isPopularInStores || false;
-                const popularBadge = isPopular ? '<span class="popular-badge" title="Mağazalarda popüler">🔥 Popüler</span>' : '';
+                const popularBadge = isPopular ? `<span class="popular-badge">${kmT('popular')}</span>` : '';
 
                 let coverImage = '';
                 const placeholderId = `placeholder-modal-${index}`;
@@ -6292,7 +6301,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     <button class="favorite-btn ${favoriteClass}"
                             id="${favoriteId}"
                             onclick="toggleFavorite(${index}, false, event)"
-                            title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
+                            title="${isFav ? kmT('fav_remove') : kmT('fav_add')}">
                         ${favoriteIcon}
                     </button>
                     ${kmCoverHTML(book, imageId, placeholderId)}
@@ -6301,8 +6310,8 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                             ${escapeHtml(book.title)}
                             ${popularBadge}
                         </div>
-                        <div class="book-author">Yazar: ${escapeHtml(book.author)}</div>
-                        <div class="book-year">Basım Yılı: ${escapeHtml(book.year)}</div>
+                        <div class="book-author">${kmT('author')}: ${escapeHtml(book.author)}</div>
+                        <div class="book-year">${kmT('year')}: ${escapeHtml(book.year)}</div>
                         <div class="book-summary">${escapeHtml(book.summary)}</div>
 
                         ${createPurchaseLinksHTML(links, book.title, countryCode)}
@@ -6729,6 +6738,232 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         }
 
     
+
+        // =====================================================================
+        // KitapMatik 2.5 — çok dil ve ülkeye göre mağazalar
+        // =====================================================================
+        const KM_LOCALES = {
+            TR: { lang: 'tr', label: 'Türkiye · Türkçe', flag: '🇹🇷', cur: 'TRY', intl: 'tr-TR' },
+            US: { lang: 'en', label: 'United States · English', flag: '🇺🇸', cur: 'USD', intl: 'en-US' },
+            UK: { lang: 'en', label: 'United Kingdom · English', flag: '🇬🇧', cur: 'GBP', intl: 'en-GB' },
+            DE: { lang: 'de', label: 'Deutschland · Deutsch', flag: '🇩🇪', cur: 'EUR', intl: 'de-DE' },
+            FR: { lang: 'fr', label: 'France · Français', flag: '🇫🇷', cur: 'EUR', intl: 'fr-FR' },
+            ES: { lang: 'es', label: 'España · Español', flag: '🇪🇸', cur: 'EUR', intl: 'es-ES' }
+        };
+        function kmDetectRegion() {
+            try { const s = localStorage.getItem('kmRegion'); if (s && KM_LOCALES[s]) return s; } catch (e) {}
+            const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'tr']).map(l => String(l));
+            for (const l of langs) {
+                const [lg, rg] = l.split(/[-_]/).map(x => (x || '').toLowerCase());
+                if (lg === 'tr') return 'TR';
+                if (lg === 'de') return 'DE';
+                if (lg === 'fr') return 'FR';
+                if (lg === 'es') return 'ES';
+                if (lg === 'en') return (rg === 'gb' || rg === 'uk' || rg === 'ie') ? 'UK' : 'US';
+            }
+            return 'TR';
+        }
+        const KM_REGION = kmDetectRegion();
+        const KM_LOC = KM_LOCALES[KM_REGION];
+        function kmLang() { return KM_LOC.lang; }
+        document.documentElement.lang = KM_LOC.lang;
+        document.documentElement.setAttribute('data-region', KM_REGION);
+
+        const KM_I18N = {
+            tr: {
+                hero: 'Bugün ne okumak istersin?', btn_search: 'Ara', searching: 'Aranıyor...',
+                ph_all: 'Kitap, yazar, yayınevi veya ISBN', ph_book: 'Kitap adını yaz (ör. Kürk Mantolu Madonna)', ph_author: 'Yazar adını yaz (ör. Sabahattin Ali)',
+                ph_publisher: 'Yayınevi adını yaz (ör. Can Yayınları)', ph_test: 'Ders veya sınav yaz (ör. TYT Matematik)',
+                chip_all: 'Tümü', chip_book: 'Kitap Adı', chip_author: 'Yazar', chip_publisher: 'Yayınevi', chip_test: 'Test Kitabı',
+                sort: 'Sırala', sort_relevance: 'İlgililik', sort_newest: 'En Yeni', sort_popular: 'Popüler', trend_btn: '🔥 Trend Rafı',
+                nav_search: 'Ara', nav_trend: 'Trend', nav_fav: 'Favoriler', nav_badges: 'Rozetler', nav_blog: 'Blog',
+                author: 'Yazar', year: 'Basım Yılı', publisher: 'Yayınevi', cta: '🛒 Mağazalarda Bak', popular: '🔥 Popüler',
+                fav_add: 'Favorilere ekle', fav_remove: 'Favorilerden çıkar',
+                no_term: 'Lütfen arama terimi girin.', no_results: '"{q}" için sonuç bulunamadı.', no_results_hint: 'Farklı anahtar kelimeler veya filtreler deneyebilirsin.',
+                error: 'Bir hata oluştu. Lütfen tekrar deneyin.', trend_loading: 'Popüler kitaplar yükleniyor...',
+                trend_title: '🔥 Trend Rafı', trend_morning: '☀️ Sabah Seçkisi', trend_evening: '🌙 Akşam Seçkisi',
+                pm_title: '💰 Fiyat Karşılaştırma', pm_scan: 'Mağazalar taranıyor…', pm_best: 'En uygun fiyat <b>{store}</b>\'da: <b>{price}</b>',
+                pm_none: 'Fiyatlar okunamadı. Mağazalara dokunarak arayabilirsin.', pm_row: 'aranıyor…', pm_go: 'Mağazaya git ›',
+                pm_fail: 'Fiyat okunamadı — mağazada ara', pm_timeout: 'Mağaza yanıt vermedi — mağazada ara', pm_link: 'Bu mağazada ara', pm_best_tag: 'En uygun',
+                pm_hint: 'Fiyatlar mağaza sitelerinden anlık okunur; kargo ve sepet indirimleri değişebilir. Satın almadan önce mağazada kontrol edin.',
+                scan_title: '📷 ISBN Oku', scan_msg: 'Kitabın arka kapağındaki barkodu çerçeveye getir.', scan_ph: 'veya ISBN\'i yaz (978…)',
+                scan_invalid: 'Geçerli bir ISBN girin (10 veya 13 hane).', scan_unsupported: 'Bu tarayıcı kamerayla barkod okumayı desteklemiyor. ISBN numarasını yazabilirsin.',
+                scan_nocam: 'Kameraya erişilemedi. ISBN numarasını yazabilirsin.', not_isbn: 'Bu barkod bir kitap ISBN\'i değil: {v}', scan_btn: 'Barkod ile ISBN oku',
+                badges_title: '🏅 Rozetlerim', st_search: 'arama', st_badge: 'rozet', st_title: 'ünvan', badge_next: 'Sıradaki: <b>{b}</b> — {n} arama kaldı',
+                badge_all: 'Tüm rozetleri kazandın! 🎉', b_using: 'Kullanılıyor', b_owned: 'Kazanıldı', b_new: 'Yeni!', b_need: '{n} arama', b_claim: 'Rozeti al', b_set: 'Ünvan yap',
+                badge_names: ['Kitap Meraklısı', 'Kitap Kurdu', 'Okuma Ustası', 'Kitap Yolcusu', 'Kitap Kâşifi', 'Kitap Profesörü'],
+                fav_title: '⭐ Favorilerim', fav_empty: 'Henüz favorin yok', fav_empty_hint: 'Kitap kartlarındaki ☆ işaretine dokunarak favorilerine ekleyebilirsin.',
+                privacy: '<strong>Gizlilik:</strong> Favoriler, tema ve arama geçmişi yalnızca cihazında saklanır.',
+                region_title: '🌍 Ülke ve dil', region_hint: 'Mağazalar, fiyatlar ve kitap sonuçları seçtiğin ülkeye göre gelir.', close: 'Kapat'
+            },
+            en: {
+                hero: 'What would you like to read today?', btn_search: 'Search', searching: 'Searching...',
+                ph_all: 'Title, author, publisher or ISBN', ph_book: 'Enter a title (e.g. Pride and Prejudice)', ph_author: 'Enter an author (e.g. Jane Austen)',
+                ph_publisher: 'Enter a publisher (e.g. Penguin)', ph_test: '',
+                chip_all: 'All', chip_book: 'Title', chip_author: 'Author', chip_publisher: 'Publisher', chip_test: '',
+                sort: 'Sort', sort_relevance: 'Relevance', sort_newest: 'Newest', sort_popular: 'Popular', trend_btn: '🔥 Trending',
+                nav_search: 'Search', nav_trend: 'Trending', nav_fav: 'Favorites', nav_badges: 'Badges', nav_blog: 'Blog',
+                author: 'Author', year: 'Published', publisher: 'Publisher', cta: '🛒 Compare prices', popular: '🔥 Popular',
+                fav_add: 'Add to favorites', fav_remove: 'Remove from favorites',
+                no_term: 'Please enter a search term.', no_results: 'No results for "{q}".', no_results_hint: 'Try different keywords or filters.',
+                error: 'Something went wrong. Please try again.', trend_loading: 'Loading popular books...',
+                trend_title: '🔥 Trending', trend_morning: '☀️ Morning picks', trend_evening: '🌙 Evening picks',
+                pm_title: '💰 Price comparison', pm_scan: 'Checking stores…', pm_best: 'Best price at <b>{store}</b>: <b>{price}</b>',
+                pm_none: 'Prices could not be read. Tap a store to search there.', pm_row: 'searching…', pm_go: 'Go to store ›',
+                pm_fail: 'Price unavailable — search in store', pm_timeout: 'Store did not respond — search in store', pm_link: 'Search in this store', pm_best_tag: 'Best',
+                pm_hint: 'Prices are read live from store websites; shipping and basket discounts may vary. Check in the store before buying.',
+                scan_title: '📷 Scan ISBN', scan_msg: 'Point the camera at the barcode on the back cover.', scan_ph: 'or type the ISBN (978…)',
+                scan_invalid: 'Enter a valid ISBN (10 or 13 digits).', scan_unsupported: 'This browser cannot scan barcodes. You can type the ISBN.',
+                scan_nocam: 'Camera not available. You can type the ISBN.', not_isbn: 'This barcode is not a book ISBN: {v}', scan_btn: 'Scan ISBN barcode',
+                badges_title: '🏅 My badges', st_search: 'searches', st_badge: 'badges', st_title: 'title', badge_next: 'Next: <b>{b}</b> — {n} searches to go',
+                badge_all: 'You have earned every badge! 🎉', b_using: 'In use', b_owned: 'Earned', b_new: 'New!', b_need: '{n} searches', b_claim: 'Claim', b_set: 'Use as title',
+                badge_names: ['Book Curious', 'Bookworm', 'Reading Master', 'Book Traveller', 'Book Explorer', 'Book Professor'],
+                fav_title: '⭐ My favorites', fav_empty: 'No favorites yet', fav_empty_hint: 'Tap the ☆ on a book card to add it to your favorites.',
+                privacy: '<strong>Privacy:</strong> Favorites, theme and search history are stored only on your device.',
+                region_title: '🌍 Country & language', region_hint: 'Stores, prices and book results follow the country you choose.', close: 'Close'
+            },
+            de: {
+                hero: 'Was möchtest du heute lesen?', btn_search: 'Suchen', searching: 'Suche...',
+                ph_all: 'Titel, Autor, Verlag oder ISBN', ph_book: 'Buchtitel eingeben (z. B. Der Steppenwolf)', ph_author: 'Autor eingeben (z. B. Hermann Hesse)',
+                ph_publisher: 'Verlag eingeben (z. B. Suhrkamp)', ph_test: '',
+                chip_all: 'Alle', chip_book: 'Titel', chip_author: 'Autor', chip_publisher: 'Verlag', chip_test: '',
+                sort: 'Sortieren', sort_relevance: 'Relevanz', sort_newest: 'Neueste', sort_popular: 'Beliebt', trend_btn: '🔥 Trends',
+                nav_search: 'Suche', nav_trend: 'Trends', nav_fav: 'Favoriten', nav_badges: 'Abzeichen', nav_blog: 'Blog',
+                author: 'Autor', year: 'Erschienen', publisher: 'Verlag', cta: '🛒 Preise vergleichen', popular: '🔥 Beliebt',
+                fav_add: 'Zu Favoriten hinzufügen', fav_remove: 'Aus Favoriten entfernen',
+                no_term: 'Bitte einen Suchbegriff eingeben.', no_results: 'Keine Ergebnisse für „{q}“.', no_results_hint: 'Versuche andere Suchbegriffe oder Filter.',
+                error: 'Ein Fehler ist aufgetreten. Bitte erneut versuchen.', trend_loading: 'Beliebte Bücher werden geladen...',
+                trend_title: '🔥 Trends', trend_morning: '☀️ Morgenauswahl', trend_evening: '🌙 Abendauswahl',
+                pm_title: '💰 Preisvergleich', pm_scan: 'Shops werden geprüft…', pm_best: 'Günstigster Preis bei <b>{store}</b>: <b>{price}</b>',
+                pm_none: 'Preise konnten nicht gelesen werden. Tippe auf einen Shop, um dort zu suchen.', pm_row: 'sucht…', pm_go: 'Zum Shop ›',
+                pm_fail: 'Preis nicht verfügbar — im Shop suchen', pm_timeout: 'Shop antwortet nicht — im Shop suchen', pm_link: 'In diesem Shop suchen', pm_best_tag: 'Günstigster',
+                pm_hint: 'Preise werden live von den Shop-Websites gelesen; Versand und Rabatte können abweichen. Vor dem Kauf im Shop prüfen.',
+                scan_title: '📷 ISBN scannen', scan_msg: 'Richte die Kamera auf den Barcode auf der Rückseite.', scan_ph: 'oder ISBN eingeben (978…)',
+                scan_invalid: 'Bitte eine gültige ISBN eingeben (10 oder 13 Ziffern).', scan_unsupported: 'Dieser Browser kann keine Barcodes lesen. Du kannst die ISBN eingeben.',
+                scan_nocam: 'Kamera nicht verfügbar. Du kannst die ISBN eingeben.', not_isbn: 'Dieser Barcode ist keine Buch-ISBN: {v}', scan_btn: 'ISBN-Barcode scannen',
+                badges_title: '🏅 Meine Abzeichen', st_search: 'Suchen', st_badge: 'Abzeichen', st_title: 'Titel', badge_next: 'Nächstes: <b>{b}</b> — noch {n} Suchen',
+                badge_all: 'Du hast alle Abzeichen! 🎉', b_using: 'Aktiv', b_owned: 'Erhalten', b_new: 'Neu!', b_need: '{n} Suchen', b_claim: 'Abholen', b_set: 'Als Titel',
+                badge_names: ['Bücherfan', 'Bücherwurm', 'Lesemeister', 'Bücherreisender', 'Bücherentdecker', 'Bücherprofessor'],
+                fav_title: '⭐ Meine Favoriten', fav_empty: 'Noch keine Favoriten', fav_empty_hint: 'Tippe auf ☆ bei einem Buch, um es zu speichern.',
+                privacy: '<strong>Datenschutz:</strong> Favoriten, Design und Suchverlauf werden nur auf deinem Gerät gespeichert.',
+                region_title: '🌍 Land & Sprache', region_hint: 'Shops, Preise und Ergebnisse richten sich nach dem gewählten Land.', close: 'Schließen'
+            },
+            fr: {
+                hero: 'Que veux-tu lire aujourd\'hui ?', btn_search: 'Chercher', searching: 'Recherche...',
+                ph_all: 'Titre, auteur, éditeur ou ISBN', ph_book: 'Saisis un titre (ex. L\'Étranger)', ph_author: 'Saisis un auteur (ex. Albert Camus)',
+                ph_publisher: 'Saisis un éditeur (ex. Gallimard)', ph_test: '',
+                chip_all: 'Tout', chip_book: 'Titre', chip_author: 'Auteur', chip_publisher: 'Éditeur', chip_test: '',
+                sort: 'Trier', sort_relevance: 'Pertinence', sort_newest: 'Plus récents', sort_popular: 'Populaires', trend_btn: '🔥 Tendances',
+                nav_search: 'Recherche', nav_trend: 'Tendances', nav_fav: 'Favoris', nav_badges: 'Badges', nav_blog: 'Blog',
+                author: 'Auteur', year: 'Parution', publisher: 'Éditeur', cta: '🛒 Comparer les prix', popular: '🔥 Populaire',
+                fav_add: 'Ajouter aux favoris', fav_remove: 'Retirer des favoris',
+                no_term: 'Saisis un terme de recherche.', no_results: 'Aucun résultat pour « {q} ».', no_results_hint: 'Essaie d\'autres mots-clés ou filtres.',
+                error: 'Une erreur est survenue. Réessaie.', trend_loading: 'Chargement des livres populaires...',
+                trend_title: '🔥 Tendances', trend_morning: '☀️ Sélection du matin', trend_evening: '🌙 Sélection du soir',
+                pm_title: '💰 Comparaison des prix', pm_scan: 'Vérification des librairies…', pm_best: 'Meilleur prix chez <b>{store}</b> : <b>{price}</b>',
+                pm_none: 'Prix illisibles. Touche une librairie pour y chercher.', pm_row: 'recherche…', pm_go: 'Voir la boutique ›',
+                pm_fail: 'Prix indisponible — chercher en boutique', pm_timeout: 'La boutique ne répond pas — chercher en boutique', pm_link: 'Chercher dans cette boutique', pm_best_tag: 'Meilleur',
+                pm_hint: 'Les prix sont lus en direct sur les sites ; livraison et remises peuvent varier. Vérifie en boutique avant d\'acheter.',
+                scan_title: '📷 Scanner l\'ISBN', scan_msg: 'Vise le code-barres au dos du livre.', scan_ph: 'ou saisis l\'ISBN (978…)',
+                scan_invalid: 'Saisis un ISBN valide (10 ou 13 chiffres).', scan_unsupported: 'Ce navigateur ne lit pas les codes-barres. Tu peux saisir l\'ISBN.',
+                scan_nocam: 'Caméra indisponible. Tu peux saisir l\'ISBN.', not_isbn: 'Ce code-barres n\'est pas un ISBN : {v}', scan_btn: 'Scanner un code-barres ISBN',
+                badges_title: '🏅 Mes badges', st_search: 'recherches', st_badge: 'badges', st_title: 'titre', badge_next: 'Prochain : <b>{b}</b> — encore {n} recherches',
+                badge_all: 'Tu as gagné tous les badges ! 🎉', b_using: 'Actif', b_owned: 'Obtenu', b_new: 'Nouveau !', b_need: '{n} recherches', b_claim: 'Récupérer', b_set: 'En titre',
+                badge_names: ['Curieux de livres', 'Rat de bibliothèque', 'Maître lecteur', 'Voyageur des livres', 'Explorateur', 'Professeur des livres'],
+                fav_title: '⭐ Mes favoris', fav_empty: 'Aucun favori', fav_empty_hint: 'Touche ☆ sur un livre pour l\'ajouter à tes favoris.',
+                privacy: '<strong>Confidentialité :</strong> favoris, thème et historique restent uniquement sur ton appareil.',
+                region_title: '🌍 Pays et langue', region_hint: 'Les librairies, prix et résultats suivent le pays choisi.', close: 'Fermer'
+            },
+            es: {
+                hero: '¿Qué te apetece leer hoy?', btn_search: 'Buscar', searching: 'Buscando...',
+                ph_all: 'Título, autor, editorial o ISBN', ph_book: 'Escribe un título (p. ej. Cien años de soledad)', ph_author: 'Escribe un autor (p. ej. Gabriel García Márquez)',
+                ph_publisher: 'Escribe una editorial (p. ej. Anagrama)', ph_test: '',
+                chip_all: 'Todo', chip_book: 'Título', chip_author: 'Autor', chip_publisher: 'Editorial', chip_test: '',
+                sort: 'Ordenar', sort_relevance: 'Relevancia', sort_newest: 'Más recientes', sort_popular: 'Populares', trend_btn: '🔥 Tendencias',
+                nav_search: 'Buscar', nav_trend: 'Tendencias', nav_fav: 'Favoritos', nav_badges: 'Insignias', nav_blog: 'Blog',
+                author: 'Autor', year: 'Publicación', publisher: 'Editorial', cta: '🛒 Comparar precios', popular: '🔥 Popular',
+                fav_add: 'Añadir a favoritos', fav_remove: 'Quitar de favoritos',
+                no_term: 'Escribe un término de búsqueda.', no_results: 'Sin resultados para «{q}».', no_results_hint: 'Prueba otras palabras o filtros.',
+                error: 'Algo salió mal. Inténtalo de nuevo.', trend_loading: 'Cargando libros populares...',
+                trend_title: '🔥 Tendencias', trend_morning: '☀️ Selección de la mañana', trend_evening: '🌙 Selección de la noche',
+                pm_title: '💰 Comparación de precios', pm_scan: 'Consultando librerías…', pm_best: 'Mejor precio en <b>{store}</b>: <b>{price}</b>',
+                pm_none: 'No se pudieron leer los precios. Toca una tienda para buscar allí.', pm_row: 'buscando…', pm_go: 'Ir a la tienda ›',
+                pm_fail: 'Precio no disponible — buscar en la tienda', pm_timeout: 'La tienda no respondió — buscar en la tienda', pm_link: 'Buscar en esta tienda', pm_best_tag: 'Mejor',
+                pm_hint: 'Los precios se leen en directo de las webs; el envío y los descuentos pueden variar. Compruébalo en la tienda antes de comprar.',
+                scan_title: '📷 Escanear ISBN', scan_msg: 'Apunta la cámara al código de barras de la contraportada.', scan_ph: 'o escribe el ISBN (978…)',
+                scan_invalid: 'Escribe un ISBN válido (10 o 13 dígitos).', scan_unsupported: 'Este navegador no lee códigos de barras. Puedes escribir el ISBN.',
+                scan_nocam: 'Cámara no disponible. Puedes escribir el ISBN.', not_isbn: 'Este código no es un ISBN de libro: {v}', scan_btn: 'Escanear código ISBN',
+                badges_title: '🏅 Mis insignias', st_search: 'búsquedas', st_badge: 'insignias', st_title: 'título', badge_next: 'Siguiente: <b>{b}</b> — faltan {n} búsquedas',
+                badge_all: '¡Has ganado todas las insignias! 🎉', b_using: 'En uso', b_owned: 'Ganada', b_new: '¡Nueva!', b_need: '{n} búsquedas', b_claim: 'Reclamar', b_set: 'Usar como título',
+                badge_names: ['Curioso lector', 'Ratón de biblioteca', 'Maestro lector', 'Viajero de libros', 'Explorador', 'Profesor de libros'],
+                fav_title: '⭐ Mis favoritos', fav_empty: 'Aún no tienes favoritos', fav_empty_hint: 'Toca ☆ en un libro para guardarlo en favoritos.',
+                privacy: '<strong>Privacidad:</strong> favoritos, tema e historial se guardan solo en tu dispositivo.',
+                region_title: '🌍 País e idioma', region_hint: 'Las tiendas, precios y resultados dependen del país elegido.', close: 'Cerrar'
+            }
+        };
+        function kmT(key, vars) {
+            const d = KM_I18N[kmLang()] || KM_I18N.tr;
+            let s = d[key] !== undefined ? d[key] : (KM_I18N.tr[key] !== undefined ? KM_I18N.tr[key] : key);
+            if (vars && typeof s === 'string') Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+            return s;
+        }
+        function kmFormatMoney(v, cur) {
+            const c = cur || KM_LOC.cur;
+            try { return new Intl.NumberFormat(KM_LOC.intl, { style: 'currency', currency: c }).format(v); }
+            catch (e) { return v.toFixed(2) + ' ' + c; }
+        }
+        // Dil sayfaya uygula
+        function kmApplyI18n() {
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = kmT(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = kmT(el.dataset.i18nHtml); });
+            const input = document.getElementById('searchInput');
+            if (input) input.placeholder = kmT('ph_' + (typeof currentFilter !== 'undefined' ? currentFilter : 'all')) || kmT('ph_all');
+            const sb = document.getElementById('searchBtn'); if (sb && !sb.disabled) sb.textContent = kmT('btn_search');
+            const ss = document.getElementById('sortSelect');
+            if (ss) [...ss.options].forEach(o => { o.textContent = kmT('sort_' + o.value); });
+            const scan = document.querySelector('.km-scan-btn'); if (scan) scan.setAttribute('aria-label', kmT('scan_btn'));
+            const rb = document.getElementById('kmRegionBtn'); if (rb) rb.textContent = KM_LOC.flag;
+            if (kmLang() !== 'tr') {
+                document.querySelectorAll('.km-chip-row .filter-btn').forEach(b => { if ((b.getAttribute('onclick') || '').includes("'test'")) b.remove(); });
+            }
+        }
+        // Ülke / dil seçici
+        function kmOpenRegion() {
+            document.querySelectorAll('.km-region-overlay').forEach(o => o.remove());
+            const ov = document.createElement('div');
+            ov.className = 'km-scan-overlay km-region-overlay';
+            ov.innerHTML = `<div class="km-scan-box"><div class="km-pm-head"><h3>${kmT('region_title')}</h3><button class="km-pm-x" aria-label="${kmT('close')}">✕</button></div>
+                <p class="price-hint">${kmT('region_hint')}</p>
+                <div class="km-region-list">${Object.entries(KM_LOCALES).map(([k, v]) => `<button type="button" data-r="${k}" class="${k === KM_REGION ? 'active' : ''}"><span>${v.flag}</span>${v.label}</button>`).join('')}</div></div>`;
+            document.body.appendChild(ov);
+            ov.querySelector('.km-pm-x').onclick = () => ov.remove();
+            ov.onclick = e => { if (e.target === ov) ov.remove(); };
+            ov.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+                try { localStorage.setItem('kmRegion', b.dataset.r); localStorage.removeItem('trendData_v2'); } catch (e) {}
+                location.reload();
+            });
+        }
+        // Yerelleştirilmiş Trend Rafı terimleri (Türkiye dışı)
+        const KM_TREND_LOCAL = {
+            en: ['subject:fiction inauthor:"kazuo ishiguro"', 'subject:fiction inauthor:"jane austen"', 'subject:fiction inauthor:"george orwell"', 'subject:fiction inauthor:"toni morrison"', 'subject:fiction inauthor:"margaret atwood"', 'subject:fiction inauthor:"john steinbeck"'],
+            de: ['subject:fiction inauthor:"hermann hesse"', 'subject:fiction inauthor:"thomas mann"', 'subject:fiction inauthor:"daniel kehlmann"', 'subject:fiction inauthor:"juli zeh"', 'subject:fiction inauthor:"stefan zweig"', 'subject:fiction inauthor:"patrick süskind"'],
+            fr: ['subject:fiction inauthor:"albert camus"', 'subject:fiction inauthor:"victor hugo"', 'subject:fiction inauthor:"annie ernaux"', 'subject:fiction inauthor:"guillaume musso"', 'subject:fiction inauthor:"marguerite duras"', 'subject:fiction inauthor:"antoine de saint-exupéry"'],
+            es: ['subject:fiction inauthor:"gabriel garcía márquez"', 'subject:fiction inauthor:"carlos ruiz zafón"', 'subject:fiction inauthor:"isabel allende"', 'subject:fiction inauthor:"miguel de cervantes"', 'subject:fiction inauthor:"arturo pérez-reverte"', 'subject:fiction inauthor:"mario vargas llosa"']
+        };
+        function kmLocalTrendTerm(seed, fallback) {
+            const list = KM_TREND_LOCAL[kmLang()];
+            if (!list) return fallback;
+            return { query: list[seed % list.length], lang: kmLang(), category: kmT('trend_title') };
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            kmApplyI18n();
+            if (kmLang() !== 'tr') {
+                // Türkçe günlük söz ve Türkçe blog yalnızca Türkiye için
+                const q = document.getElementById('quoteBox'); if (q) q.remove();
+                document.querySelectorAll('.km-bottom-nav [data-nav="blog"]').forEach(el => el.remove());
+            }
+        });
+
         // =====================================================================
         // KitapMatik 2.2 — veri kaynakları, kapaklar ve yeni arayüz yardımcıları
         // =====================================================================
@@ -6911,12 +7146,12 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
         // ---------- Kart butonu: tek "Mağazalarda Bak" ----------
         function createPurchaseLinksHTML(links, bookTitle) {
-            return `<div class="purchase-links km-cta-row"><button type="button" class="km-store-cta" data-book-title="${escapeHtml(bookTitle || '')}" onclick="kmOpenStores(this)">🛒 Mağazalarda Bak</button></div>`;
+            return `<div class="purchase-links km-cta-row"><button type="button" class="km-store-cta" data-book-title="${escapeHtml(bookTitle || '')}" onclick="kmOpenStores(this)">${kmT('cta')}</button></div>`;
         }
         function kmOpenStores(btn) {
             const card = btn.closest('.book-card');
             const authorText = card ? (card.querySelector('.book-author')?.textContent || '') : '';
-            btn.setAttribute('data-book-author', authorText.replace(/^\s*Yazar:\s*/i, '').trim());
+            btn.setAttribute('data-book-author', authorText.replace(/^[^:]{1,15}:\s*/, '').trim());
             handlePriceCompareClick(btn);
         }
 
@@ -7064,10 +7299,11 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 if (Array.isArray(n)) { n.forEach(visit); return; }
                 const types = [].concat(n['@type'] || []);
                 if (types.includes('ItemList')) (n.itemListElement || []).forEach(e => visit(e.item || e));
-                if (types.includes('Product') || types.includes('Book')) {
+                if (types.includes('ProductGroup') && Array.isArray(n.hasVariant)) n.hasVariant.forEach(v => visit(Object.assign({ '@type': 'Product', name: v.name || n.name, url: v.url || n.url }, v)));
+                if ((types.includes('Product') || types.includes('Book')) && !/EBook|Audiobook|Audio/i.test(String(n.bookFormat || ''))) {
                     const off = [].concat(n.offers || [])[0] || {};
                     const price = kmParseDotPrice(off.price || off.lowPrice);
-                    if (price) out.push({ title: n.name || '', price, url: kmAbs(off.url || n.url || '', base), isbn: n.isbn || n.gtin13 || '', pub: (n.publisher && n.publisher.name) || '' });
+                    if (price) out.push({ title: kmDecode(n.name || ''), price, cur: off.priceCurrency || undefined, url: kmAbs(off.url || n.url || '', base), isbn: n.isbn || n.gtin13 || '', pub: (n.publisher && n.publisher.name) || '' });
                 }
                 if (n['@graph']) visit(n['@graph']);
             };
@@ -7076,7 +7312,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         }
 
         // ---------- Mağaza ayrıştırıcıları ----------
-        const KM_STORES = [
+        const KM_STORES_TR = [
             { key: 'kitapyurdu', name: 'Kitapyurdu', icon: '📙', color: '#f7941d', isbn: true,
               url: q => `https://www.kitapyurdu.com/index.php?route=product/search&filter_name=${encodeURIComponent(q)}`,
               parse: (html, base) => {
@@ -7156,6 +7392,196 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
               } }
         ];
 
+
+        // ---------- Para birimi ve genel ayrıştırıcılar ----------
+        function kmParseMoney(txt, fmt) {
+            if (txt == null) return null;
+            if (typeof txt === 'number') return txt > 0 ? txt : null;
+            const s = String(txt).replace(/&nbsp;|&euro;| | /g, ' ');
+            const m = s.match(/\d[\d.,\s]*\d|\d/);
+            if (!m) return null;
+            let n = m[0].replace(/\s/g, '');
+            if (fmt === 'dot') n = n.replace(/,/g, '');
+            else n = n.replace(/\./g, '').replace(',', '.');
+            const v = parseFloat(n);
+            return v > 0 ? v : null;
+        }
+        function kmCurOf(txt, fallback) {
+            const t = String(txt || '');
+            if (/\$|USD/.test(t)) return 'USD';
+            if (/£|GBP/.test(t)) return 'GBP';
+            if (/€|EUR|&euro;/.test(t)) return 'EUR';
+            if (/TL|₺|TRY/.test(t)) return 'TRY';
+            return fallback;
+        }
+        function kmDecode(s) { const t = document.createElement('textarea'); t.innerHTML = String(s || ''); return t.value; }
+        function kmMinMoneyIn(el, fmt, fallbackCur) {
+            let best = null, cur = fallbackCur;
+            [el, ...el.querySelectorAll('*')].forEach(n => {
+                if (n.children.length > 3) return;
+                const cls = (n.className && n.className.baseVal !== undefined ? n.className.baseVal : n.className) || '';
+                if (/old|delete|strike|line-through|discount-rate|before|kupon|coupon|rrp|uvp|list-price|was-price/i.test(cls) || n.closest('del, s, strike')) return;
+                // Üstü çizili (eski) fiyatları metinden çıkar
+                const cl = n.cloneNode(true);
+                cl.querySelectorAll('del, s, strike, [class*="old"], [class*="rrp"]').forEach(x => x.remove());
+                const t = cl.textContent || '';
+                if (!/(TL|₺|€|£|\$|EUR|USD|GBP)/.test(t) || t.length > 40) return;
+                const v = kmParseMoney(t, fmt);
+                if (v && v > 0.5 && (best === null || v < best)) { best = v; cur = kmCurOf(t, fallbackCur); }
+            });
+            return best ? { price: best, cur } : null;
+        }
+        // Ürün bağlantısı + fiyatı aynı kartta olan sayfalar için genel ayrıştırıcı
+        function kmGenericCards(html, base, hrefRe, fmt, fallbackCur) {
+            const d = kmDoc(html); const seen = new Set(); const out = [];
+            const keyOf = h => { try { return new URL(h, base).href.split('#')[0]; } catch (e) { return h; } };
+            d.querySelectorAll('a[href]').forEach(a => {
+                const href = a.getAttribute('href');
+                if (!hrefRe.test(href)) return;
+                const abs = keyOf(href);
+                if (seen.has(abs)) return;
+                let c = a, found = null;
+                for (let i = 0; i < 7 && c; i++) {
+                    c = c.parentElement; if (!c) break;
+                    const links = new Set([...c.querySelectorAll('a[href]')].filter(x => hrefRe.test(x.getAttribute('href'))).map(x => keyOf(x.getAttribute('href'))));
+                    if (links.size > 1) break;
+                    const mp = kmMinMoneyIn(c, fmt, fallbackCur);
+                    if (mp) { found = { c, mp }; break; }
+                }
+                if (!found) return;
+                seen.add(abs);
+                let title = (a.textContent.trim() || (a.querySelector('img') || {}).alt || a.getAttribute('title') || '').replace(/\s+/g, ' ').replace(/\s*book cover$/i, '');
+                if (!title) { const h = found.c.querySelector('h2,h3,h4,[class*=title]'); title = h ? h.textContent.trim() : ''; }
+                const ean = (abs.match(/[?&]ean=(\d{13})/) || abs.match(/(97[89]\d{10})/) || [])[1] || '';
+                out.push({ title, price: found.mp.price, cur: found.mp.cur, url: abs, isbn: ean });
+            });
+            return out;
+        }
+
+        // ---------- Ülkelere göre mağazalar ----------
+        const KM_STORES_INTL = {
+            US: [
+                { key: 'bookshop', name: 'Bookshop.org', icon: '📚', color: '#6b3fa0', isbn: true, money: 'dot', cur: 'USD',
+                  url: q => `https://bookshop.org/search?keywords=${encodeURIComponent(q)}`,
+                  parse: (h, b) => kmGenericCards(h, b, /\/p\/books\//, 'dot', 'USD') },
+                { key: 'bn', name: 'Barnes & Noble', icon: '📗', color: '#2a5934', isbn: true, isbnOnly: true, money: 'dot', cur: 'USD',
+                  url: q => `https://www.barnesandnoble.com/s/${encodeURIComponent(q)}`,
+                  parse: (h, b) => kmLdProducts(h, b).map(x => Object.assign(x, { cur: 'USD' })) },
+                { key: 'amazon', name: 'Amazon', icon: '📦', color: '#232f3e', linkOnly: true,
+                  url: q => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&i=stripbooks` }
+            ],
+            UK: [
+                { key: 'blackwells', name: "Blackwell's", icon: '📘', color: '#1d3557', isbn: true, money: 'dot', cur: 'GBP',
+                  url: q => `https://blackwells.co.uk/bookshop/search?keyword=${encodeURIComponent(q)}`,
+                  parse: (h, b) => {
+                      const d = kmDoc(h); const out = [];
+                      d.querySelectorAll('[data-product-isbn][data-product-price]').forEach(btn => {
+                          const li = btn.closest('li, article, .product-info') || d;
+                          const a = li.querySelector('a.product-name, a[href*="/bookshop/product/"]');
+                          const price = parseFloat(btn.getAttribute('data-product-price'));
+                          if (price > 0) out.push({ title: btn.getAttribute('data-product-name') || '', price, cur: btn.getAttribute('data-currency') || 'GBP',
+                              url: a ? kmAbs(a.getAttribute('href'), b) : `https://blackwells.co.uk/bookshop/product/${btn.getAttribute('data-product-isbn')}`,
+                              isbn: btn.getAttribute('data-product-isbn'), pub: btn.getAttribute('data-product-publisher') || '' });
+                      });
+                      return out;
+                  } },
+                { key: 'waterstones', name: 'Waterstones', icon: '📕', color: '#111111', linkOnly: true,
+                  url: q => `https://www.waterstones.com/books/search/term/${encodeURIComponent(q).replace(/%20/g, '+')}` },
+                { key: 'amazon', name: 'Amazon UK', icon: '📦', color: '#232f3e', linkOnly: true,
+                  url: q => `https://www.amazon.co.uk/s?k=${encodeURIComponent(q)}&i=stripbooks` }
+            ],
+            DE: [
+                { key: 'thalia', name: 'Thalia', icon: '📙', color: '#0b6e4f', isbn: false, money: 'comma', cur: 'EUR',
+                  url: q => `https://www.thalia.de/suche?sq=${encodeURIComponent(q)}`,
+                  parse: (h, b) => {
+                      const d = kmDoc(h); const out = [];
+                      d.querySelectorAll('.tm-produktliste__eintrag').forEach(e => {
+                          const fmtTxt = (e.querySelector('.tm-artikeldetails__formatbezeichnung') || {}).textContent || '';
+                          if (/ebook|hörbuch|audio|hörspiel|download/i.test(fmtTxt)) return;
+                          const t = e.querySelector('.tm-artikeldetails__titel'); const a = e.querySelector('a.tm-produkt-link, a[href*="artikeldetails"]');
+                          const p = e.querySelector('.tm-preis-wrapper__preis');
+                          const price = p ? kmParseMoney(p.textContent, 'comma') : null;
+                          if (t && a && price) out.push({ title: t.textContent.trim(), price, cur: 'EUR', url: kmAbs(a.getAttribute('href'), b),
+                              pub: ((e.querySelector('.tm-artikeldetails__autor') || {}).textContent || '') + ' ' + fmtTxt });
+                      });
+                      return out;
+                  } },
+                { key: 'hugendubel', name: 'Hugendubel', icon: '📘', color: '#c8102e', isbn: false, money: 'comma', cur: 'EUR',
+                  url: q => `https://www.hugendubel.de/de/search?q=${encodeURIComponent(q)}`,
+                  parse: (h, b) => {
+                      const d = kmDoc(h); const out = [];
+                      d.querySelectorAll('.search-item.article-item').forEach(e => {
+                          const a = e.querySelector('a.title') || e.querySelector('a[href*="produkt-details"]');
+                          if (!a) return;
+                          const href = a.getAttribute('href') || '';
+                          if (/\/(ebook|hoerbuch|hörbuch|audio)/i.test(href)) return;
+                          // Kartın kendi fiyatı (diğer baskıların "ab ..." fiyatları değil)
+                          const pe = e.querySelector('.item-price .price-current, .item-price .price-default, .item-price .price');
+                          const price = pe ? kmParseMoney(pe.textContent, 'comma') : null;
+                          if (price) out.push({ title: (a.textContent || a.getAttribute('title') || '').trim(), price, cur: 'EUR', url: kmAbs(href, b) });
+                      });
+                      return out.length ? out : kmLdProducts(h, b);
+                  } },
+                { key: 'amazon', name: 'Amazon.de', icon: '📦', color: '#232f3e', linkOnly: true,
+                  url: q => `https://www.amazon.de/s?k=${encodeURIComponent(q)}&i=stripbooks` }
+            ],
+            FR: [
+                { key: 'leslibraires', name: 'Les Libraires', icon: '📗', color: '#7a1f2b', isbn: true, isbnOnly: true, money: 'comma', cur: 'EUR',
+                  url: q => `https://www.leslibraires.fr/recherche/?q=${encodeURIComponent(q)}`,
+                  parse: (h, b) => {
+                      const d = kmDoc(h); const out = [];
+                      const title = ((d.querySelector('h1') || {}).textContent || '').trim();
+                      let best = null;
+                      d.querySelectorAll('.card-shop').forEach(c => {
+                          if (/occasion/i.test(c.textContent)) return;
+                          const mp = kmMinMoneyIn(c, 'comma', 'EUR');
+                          if (mp && (best === null || mp.price < best)) best = mp.price;
+                      });
+                      if (title && best) out.push({ title, price: best, cur: 'EUR', url: b });
+                      return out;
+                  } },
+                { key: 'fnac', name: 'Fnac', icon: '📕', color: '#e1a925', linkOnly: true,
+                  url: q => `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${encodeURIComponent(q)}` },
+                { key: 'amazon', name: 'Amazon.fr', icon: '📦', color: '#232f3e', linkOnly: true,
+                  url: q => `https://www.amazon.fr/s?k=${encodeURIComponent(q)}&i=stripbooks` }
+            ],
+            ES: [
+                { key: 'agapea', name: 'Agapea', icon: '📘', color: '#0055a5', isbn: true, money: 'comma', cur: 'EUR',
+                  url: q => `https://www.agapea.com/buscar/buscador.php?texto=${encodeURIComponent(q)}`,
+                  parse: (h, b) => {
+                      const d = kmDoc(h); const out = [];
+                      d.querySelectorAll('li.resumen-mini').forEach(e => {
+                          const a = e.querySelector('h4 a'); const mp = kmMinMoneyIn(e.querySelector('.precio') || e, 'comma', 'EUR');
+                          if (a && mp) out.push({ title: kmDecode(a.getAttribute('title') || a.textContent).trim(), price: mp.price, cur: 'EUR', url: kmAbs(a.getAttribute('href'), b),
+                              isbn: ((a.getAttribute('href') || '').match(/(97[89]\d{10})/) || [])[1] || '' });
+                      });
+                      return out.length ? out : kmLdProducts(h, b).map(x => Object.assign(x, { title: kmDecode(x.title), cur: 'EUR' }));
+                  } },
+                { key: 'casadellibro', name: 'Casa del Libro', icon: '📕', color: '#00704a', linkOnly: true,
+                  url: q => `https://www.casadellibro.com/busqueda-generica?busqueda=${encodeURIComponent(q)}` },
+                { key: 'amazon', name: 'Amazon.es', icon: '📦', color: '#232f3e', linkOnly: true,
+                  url: q => `https://www.amazon.es/s?k=${encodeURIComponent(q)}&i=stripbooks` }
+            ]
+        };
+
+        // Türkiye dışı için yedek Trend listesi (internet/API yoksa)
+        const KM_TREND_BACKUP = {
+            en: [['Pride and Prejudice', 'Jane Austen', '1813'], ['Nineteen Eighty-Four', 'George Orwell', '1949'], ['To Kill a Mockingbird', 'Harper Lee', '1960'], ['The Great Gatsby', 'F. Scott Fitzgerald', '1925'], ['Brave New World', 'Aldous Huxley', '1932'], ['Never Let Me Go', 'Kazuo Ishiguro', '2005']],
+            de: [['Der Steppenwolf', 'Hermann Hesse', '1927'], ['Die Verwandlung', 'Franz Kafka', '1915'], ['Das Parfum', 'Patrick Süskind', '1985'], ['Siddhartha', 'Hermann Hesse', '1922'], ['Im Westen nichts Neues', 'Erich Maria Remarque', '1929'], ['Die Vermessung der Welt', 'Daniel Kehlmann', '2005']],
+            fr: [["L'Étranger", 'Albert Camus', '1942'], ['Le Petit Prince', 'Antoine de Saint-Exupéry', '1943'], ['Les Misérables', 'Victor Hugo', '1862'], ['Madame Bovary', 'Gustave Flaubert', '1857'], ['La Peste', 'Albert Camus', '1947'], ['Bonjour tristesse', 'Françoise Sagan', '1954']],
+            es: [['Cien años de soledad', 'Gabriel García Márquez', '1967'], ['Don Quijote de la Mancha', 'Miguel de Cervantes', '1605'], ['La sombra del viento', 'Carlos Ruiz Zafón', '2001'], ['La casa de los espíritus', 'Isabel Allende', '1982'], ['Pedro Páramo', 'Juan Rulfo', '1955'], ['Rayuela', 'Julio Cortázar', '1963']]
+        };
+        (function () {
+            const ob = getBackupTrendBooks;
+            getBackupTrendBooks = function () {
+                const list = KM_TREND_BACKUP[kmLang()];
+                if (!list) return ob.apply(this, arguments);
+                return list.slice().sort(() => Math.random() - 0.5).slice(0, 5)
+                    .map(([title, author, year]) => ({ title, author, year, summary: '', thumbnail: null, isbn: null }));
+            };
+        })();
+        const KM_STORES = KM_REGION === 'TR' ? KM_STORES_TR : (KM_STORES_INTL[KM_REGION] || KM_STORES_TR);
+
         // Bulunan ürünlerden kitaba en çok benzeyeni seç
         function kmBestMatch(items, book, usedIsbn) {
             if (!items || !items.length) return null;
@@ -7176,6 +7602,10 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 const pubN = kmNorm(book.publisher || '');
                 if (pubN && pubN.length > 2 && (' ' + kmNorm(it.pub || '') + n).includes(pubN.split(' ')[0])) score += 0.2;
                 if (!wantSet && /( set | seti | kitap seti | \d+ kitap )/.test(n)) score -= 0.5;
+                if (/( study guide | summary | analysis | sparknotes | cliffsnotes | lekture | lektureschlussel | interpretation | materialien | fiche de lecture | resume | guia de lectura | ebook | e book | horbuch | audiobook )/.test(n) && !/(guide|ozet|summary)/.test(kmNorm(book.title))) score -= 0.6;
+                const known = new Set(tTokens.concat(aTokens, ['the', 'a', 'an', 'and', 'of', 'der', 'die', 'das', 'und', 'von', 'le', 'la', 'les', 'de', 'des', 'et', 'el', 'los', 'las', 'y', 've', 'ile', 'by', 'roman', 'novel', 'novela', 'paperback', 'hardcover', 'taschenbuch', 'poche', 'bolsillo', 'kitap']));
+                const extra = kmNorm(it.title).split(' ').filter(w => w.length > 2 && !known.has(w)).length;
+                score -= Math.min(0.3, extra * 0.04);
                 score -= idx * 0.01;
                 if (usedIsbn && idx === 0) score += 0.3; // ISBN aramasında ilk sonuç büyük olasılıkla aynı kitap
                 if (score >= 0.6 && (!best || score > best.score + 0.05 || (Math.abs(score - best.score) <= 0.05 && it.price < best.price))) best = Object.assign({ score }, it);
@@ -7185,12 +7615,14 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
         const kmPriceCache = {};
         async function kmFetchStorePrice(store, book) {
+            if (store.linkOnly) return { ok: false, linkOnly: true };
             const isbn = kmValidIsbn(book.isbn13) || kmValidIsbn(book.isbn) || kmValidIsbn(book.isbn10);
+            if (store.isbnOnly && !isbn) return { ok: false, linkOnly: true };
             const author = String(book.author || '').split(',')[0].replace(/yazar bilgisi yok|bilinmeyen/gi, '').trim();
             const titleQ = (String(book.title || '').split(':')[0] + ' ' + author).trim();
             const queries = [];
             if (isbn && store.isbn) queries.push({ q: isbn, isbn });
-            if (titleQ && !/^\d{10,13}$/.test(titleQ)) queries.push({ q: titleQ, isbn: null });
+            if (titleQ && !store.isbnOnly && !/^\d{10,13}$/.test(titleQ)) queries.push({ q: titleQ, isbn: null });
             if (!queries.length && isbn) queries.push({ q: isbn, isbn });
             for (const qq of queries) {
                 const url = store.url(qq.q);
@@ -7199,7 +7631,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 let items = [];
                 try { items = store.parse(res.text, url) || []; } catch (e) { items = []; }
                 const best = kmBestMatch(items, book, qq.isbn);
-                if (best) return { ok: true, price: best.price, url: best.url || url, title: best.title };
+                if (best) return { ok: true, price: best.price, cur: best.cur || store.cur || 'TRY', url: best.url || url, title: best.title };
             }
             return { ok: false };
         }
@@ -7220,21 +7652,21 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             modal.innerHTML = `
                 <div class="price-content">
                     <div class="km-pm-head">
-                        <h3>💰 Fiyat Karşılaştırma</h3>
+                        <h3>${kmT('pm_title')}</h3>
                         <button class="km-pm-x" aria-label="Kapat">✕</button>
                     </div>
                     <div class="price-book-title">${escapeHtml(book.title || '')}</div>
                     ${book.author && !/yazar bilgisi yok/i.test(book.author) ? `<div class="price-book-author">${escapeHtml(book.author)}</div>` : ''}
-                    <div class="km-pm-status" role="status">Mağazalar taranıyor…</div>
+                    <div class="km-pm-status" role="status">${kmT('pm_scan')}</div>
                     <div class="price-store-list">
                         ${KM_STORES.map(st => `
                             <button type="button" class="price-store-btn km-loading" data-store="${st.key}" style="--store-color:${st.color}">
                                 <span class="price-store-icon">${st.icon}</span>
-                                <span class="price-store-main"><span class="price-store-name">${escapeHtml(st.name)}</span><span class="price-store-sub">aranıyor…</span></span>
+                                <span class="price-store-main"><span class="price-store-name">${escapeHtml(st.name)}</span><span class="price-store-sub">${st.linkOnly ? kmT('pm_link') : kmT('pm_row')}</span></span>
                                 <span class="price-store-go"><span class="km-spin"></span></span>
                             </button>`).join('')}
                     </div>
-                    <p class="price-hint">Fiyatlar mağaza sitelerinden anlık okunur; kargo ve sepet indirimleri değişebilir. Satın almadan önce mağazada kontrol edin.</p>
+                    <p class="price-hint">${kmT('pm_hint')}</p>
                 </div>`;
             document.body.appendChild(modal);
             const close = () => modal.remove();
@@ -7246,7 +7678,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             KM_STORES.forEach(st => {
                 rowOf(st.key).addEventListener('click', () => {
                     const r = results[st.key];
-                    openStoreLink(r && r.ok ? r.url : (searchLinks[st.key] || st.url(String(book.title || ''))));
+                    openStoreLink(r && r.ok ? r.url : ((KM_REGION === 'TR' && searchLinks[st.key]) || st.url(kmValidIsbn(book.isbn13) || kmValidIsbn(book.isbn) || (String(book.title || '').split(':')[0] + ' ' + String(book.author || '').split(',')[0].replace(/yazar bilgisi yok/i, '')).trim())));
                 });
             });
             const cacheKey = kmNorm((book.isbn || '') + '|' + book.title + '|' + book.author);
@@ -7263,23 +7695,23 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     const go = row.querySelector('.price-store-go');
                     if (r.ok) {
                         sub.textContent = r.title || '';
-                        go.innerHTML = `<b class="km-price">${kmFormatTL(r.price)}</b>${r.price === min && found.length > 1 ? '<i class="km-best">En uygun</i>' : ''}`;
+                        go.innerHTML = `<b class="km-price">${kmFormatMoney(r.price, r.cur)}</b>${r.price === min && found.length > 1 ? `<i class="km-best">${kmT('pm_best_tag')}</i>` : ''}`;
                         row.classList.toggle('km-best-row', r.price === min && found.length > 1);
                         row.style.order = String(Math.round(r.price * 100));
                     } else {
-                        sub.textContent = r.timeout ? 'Mağaza yanıt vermedi — mağazada ara' : 'Fiyat okunamadı — mağazada ara';
-                        go.innerHTML = 'Mağazaya git ›';
+                        sub.textContent = r.linkOnly ? kmT('pm_link') : (r.timeout ? kmT('pm_timeout') : kmT('pm_fail'));
+                        go.innerHTML = kmT('pm_go');
                         row.style.order = '99999999';
                     }
                 });
                 const done = Object.keys(results).length;
                 const st = modal.querySelector('.km-pm-status');
-                if (done < KM_STORES.length) st.textContent = `Mağazalar taranıyor… (${done}/${KM_STORES.length})`;
+                if (done < KM_STORES.length) st.textContent = `${kmT('pm_scan')} (${done}/${KM_STORES.length})`;
                 else if (found.length) {
                     const best = found.sort((a, b) => a[1].price - b[1].price)[0];
                     const nm = KM_STORES.find(s => s.key === best[0]).name;
-                    st.innerHTML = `En uygun fiyat <b>${escapeHtml(nm)}</b>'da: <b>${kmFormatTL(best[1].price)}</b>`;
-                } else st.textContent = 'Fiyatlar okunamadı. Mağazalara dokunarak arayabilirsin.';
+                    st.innerHTML = kmT('pm_best', { store: escapeHtml(nm), price: kmFormatMoney(best[1].price, best[1].cur) });
+                } else st.textContent = kmT('pm_none');
             };
 
             if (cached) { Object.assign(results, cached); paint(); return; }
@@ -7305,7 +7737,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         window.kmOnIsbnScanned = function (value, err) {
             const isbn = kmValidIsbn(value);
             if (isbn) { kmSearchIsbn(isbn); return; }
-            if (value) kmToast('Bu barkod bir kitap ISBN\'i değil: ' + value);
+            if (value) kmToast(kmT('not_isbn', { v: value }));
             else if (err && err !== 'cancel') kmOpenWebScanner();
         };
         function kmToast(msg) {
@@ -7334,10 +7766,10 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             ov.className = 'km-scan-overlay';
             ov.innerHTML = `
                 <div class="km-scan-box">
-                    <div class="km-pm-head"><h3>📷 ISBN Oku</h3><button class="km-pm-x" aria-label="Kapat">✕</button></div>
+                    <div class="km-pm-head"><h3>${kmT('scan_title')}</h3><button class="km-pm-x" aria-label="${kmT('close')}">✕</button></div>
                     <div class="km-scan-video-wrap"><video playsinline muted></video><div class="km-scan-line"></div></div>
-                    <p class="price-hint km-scan-msg">Kitabın arka kapağındaki barkodu çerçeveye getir.</p>
-                    <form class="km-scan-form"><input inputmode="numeric" maxlength="17" placeholder="veya ISBN'i yaz (978…)" aria-label="ISBN"><button type="submit">Ara</button></form>
+                    <p class="price-hint km-scan-msg">${kmT('scan_msg')}</p>
+                    <form class="km-scan-form"><input inputmode="numeric" maxlength="17" placeholder="${kmT('scan_ph')}" aria-label="ISBN"><button type="submit">${kmT('btn_search')}</button></form>
                 </div>`;
             document.body.appendChild(ov);
             let stream = null, stop = false;
@@ -7347,14 +7779,14 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             ov.querySelector('form').onsubmit = e => {
                 e.preventDefault();
                 const v = kmValidIsbn(ov.querySelector('input').value);
-                if (!v) { ov.querySelector('.km-scan-msg').textContent = 'Geçerli bir ISBN girin (10 veya 13 hane).'; return; }
+                if (!v) { ov.querySelector('.km-scan-msg').textContent = kmT('scan_invalid'); return; }
                 close(); kmSearchIsbn(v);
             };
             const video = ov.querySelector('video');
             const wrap = ov.querySelector('.km-scan-video-wrap');
             if (!('BarcodeDetector' in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 wrap.style.display = 'none';
-                ov.querySelector('.km-scan-msg').textContent = 'Bu tarayıcı kamerayla barkod okumayı desteklemiyor. ISBN numarasını yazabilirsin.';
+                ov.querySelector('.km-scan-msg').textContent = kmT('scan_unsupported');
                 return;
             }
             (async () => {
@@ -7370,7 +7802,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     }
                 } catch (e) {
                     wrap.style.display = 'none';
-                    ov.querySelector('.km-scan-msg').textContent = 'Kameraya erişilemedi. ISBN numarasını yazabilirsin.';
+                    ov.querySelector('.km-scan-msg').textContent = kmT('scan_nocam');
                 }
             })();
         }
@@ -7418,7 +7850,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 sf.apply(this, arguments);
                 const input = document.getElementById('searchInput');
                 if (input) {
-                    input.placeholder = KM_FILTER_HINTS[filter] || KM_FILTER_HINTS.all;
+                    input.placeholder = kmT('ph_' + filter) || kmT('ph_all');
                     if (!input.value.trim()) input.focus();
                 }
             };
@@ -7500,7 +7932,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 return;
             }
             isSearching = true;
-            if (btn) { btn.disabled = true; btn.textContent = 'Aranıyor...'; }
+            if (btn) { btn.disabled = true; btn.textContent = kmT('searching'); }
             rn.innerHTML = '<div class="loading" role="status">Güncel test kitapları mağazalardan getiriliyor…</div>';
             try { addToSearchHistory(term); hideSearchHistory(); } catch (e) {}
             localStorage.setItem('searchCount', Number(localStorage.getItem('searchCount') || 0) + 1);
@@ -7559,7 +7991,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 rn.innerHTML = '<div class="no-results" role="status">Test kitapları getirilemedi. İnternet bağlantını kontrol edip tekrar dene.</div>';
             } finally {
                 isSearching = false;
-                if (btn) { btn.disabled = false; btn.textContent = 'Ara'; }
+                if (btn) { btn.disabled = false; btn.textContent = kmT('btn_search'); }
             }
         }
         (function () {
@@ -7570,6 +8002,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             };
         })();
 
+        function kmBadgeName(b) { const i = badges.indexOf(b); const n = kmT('badge_names'); return (Array.isArray(n) && n[i]) || b.name; }
         // ---------- Rozetler penceresi ----------
         function openBadges() {
             const modal = document.getElementById('badgesModal');
@@ -7583,24 +8016,24 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             let hasUnclaimed = false;
             box.className = 'modal-content km-sheet';
             box.innerHTML = `
-                <div class="km-sheet-head"><h2>🏅 Rozetlerim</h2><button class="km-pm-x" onclick="closeBadges()" aria-label="Kapat">✕</button></div>
+                <div class="km-sheet-head"><h2>${kmT('badges_title')}</h2><button class="km-pm-x" onclick="closeBadges()" aria-label="${kmT('close')}">✕</button></div>
                 <div class="km-badge-stats">
-                    <div><b>${count}</b><span>arama</span></div>
-                    <div><b>${owned.length}/${badges.length}</b><span>rozet</span></div>
-                    <div><b>${escapeHtml(active ? active.split(' ').slice(1).join(' ') : '—')}</b><span>ünvan</span></div>
+                    <div><b>${count}</b><span>${kmT('st_search')}</span></div>
+                    <div><b>${owned.length}/${badges.length}</b><span>${kmT('st_badge')}</span></div>
+                    <div><b>${escapeHtml(active ? active.split(' ').slice(1).join(' ') : '—')}</b><span>${kmT('st_title')}</span></div>
                 </div>
-                <div class="km-badge-next">${next ? `Sıradaki: <b>${next.icon} ${escapeHtml(next.name)}</b> — ${next.level - count} arama kaldı` : 'Tüm rozetleri kazandın! 🎉'}
+                <div class="km-badge-next">${next ? kmT('badge_next', { b: next.icon + ' ' + escapeHtml(kmBadgeName(next)), n: next.level - count }) : kmT('badge_all')}
                     <div class="km-progress"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div></div>
                 <div class="km-badge-grid">
                     ${badges.map(b => {
                         const earned = count >= b.level, own = owned.includes(b.level);
                         if (earned && !own) hasUnclaimed = true;
-                        const isActive = active === `${b.icon} ${b.name}`;
+                        const isActive = active === `${b.icon} ${b.name}` || active === `${b.icon} ${kmBadgeName(b)}`;
                         return `<div class="km-badge ${earned ? 'earned' : 'locked'} ${isActive ? 'active' : ''}">
                             <div class="km-badge-ic">${earned ? b.icon : '🔒'}</div>
-                            <div class="km-badge-nm">${escapeHtml(b.name)}</div>
-                            <small>${earned ? (isActive ? 'Kullanılıyor' : (own ? 'Kazanıldı' : 'Yeni!')) : b.level + ' arama'}</small>
-                            ${earned && !isActive ? `<button onclick="claimBadge(${b.level}, '${b.name.replace(/'/g, "\\'")}', '${b.icon}')">${own ? 'Ünvan yap' : 'Rozeti al'}</button>` : ''}
+                            <div class="km-badge-nm">${escapeHtml(kmBadgeName(b))}</div>
+                            <small>${earned ? (isActive ? kmT('b_using') : (own ? kmT('b_owned') : kmT('b_new'))) : kmT('b_need', { n: b.level })}</small>
+                            ${earned && !isActive ? `<button onclick="claimBadge(${b.level}, '${kmBadgeName(b).replace(/'/g, "\\'")}', '${b.icon}')">${own ? kmT('b_set') : kmT('b_claim')}</button>` : ''}
                         </div>`;
                     }).join('')}
                 </div>`;
@@ -7618,7 +8051,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 if (c) c.textContent = getFavorites().length || '';
                 const box = document.getElementById('favoritesModalContainer');
                 if (box && !getFavorites().length) {
-                    box.innerHTML = '<div class="km-empty"><div>⭐</div><b>Henüz favorin yok</b><span>Kitap kartlarındaki ☆ işaretine dokunarak favorilerine ekleyebilirsin.</span></div>';
+                    box.innerHTML = `<div class="km-empty"><div>⭐</div><b>${kmT('fav_empty')}</b><span>${kmT('fav_empty_hint')}</span></div>`;
                 }
             };
         })();
@@ -7922,10 +8355,10 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
     </script>
 
     <nav class="km-bottom-nav" aria-label="Ana menü">
-        <button type="button" class="active" data-nav="home" onclick="kmGoHome(event)"><span>🔍</span><small>Ara</small></button>
-        <button type="button" data-nav="trend" onclick="kmNav('trend')"><span>🔥</span><small>Trend</small></button>
-        <button type="button" data-nav="fav" onclick="kmNav('fav')"><span>⭐</span><small>Favoriler</small><b class="badge km-count" id="favoritesCount">0</b></button>
-        <button type="button" id="badgeButton" data-nav="badges" onclick="kmNav('badges')"><span>🏅</span><small>Rozetler</small><i id="badgeNotif" class="badge-notif"></i></button>
+        <button type="button" class="active" data-nav="home" onclick="kmGoHome(event)"><span>🔍</span><small data-i18n="nav_search">Ara</small></button>
+        <button type="button" data-nav="trend" onclick="kmNav('trend')"><span>🔥</span><small data-i18n="nav_trend">Trend</small></button>
+        <button type="button" data-nav="fav" onclick="kmNav('fav')"><span>⭐</span><small data-i18n="nav_fav">Favoriler</small><b class="badge km-count" id="favoritesCount">0</b></button>
+        <button type="button" id="badgeButton" data-nav="badges" onclick="kmNav('badges')"><span>🏅</span><small data-i18n="nav_badges">Rozetler</small><i id="badgeNotif" class="badge-notif"></i></button>
         <a href="blog/index.html" data-nav="blog"><span>📖</span><small>Blog</small></a>
     </nav>
 </body>

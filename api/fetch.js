@@ -1,5 +1,6 @@
 // Web sürümü için mağaza arama sayfası ara sunucusu (yalnızca izinli kitap mağazaları).
-const HOSTS = ["kitapyurdu.com", "dr.com.tr", "bkmkitap.com", "trendyol.com", "hepsiburada.com", "amazon.com.tr"];
+const HOSTS = ["kitapyurdu.com", "dr.com.tr", "bkmkitap.com", "trendyol.com", "hepsiburada.com", "amazon.com.tr",
+  "bookshop.org", "barnesandnoble.com", "blackwells.co.uk", "thalia.de", "hugendubel.de", "leslibraires.fr", "agapea.com"];
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
