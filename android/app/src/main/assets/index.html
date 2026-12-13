@@ -1834,12 +1834,142 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             0% { transform: scale(0.6); opacity: 0.5; }
             100% { transform: scale(1.8); opacity: 0; }
         }
-            </style>
+            
+        /* =========================================================
+           KitapMatik 2.2 — yeni arayüz katmanı
+           ========================================================= */
+        :root, body.light-mode {
+            --km-bg: #f4f2fa; --km-surface: #ffffff; --km-text: #1f1b2e; --km-muted: #6b6680;
+            --km-border: #e6e1f2; --km-accent: #6c4bd8; --km-grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        body.dark-mode {
+            --km-bg: #14121b; --km-surface: #1f1c29; --km-text: #ece9f6; --km-muted: #a49fb8;
+            --km-border: #332e44; --km-accent: #a78bfa;
+        }
+        @media (prefers-color-scheme: dark) {
+            body:not(.light-mode) {
+                --km-bg: #14121b; --km-surface: #1f1c29; --km-text: #ece9f6; --km-muted: #a49fb8;
+                --km-border: #332e44; --km-accent: #a78bfa;
+            }
+        }
+        body { background: var(--km-bg) !important; color: var(--km-text); padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+        .container { max-width: 720px !important; margin: 0 auto !important; padding: 0 14px !important; background: transparent !important; box-shadow: none !important; border: none !important; }
+
+        /* Üst çubuk */
+        .km-appbar { position: sticky; top: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            margin: 0 -14px; padding: 10px 14px; background: var(--km-grad); color: #fff; box-shadow: 0 2px 12px rgba(60, 30, 120, .25); }
+        .km-brand { display: flex; align-items: center; gap: 8px; color: #fff !important; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: .2px; }
+        .km-logo { font-size: 1.35rem; }
+        .km-appbar-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .km-title-chip { background: rgba(255, 255, 255, .18); color: #fff; border-radius: 999px; padding: 5px 10px; font-size: .78rem; font-weight: 600;
+            max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: static !important; box-shadow: none !important; }
+        .km-title-chip #activeTitle { color: #ffe08a; }
+        .km-icon-btn { width: 38px !important; height: 38px !important; min-width: 38px; border-radius: 50% !important; border: none !important; background: rgba(255, 255, 255, .18) !important;
+            color: #fff !important; font-size: 1.1rem !important; display: flex !important; align-items: center; justify-content: center; cursor: pointer; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+
+        /* Arama alanı */
+        .km-hero { margin: 16px 0 10px; }
+        .km-hero-title { font-size: 1.35rem; font-weight: 800; margin: 2px 2px 12px; color: var(--km-text); line-height: 1.25; }
+        .km-hero .search-container { background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; border: none !important; backdrop-filter: none !important; }
+        .km-search { display: flex !important; flex-direction: row !important; gap: 8px; align-items: stretch; margin: 0 !important; padding: 0 !important; background: none !important; }
+        .km-search .search-input-wrapper { position: relative; flex: 1; min-width: 0; }
+        .km-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: .55; pointer-events: none; font-size: 1rem; z-index: 1; }
+        .km-search .search-input { width: 100% !important; height: 50px !important; border-radius: 14px !important; border: 1.5px solid var(--km-border) !important;
+            background: var(--km-surface) !important; color: var(--km-text) !important; padding: 0 14px 0 42px !important; font-size: 16px !important;
+            box-shadow: 0 2px 10px rgba(40, 20, 90, .06) !important; -webkit-appearance: none; appearance: none; }
+        .km-search .search-input::-webkit-search-cancel-button { display: none; }
+        .km-search .search-input:focus { outline: none; border-color: var(--km-accent) !important; box-shadow: 0 0 0 3px rgba(108, 75, 216, .18) !important; }
+        .km-search .search-btn { height: 50px !important; min-width: 74px; width: auto !important; border-radius: 14px !important; padding: 0 18px !important; font-weight: 700;
+            font-size: 1rem !important; background: var(--km-grad) !important; color: #fff !important; border: none !important; margin: 0 !important; box-shadow: 0 4px 14px rgba(108, 75, 216, .3) !important; }
+        .km-search .search-btn:disabled { opacity: .7; }
+        .km-chip-row { margin: 12px -14px 0; padding: 0 14px 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .km-chip-row::-webkit-scrollbar { display: none; }
+        .km-chip-row .filter-buttons { display: flex !important; flex-wrap: nowrap !important; gap: 8px; margin: 0 !important; padding: 0 !important; justify-content: flex-start !important; overflow: visible !important; background: none !important; }
+        .km-hero .filter-btn { flex: 0 0 auto; height: 36px !important; padding: 0 16px !important; border-radius: 999px !important; border: 1.5px solid var(--km-border) !important;
+            background: var(--km-surface) !important; color: var(--km-text) !important; font-size: .88rem !important; font-weight: 600; box-shadow: none !important; margin: 0 !important;
+            line-height: 1 !important; width: auto !important; transform: none !important; }
+        .km-hero .filter-btn.active { background: var(--km-accent) !important; border-color: var(--km-accent) !important; color: #fff !important; }
+        .km-hero .filter-btn.active::after { content: none !important; }
+        .km-sort { display: flex !important; align-items: center; gap: 8px; margin: 10px 0 0 !important; padding: 0 !important; flex-wrap: nowrap; background: none !important; justify-content: flex-start !important; }
+        .km-sort .sort-label { font-size: .85rem; color: var(--km-muted) !important; font-weight: 600; margin: 0 !important; }
+        .km-sort .sort-select { height: 36px !important; border-radius: 10px !important; border: 1.5px solid var(--km-border) !important; background: var(--km-surface) !important;
+            color: var(--km-text) !important; padding: 0 10px !important; font-size: .88rem !important; width: auto !important; }
+        .km-sort .km-trend-btn { margin-left: auto !important; }
+
+        /* Günün sözü */
+        .km-quote { margin: 8px 0 14px !important; padding: 14px 16px !important; border-radius: 16px !important; background: var(--km-surface) !important;
+            border: 1px solid var(--km-border) !important; border-left: 4px solid var(--km-accent) !important; box-shadow: none !important; text-align: left !important; min-height: 0 !important; }
+        .km-quote .quote-text { font-size: .98rem !important; font-weight: 600 !important; color: var(--km-text) !important; line-height: 1.5 !important; font-style: italic; text-shadow: none !important; letter-spacing: 0 !important; }
+        .km-quote .quote-author { font-size: .76rem !important; margin-top: 6px !important; color: var(--km-muted) !important; text-shadow: none !important; }
+
+        /* Sonuç kartları */
+        .results-container { display: flex !important; flex-direction: column; gap: 12px; padding: 0 !important; margin: 0 0 14px !important; background: none !important; box-shadow: none !important; }
+        .results-container:empty { display: none !important; }
+        .book-card { position: relative; display: grid !important; grid-template-columns: 96px 1fr; column-gap: 14px; align-items: start; padding: 14px !important;
+            border-radius: 16px !important; background: var(--km-surface) !important; border: 1px solid var(--km-border) !important; box-shadow: 0 2px 12px rgba(40, 20, 90, .06) !important;
+            margin: 0 !important; width: auto !important; max-width: none !important; min-height: 0 !important; text-align: left !important; transform: none !important; animation: none !important; }
+        .book-card > .book-cover, .book-card > .book-cover-placeholder { grid-column: 1; grid-row: 1; width: 96px !important; height: 144px !important; min-height: 0 !important; max-width: none !important;
+            object-fit: cover; border-radius: 10px !important; margin: 0 !important; box-shadow: 0 4px 12px rgba(0, 0, 0, .18) !important; background: linear-gradient(135deg, #ece8f8, #d9d1f2); }
+        .book-card > .book-cover { opacity: 0; transition: opacity .3s ease; }
+        .book-card > .book-cover.km-loaded { opacity: 1; }
+        .book-card > .book-cover-placeholder:not(.show) { display: none !important; }
+        .book-card > .book-cover-placeholder.show { display: flex !important; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; color: #fff !important;
+            background: var(--km-grad) !important; }
+        .book-card > .book-info { grid-column: 2; grid-row: 1; min-width: 0; padding: 0 !important; margin: 0 !important; text-align: left !important; }
+        .book-card .book-title { font-size: 1.02rem !important; font-weight: 800 !important; line-height: 1.3 !important; color: var(--km-text) !important; margin: 0 34px 4px 0 !important;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-align: left !important; }
+        .book-card .book-author { font-size: .88rem !important; color: var(--km-accent) !important; font-weight: 600; margin: 0 0 2px !important; }
+        .book-card .book-year { font-size: .78rem !important; color: var(--km-muted) !important; margin: 0 0 6px !important; }
+        .book-card .book-summary { font-size: .86rem !important; line-height: 1.45 !important; color: var(--km-text) !important; opacity: .85; margin: 0 0 10px !important;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; max-height: none !important; }
+        .book-card .book-summary.km-open { -webkit-line-clamp: unset; display: block; }
+        .book-card .favorite-btn { position: absolute !important; top: 10px !important; right: 10px !important; left: auto !important; width: 34px !important; height: 34px !important;
+            border-radius: 50% !important; background: var(--km-bg) !important; border: none !important; font-size: 1.1rem !important; display: flex !important; align-items: center;
+            justify-content: center; padding: 0 !important; z-index: 2; box-shadow: none !important; color: #f5b301 !important; }
+        .km-cta-row { display: flex !important; flex-wrap: wrap; gap: 8px; margin: 0 !important; padding: 0 !important; background: none !important; border: none !important; }
+        .km-store-cta { border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: .88rem; color: #fff; background: var(--km-grad); cursor: pointer;
+            box-shadow: 0 3px 10px rgba(108, 75, 216, .3); }
+        .km-store-cta:active { transform: scale(.97); }
+        .loading, .no-results, .empty-favorites { background: var(--km-surface) !important; color: var(--km-text) !important; border-radius: 14px !important; border: 1px solid var(--km-border) !important; box-shadow: none !important; }
+
+        /* Alt gezinme */
+        .km-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; display: flex; justify-content: space-around; background: var(--km-surface);
+            border-top: 1px solid var(--km-border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(40, 20, 90, .08); }
+        .km-bottom-nav > * { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none !important; border: none !important;
+            color: var(--km-muted) !important; text-decoration: none; font-size: 1.25rem; padding: 4px 0 !important; margin: 0 !important; cursor: pointer; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
+        .km-bottom-nav small { font-size: .68rem; font-weight: 700; }
+        .km-bottom-nav .active { color: var(--km-accent) !important; }
+        .km-bottom-nav .active span { transform: translateY(-1px); }
+        .km-bottom-nav .km-count { position: absolute; top: 0; left: 56%; background: #ef4444; color: #fff; border-radius: 999px; font-size: .62rem; min-width: 17px; height: 17px;
+            line-height: 17px; padding: 0 4px; font-weight: 700; font-style: normal; }
+        .km-bottom-nav .km-count:empty, .km-bottom-nav .km-count[data-zero] { display: none; }
+        .km-bottom-nav .badge-notif { position: absolute; top: 3px; left: 60%; width: 9px; height: 9px; }
+
+        /* Diğer */
+        .privacy-notice { background: var(--km-surface) !important; color: var(--km-muted) !important; border: 1px solid var(--km-border) !important; font-size: .78rem !important;
+            border-radius: 14px !important; margin: 18px 0 !important; box-shadow: none !important; }
+        .privacy-notice strong { color: var(--km-text) !important; }
+
+        body { margin: 0 !important; padding-top: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+        .book-card .book-summary { text-align: left !important; }
+        .book-card.popular-book { border: 1px solid var(--km-border) !important; box-shadow: 0 2px 12px rgba(40, 20, 90, .06) !important; }
+        .book-card.popular-book::before, .book-card.popular-book::after { display: none !important; }
+        .book-card .popular-badge { display: inline-block; margin: 4px 0 0 !important; padding: 2px 8px !important; font-size: .7rem !important; border-radius: 999px !important;
+            background: #fff1e6 !important; color: #c2410c !important; box-shadow: none !important; animation: none !important; vertical-align: middle; }
+        body.dark-mode .book-card .popular-badge { background: #3b2412 !important; color: #fdba74 !important; }
+        #results-trend > div:first-child { padding: 14px 16px !important; margin: 0 0 4px !important; background: var(--km-surface) !important; border: 1px solid var(--km-border) !important;
+            border-radius: 16px !important; box-shadow: none !important; backdrop-filter: none !important; }
+        #results-trend > div:first-child h2 { font-size: 1.1rem !important; margin: 0 0 8px !important; color: var(--km-text) !important; text-shadow: none !important; text-align: left !important; }
+        #trendQuote { font-size: .88rem !important; padding: 0 !important; margin: 0 !important; background: none !important; color: var(--km-muted) !important; text-shadow: none !important;
+            text-align: left !important; border: none !important; box-shadow: none !important; }
+        #trendQuote > div:first-child { display: none; }
+        #results-normal:not([style*="none"]):not(:empty) ~ #results-trend { display: none !important; }
+        .price-modal, .favorites-modal, .badges-modal { z-index: 2100 !important; }
+
+</style>
         </head>
         <body>
-            <div id="userTitleBox" class="user-title-box">
-                Ünvan: <span id="activeTitle">—</span>
-            </div>
+            
             <!-- Splash Screen -->
     <script>
         // Mobilde hemen çalışacak inline script - splash screen'i kapat
@@ -1944,63 +2074,55 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             <div class="splash-loading-text">Yükleniyor...</div>
         </div>
                     <div class="container">
-                        <div class="header">
-                            <div class="header-actions">
-                                <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Tema değiştir" title="Koyu/Açık tema değiştir">
-                                    <span class="icon" id="themeIcon">🌙</span>
-                                        <span id="themeText">Koyu Mod</span>
-                                        </button>
-                                        <button class="favorites-btn" onclick="showFavorites()">
-                                            ⭐ Favorilerim <span class="badge" id="favoritesCount">0</span>
-                                        </button>
-                                    </div>
-                                            <div id="badgeButton" class="badge-button" onclick="openBadges()">
-                                                🏅 Rozetler
-                                                <span id="badgeNotif" class="badge-notif"></span>
-                                            </div>
-                                            <div id="quoteBox" class="quote-box" aria-label="Günün sözü" style="position:relative; overflow:hidden; background:linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); border-radius:18px; padding:22px 28px 18px; box-shadow:0 15px 35px rgba(0,0,0,0.2); margin-bottom:18px; backdrop-filter:blur(6px);">
-                                                <span aria-hidden="true" style="position:absolute; inset:0; background:radial-gradient(circle at top left, rgba(255,255,255,0.35), transparent 55%); opacity:0.7;"></span>
-                                                    <span aria-hidden="true" style="position:absolute; inset:10px; border:1px dashed rgba(255,255,255,0.25); border-radius:14px; pointer-events:none;"></span>
-                                                        <div style="position:relative; z-index:1;">
-                                                            <div class="quote-text" id="quoteText" style="font-size:1.15rem; line-height:1.6; font-weight:600; letter-spacing:0.4px;">Okumak, ruhun gıdasıdır.</div>
-                                                                <div class="quote-author" id="quoteAuthor" style="margin-top:8px; font-size:0.95rem; letter-spacing:1px; text-transform:uppercase; font-weight:600; color:var(--quote-author-color, #1f2a37); text-shadow:0 3px 8px rgba(0,0,0,0.35); transition:color 0.3s ease;">Cicero</div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
+    <header class="km-appbar">
+        <a class="km-brand" href="#" onclick="kmGoHome(event)" aria-label="KitapMatik ana sayfa"><span class="km-logo">📚</span><span>KitapMatik</span></a>
+        <div class="km-appbar-actions">
+            <span id="userTitleBox" class="km-title-chip" title="Ünvanın">🏅 <span id="activeTitle">—</span></span>
+            <button class="km-icon-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Tema değiştir" title="Koyu/Açık tema"><span class="icon" id="themeIcon">🌙</span><span id="themeText" class="visually-hidden">Koyu Mod</span></button>
+        </div>
+    </header>
 
+    <!-- Arama Görünümü -->
+    <div id="searchView" class="search-view active">
+        <section class="km-hero">
+            <h1 class="km-hero-title">Bugün ne okumak istersin?</h1>
+            <div class="search-container">
+                <div class="search-box km-search">
+                    <div class="search-input-wrapper">
+                        <label for="searchInput" class="visually-hidden">Arama</label>
+                        <span class="km-search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="searchInput" class="search-input" placeholder="Kitap, yazar veya yayınevi ara" aria-label="Arama kutusu" maxlength="100" autocomplete="off" enterkeyhint="search">
+                        <div id="searchHistoryDropdown" class="search-history-dropdown" role="listbox" aria-label="Arama geçmişi"></div>
+                    </div>
+                    <button id="searchBtn" onclick="searchBooks()" class="search-btn" aria-label="Ara">Ara</button>
+                </div>
+                <div class="km-chip-row">
+                    <div class="filter-buttons" role="group" aria-label="Arama filtreleri">
+                        <button class="filter-btn active" onclick="setFilter('all', this)" aria-pressed="true" aria-label="Tümü filtresi (seçili)">Tümü</button>
+                        <button class="filter-btn" onclick="setFilter('book', this)" aria-pressed="false" aria-label="Kitap adı filtresi">Kitap Adı</button>
+                        <button class="filter-btn" onclick="setFilter('author', this)" aria-pressed="false" aria-label="Yazar filtresi">Yazar</button>
+                        <button class="filter-btn" onclick="setFilter('publisher', this)" aria-pressed="false" aria-label="Yayınevi filtresi">Yayınevi</button>
+                        <button class="filter-btn" onclick="setFilter('test', this)" aria-pressed="false" aria-label="Test Kitabı filtresi">Test Kitabı</button>
+                    </div>
+                </div>
+                <div class="sort-container km-sort">
+                    <label for="sortSelect" class="sort-label">Sırala</label>
+                    <select id="sortSelect" class="sort-select" aria-label="Sıralama seçeneği">
+                        <option value="relevance">İlgililik</option>
+                        <option value="newest">En Yeni</option>
+                        <option value="popular">Popüler</option>
+                    </select>
+                    <button class="filter-btn km-trend-btn" id="trend-raft-btn" onclick="kmNav('trend')" aria-pressed="false" aria-label="Trend Rafı">🔥 Trend Rafı</button>
+                </div>
+            </div>
+        </section>
 
-                                                        <!-- Arama Görünümü -->
-                                                        <div id="searchView" class="search-view active">
-                                                            <div class="search-container">
-                                                                <div class="sort-container">
-                                                                    <label for="sortSelect" class="sort-label">📊 Sıralama:</label>
-                                                                        <select id="sortSelect" class="sort-select" aria-label="Sıralama seçeneği">
-                                                                            <option value="relevance">🎯 İlgililik</option>
-                                                                            <option value="newest">🆕 En Yeni</option>
-                                                                            <option value="popular">🔥 Popüler</option>
-                                                                        </select>
-                                                                                <button class="filter-btn" id="trend-raft-btn" onclick="openTrendSection()" aria-pressed="false" aria-label="Trend Rafı" style="padding: 6px 12px; font-size: 12px; height: 28px; line-height: 1;">🔥 Trend Rafı</button>
-                                                                                </div>
-                                                                                <div class="search-box">
-                                                                                    <div class="search-input-wrapper">
-                                                                                        <label for="searchInput" class="visually-hidden">Arama</label>
-                                                                                            <input type="text" id="searchInput" class="search-input" placeholder="Adı, yazar, yayınevi veya test kitabı arayın..." aria-label="Arama kutusu" maxlength="100" autocomplete="off">
-                                                                                            <div id="searchHistoryDropdown" class="search-history-dropdown" role="listbox" aria-label="Arama geçmişi"></div>
-                                                                                            </div>
-                                                                                            <div style="display: flex; flex-direction: column; gap: 8px;">
-                                                                                                <button id="searchBtn" onclick="searchBooks()" class="search-btn" aria-label="Ara">Ara</button>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                                <div class="filter-buttons" role="group" aria-label="Arama filtreleri">
-                                                                                                    <button class="filter-btn active" onclick="setFilter('all', this)" aria-pressed="true" aria-label="Tümü filtresi (seçili)">Tümü</button>
-                                                                                                        <button class="filter-btn" onclick="setFilter('book', this)" aria-pressed="false" aria-label="Adı filtresi">Adı</button>
-                                                                                                            <button class="filter-btn" onclick="setFilter('author', this)" aria-pressed="false" aria-label="Yazar filtresi">Yazar</button>
-                                                                                                                <button class="filter-btn" onclick="setFilter('publisher', this)" aria-pressed="false" aria-label="Yayınevi filtresi">Yayınevi</button>
-                                                                                                                    <button class="filter-btn" onclick="setFilter('test', this)" aria-pressed="false" aria-label="Test Kitabı filtresi">Test Kitabı</button>
-                                                                                                                    </div>
-                                                                                                                </div>
+        <div id="quoteBox" class="quote-box km-quote" aria-label="Günün sözü">
+            <div class="quote-text" id="quoteText">Okumak, ruhun gıdasıdır.</div>
+            <div class="quote-author" id="quoteAuthor"></div>
+        </div>
 
-                                                                                                                <!-- AdSense Banner - Arama Alanı Altı -->
+<!-- AdSense Banner - Arama Alanı Altı -->
                                                                                                                 <div class="ad-container ad-banner-top" data-ad-slot="banner-top">
                                                                                                                     <ins class="adsbygoogle"
                                                                                                                          style="display:block"
@@ -3755,7 +3877,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                                 title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
                             ${favoriteIcon}
                         </button>
-                        ${coverImage}
+                        ${kmCoverHTML(book, imageId, placeholderId)}
                         <div class="book-info">
                             <div class="book-title">${escapeHtml(book.title)}</div>
                             <div class="book-author">${escapeHtml(book.author)}</div>
@@ -4075,7 +4197,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             try {
                 // Türk edebiyatından kitap çek
                 const turkUrl = `${API_BASE_URL}?q=${encodeURIComponent(turkTerm.query)}&maxResults=20&orderBy=relevance&langRestrict=tr&printType=books`;
-                const turkResponse = await fetch(turkUrl);
+                const turkResponse = await kmGoogleFetch(turkUrl);
                 
                 if (turkResponse.ok) {
                     const turkData = await turkResponse.json();
@@ -4105,7 +4227,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 
                 // Dünya edebiyatından kitap çek
                 const dunyaUrl = `${API_BASE_URL}?q=${encodeURIComponent(dunyaTerm.query)}&maxResults=20&orderBy=relevance&printType=books`;
-                const dunyaResponse = await fetch(dunyaUrl);
+                const dunyaResponse = await kmGoogleFetch(dunyaUrl);
                 
                 if (dunyaResponse.ok) {
                     const dunyaData = await dunyaResponse.json();
@@ -4268,7 +4390,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                                 title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
                             ${favoriteIcon}
                         </button>
-                        ${coverImage}
+                        ${kmCoverHTML(book, imageId, placeholderId)}
                         <div class="book-info">
                             <div class="book-title">${escapeHtml(book.title)}</div>
                             <div class="book-author">Yazar: ${escapeHtml(book.author)}</div>
@@ -4754,7 +4876,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             
             let url = `${API_BASE_URL}?q=${encodeURIComponent(query)}&maxResults=${maxApiResults}&startIndex=${startIndex}${langParam}&orderBy=${orderBy}`;
 
-            let response = await fetch(url);
+            let response = await kmGoogleFetch(url);
             if (!response.ok) {
                 return [];
             }
@@ -4770,7 +4892,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     url = `${API_BASE_URL}?q=${encodeURIComponent(query)}&maxResults=${remainingNeeded}&startIndex=${startIndex}${langParam}&orderBy=${orderBy}`;
 
                     try {
-                        response = await fetch(url);
+                        response = await kmGoogleFetch(url);
                         if (response.ok) {
                             data = await response.json();
                             if (data.items && data.items.length > 0) {
@@ -4790,7 +4912,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 const generalUrl = `${API_BASE_URL}?q=${encodeURIComponent(searchTerm)}&maxResults=${maxApiResults}&orderBy=${orderBy}`;
                 
                 try {
-                    const generalResponse = await fetch(generalUrl);
+                    const generalResponse = await kmGoogleFetch(generalUrl);
                     if (generalResponse.ok) {
                         const generalData = await generalResponse.json();
                         if (generalData.items && generalData.items.length > 0) {
@@ -4839,6 +4961,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     searchParams = { q: searchTerm, limit: 30 };
                 }
 
+                searchParams.fields = 'key,title,subtitle,author_name,first_publish_year,publish_year,cover_i,isbn,publisher,language,first_sentence,ratings_average,ratings_count';
                 const params = new URLSearchParams(searchParams);
                 const url = `${OPEN_LIBRARY_API_URL}?${params.toString()}`;
 
@@ -4854,6 +4977,11 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 
                 // Yayınevi filtresi için, yayınevi bilgisini içeren sonuçları öne çıkar
                 let docs = data.docs;
+                // Latin alfabesiyle aranınca Japonca/Çince/Arapça vb. başlıkları ele, Türkçe baskıları öne al
+                if (!/[\u0400-\u04FF\u0590-\u06FF\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/.test(searchTerm)) {
+                    docs = docs.filter(d => !/[\u0400-\u04FF\u0590-\u06FF\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/.test(d.title || ''));
+                }
+                docs = docs.slice().sort((a, b) => ((b.language || []).includes('tur') ? 1 : 0) - ((a.language || []).includes('tur') ? 1 : 0));
                 if (filter === 'publisher') {
                     const normalizedSearchTerm = normalizeTextForSearch(searchTerm);
                     // Yayınevi bilgisi olan ve eşleşen kitapları öncelikli sırala
@@ -4869,7 +4997,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 }
 
                 // Open Library sonuçlarını Google Books formatına çevir
-                return docs.map(doc => {
+                const olItems = docs.map(doc => {
                     const title = doc.title || doc.title_suggest || '';
                     if (!title || title.trim().length === 0) {
                         return null;
@@ -4905,9 +5033,9 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                     // Kapak resmi URL'i
                     let thumbnail = null;
                     if (doc.cover_i) {
-                        thumbnail = `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`;
+                        thumbnail = `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg?default=false`;
                     } else if (isbn) {
-                        thumbnail = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`;
+                        thumbnail = `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`;
                     }
 
                     // Özet
@@ -4928,12 +5056,15 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                             industryIdentifiers: isbn ? [
                                 { type: isbnType, identifier: isbn }
                             ] : null,
-                            averageRating: 0,
-                            ratingsCount: 0
+                            averageRating: doc.ratings_average || 0,
+                            ratingsCount: doc.ratings_count || 0
                         },
-                        source: 'openlibrary'
+                        source: 'openlibrary',
+                        olKey: doc.key || null
                     };
                 }).filter(item => item !== null && item.volumeInfo.title);
+                await kmEnrichOpenLibrary(olItems);
+                return olItems;
             } catch (error) {
                 console.error('Open Library API hatası:', error);
                 return [];
@@ -5697,7 +5828,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                             title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
                         ${favoriteIcon}
                     </button>
-                    ${coverImage}
+                    ${kmCoverHTML(book, imageId, placeholderId)}
                     <div class="book-info">
                         <div class="book-title">
                             ${escapeHtml(book.title)}
@@ -5714,23 +5845,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
             resultsContainer.innerHTML = results.join('');
 
-            // Görsel yükleme hatalarını kontrol et (fallback - 2 saniye sonra)
-            setTimeout(() => {
-                books.forEach((book, index) => {
-                    const imageId = `image-${uniqueId}-${index}`;
-                    const placeholderId = `placeholder-${uniqueId}-${index}`;
-                    const img = document.getElementById(imageId);
-                    const placeholder = document.getElementById(placeholderId);
-
-                    if (img && placeholder) {
-                        // Görsel yüklenemedi mi kontrol et
-                        if (!img.complete || img.naturalHeight === 0 || img.naturalWidth === 0) {
-                            img.style.display = 'none';
-                            placeholder.classList.add('show');
-                        }
-                    }
-                });
-            }, 2000);
+            // (Eski 2 saniyelik kapak kontrolü kaldırıldı: yüklenmesi süren kapakları yanlışlıkla gizliyordu)
             
             // Native reklamı kitapların arasına ekle (eğer reklam yüklenmişse)
             if (!isFavoritesView) {
@@ -5958,7 +6073,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                             title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
                         ${favoriteIcon}
                     </button>
-                    ${coverImage}
+                    ${kmCoverHTML(book, imageId, placeholderId)}
                     <div class="book-info">
                         <div class="book-title">
                             ${escapeHtml(book.title)}
@@ -6391,6 +6506,247 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             document.getElementById("badgesModal").style.display = "none";
         }
 
+    
+        // =====================================================================
+        // KitapMatik 2.2 — veri kaynakları, kapaklar ve yeni arayüz yardımcıları
+        // =====================================================================
+
+        // Google Books API anahtarı (opsiyonel). Anahtarsız istekler Google'ın herkesle paylaşılan
+        // günlük kotasını kullanır ve sık sık "kota doldu" (429) hatası verir.
+        const GOOGLE_BOOKS_API_KEY = '';
+        // Kota dolunca kullanılan ara sunucu (Vercel /api/books, anahtar sunucuda saklanır, sonuçlar önbelleklenir)
+        const KM_PROXY_BASE = 'https://kitapmatik.vercel.app';
+
+        async function kmGoogleFetch(url) {
+            let u = url;
+            if (GOOGLE_BOOKS_API_KEY && !/[?&]key=/.test(u)) u += '&key=' + encodeURIComponent(GOOGLE_BOOKS_API_KEY);
+            try {
+                const r = await fetch(u);
+                if (r.ok || (r.status !== 429 && r.status !== 403)) return r;
+            } catch (e) { /* ağ hatası: ara sunucuyu dene */ }
+            try {
+                const qs = url.split('?')[1] || '';
+                return await fetch(KM_PROXY_BASE + '/api/books?' + qs);
+            } catch (e) {
+                return new Response('{}', { status: 503 });
+            }
+        }
+
+        // Open Library sonuçlarına eser açıklamasını ekle (ilk 12 sonuç, paralel, zaman aşımlı)
+        async function kmEnrichOpenLibrary(items) {
+            const targets = (items || []).filter(it => it && it.olKey).slice(0, 12);
+            await Promise.all(targets.map(async it => {
+                const cur = it.volumeInfo.description || '';
+                if (cur && !/özet bilgisi bulunmamaktadır/.test(cur) && cur.length > 80) return;
+                try {
+                    const ctrl = new AbortController();
+                    const t = setTimeout(() => ctrl.abort(), 3500);
+                    const r = await fetch('https://openlibrary.org' + it.olKey + '.json', { signal: ctrl.signal });
+                    clearTimeout(t);
+                    if (!r.ok) return;
+                    const w = await r.json();
+                    let d = w.description;
+                    if (d && typeof d === 'object') d = d.value;
+                    if (d) {
+                        d = String(d).replace(/\(\[source\][^)]*\)/gi, '').replace(/-{3,}[\s\S]*$/, '').replace(/\r?\n+/g, ' ').trim();
+                        if (d.length > 20) it.volumeInfo.description = d;
+                    }
+                } catch (e) { /* açıklama alınamadı */ }
+            }));
+        }
+
+        // ---------- Kapak sistemi ----------
+        function kmHttps(u) {
+            if (!u) return '';
+            u = String(u).trim().replace(/^http:\/\//i, 'https://');
+            if (/books\.google/.test(u)) u = u.replace(/&edge=curl/g, '');
+            return u;
+        }
+        function kmIsbnList(book) {
+            return [book.isbn13, book.isbn, book.isbn10]
+                .filter(Boolean)
+                .map(x => String(x).replace(/[^0-9Xx]/g, ''))
+                .filter(x => x.length === 10 || x.length === 13)
+                .filter((v, i, a) => a.indexOf(v) === i);
+        }
+        function kmCoverSources(book) {
+            const list = [];
+            const add = u => { u = kmHttps(u); if (u && !list.includes(u)) list.push(u); };
+            add(book.thumbnail);
+            (book.fallbackUrls || []).forEach(u => {
+                if (/frontcover/.test(u) || /covers\.openlibrary\.org\/b\/isbn/.test(u)) return;
+                add(u);
+            });
+            kmIsbnList(book).forEach(i => add(`https://covers.openlibrary.org/b/isbn/${i}-M.jpg?default=false`));
+            return list.map(u => /covers\.openlibrary\.org/.test(u) && !/default=false/.test(u) ? u + (u.includes('?') ? '&' : '?') + 'default=false' : u);
+        }
+        function kmCoverHTML(book, imgId, phId) {
+            const srcs = kmCoverSources(book || {});
+            const data = encodeURIComponent(JSON.stringify({ s: srcs.slice(1), t: (book && book.title) || '', a: (book && book.author) || '' }));
+            const ph = createPlaceholderImage((book && book.title) || '', srcs.length === 0, phId);
+            if (!srcs.length) {
+                return ph.replace('class="book-cover-placeholder', `data-km-lookup="${data}" class="book-cover-placeholder`);
+            }
+            return `<img id="${imgId}" class="book-cover" src="${escapeHtml(srcs[0])}" alt="${escapeHtml(book.title)}" loading="lazy" referrerpolicy="no-referrer" data-km="${data}" onload="kmCoverLoad(this)" onerror="kmCoverErr(this)">${ph}`;
+        }
+        function kmCoverLoad(img) {
+            // Open Library / Google bulunamayan kapak için 1x1 boş görsel döndürebilir
+            if (img.naturalWidth < 20 || img.naturalHeight < 20) { kmCoverErr(img); return; }
+            img.classList.add('km-loaded');
+        }
+        function kmShowPh(img) {
+            img.style.display = 'none';
+            const ph = img.nextElementSibling;
+            if (ph && ph.classList.contains('book-cover-placeholder')) ph.classList.add('show');
+        }
+        function kmCoverErr(img) {
+            let d;
+            try { d = JSON.parse(decodeURIComponent(img.dataset.km || '')); } catch (e) { d = { s: [], done: true }; }
+            if (d.s && d.s.length) {
+                const next = d.s.shift();
+                img.dataset.km = encodeURIComponent(JSON.stringify(d));
+                img.src = next;
+                return;
+            }
+            if (!d.done) {
+                d.done = true;
+                img.dataset.km = encodeURIComponent(JSON.stringify(d));
+                kmLookupCover(d.t, d.a).then(u => { if (u) img.src = u; else kmShowPh(img); });
+                return;
+            }
+            kmShowPh(img);
+        }
+        // Başlık + yazar ile Open Library'den kapak bul (önbellekli, en fazla 4 eşzamanlı istek)
+        const kmCoverCache = (() => { try { return JSON.parse(localStorage.getItem('kmCoverCache') || '{}'); } catch (e) { return {}; } })();
+        let kmLookupActive = 0;
+        const kmLookupQueue = [];
+        function kmLookupCover(title, author) {
+            if (!title) return Promise.resolve(null);
+            const key = (title + '|' + (author || '')).toLowerCase();
+            if (Object.prototype.hasOwnProperty.call(kmCoverCache, key)) return Promise.resolve(kmCoverCache[key]);
+            return new Promise(resolve => {
+                kmLookupQueue.push({ title, author, key, resolve });
+                kmPumpLookups();
+            });
+        }
+        function kmPumpLookups() {
+            while (kmLookupActive < 4 && kmLookupQueue.length) {
+                const job = kmLookupQueue.shift();
+                kmLookupActive++;
+                (async () => {
+                    let url = null;
+                    try {
+                        const p = new URLSearchParams({ title: job.title.split(':')[0].trim(), limit: '5', fields: 'cover_i,language' });
+                        const a = String(job.author || '').split(',')[0].replace(/yazar bilgisi yok|bilinmeyen|uzman kadro|editör kurulu/gi, '').trim();
+                        if (a) p.set('author', a);
+                        const ctrl = new AbortController();
+                        const t = setTimeout(() => ctrl.abort(), 5000);
+                        const r = await fetch('https://openlibrary.org/search.json?' + p.toString(), { signal: ctrl.signal });
+                        clearTimeout(t);
+                        if (r.ok) {
+                            const data = await r.json();
+                            const docs = (data.docs || []).filter(x => x.cover_i);
+                            const doc = docs.find(x => (x.language || []).includes('tur')) || docs[0];
+                            if (doc) url = `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg?default=false`;
+                        }
+                        kmCoverCache[job.key] = url;
+                        try { localStorage.setItem('kmCoverCache', JSON.stringify(kmCoverCache)); } catch (e) {}
+                    } catch (e) { /* ağ hatası: önbelleğe yazma, sonra yeniden denenir */ }
+                    kmLookupActive--;
+                    job.resolve(url);
+                    kmPumpLookups();
+                })();
+            }
+        }
+        // Görseli hiç olmayan kartlar için kapak ara ve bulunursa yerleştir
+        function kmResolvePlaceholders(root) {
+            (root || document).querySelectorAll('.book-cover-placeholder[data-km-lookup]').forEach(ph => {
+                let d;
+                try { d = JSON.parse(decodeURIComponent(ph.dataset.kmLookup)); } catch (e) { d = null; }
+                ph.removeAttribute('data-km-lookup');
+                if (!d) return;
+                kmLookupCover(d.t, d.a).then(u => {
+                    if (!u || !ph.isConnected) return;
+                    const img = document.createElement('img');
+                    img.className = 'book-cover';
+                    img.alt = d.t;
+                    img.referrerPolicy = 'no-referrer';
+                    img.onload = () => {
+                        if (img.naturalWidth < 20) { img.remove(); return; }
+                        ph.classList.remove('show');
+                        img.classList.add('km-loaded');
+                    };
+                    img.onerror = () => img.remove();
+                    img.src = u;
+                    ph.parentNode.insertBefore(img, ph);
+                });
+            });
+        }
+
+        // ---------- Kart butonu: tek "Mağazalarda Bak" ----------
+        function createPurchaseLinksHTML(links, bookTitle) {
+            return `<div class="purchase-links km-cta-row"><button type="button" class="km-store-cta" data-book-title="${escapeHtml(bookTitle || '')}" onclick="kmOpenStores(this)">🛒 Mağazalarda Bak</button></div>`;
+        }
+        function kmOpenStores(btn) {
+            const card = btn.closest('.book-card');
+            const authorText = card ? (card.querySelector('.book-author')?.textContent || '') : '';
+            btn.setAttribute('data-book-author', authorText.replace(/^\s*Yazar:\s*/i, '').trim());
+            handlePriceCompareClick(btn);
+        }
+
+        // ---------- Alt gezinme ----------
+        function kmSetNav(n) {
+            document.querySelectorAll('.km-bottom-nav [data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === n));
+        }
+        function kmGoHome(e) {
+            if (e) e.preventDefault();
+            kmSetNav('home');
+            try { closeFavoritesModal(); } catch (err) {}
+            try { closeBadges(); } catch (err) {}
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function kmNav(n) {
+            kmSetNav(n);
+            if (n === 'trend') openTrendSection();
+            else if (n === 'fav') showFavorites();
+            else if (n === 'badges') openBadges();
+        }
+        (function () {
+            const cf = closeFavoritesModal, cb = closeBadges;
+            closeFavoritesModal = function () { cf.apply(this, arguments); kmSetNav('home'); };
+            closeBadges = function () { cb.apply(this, arguments); kmSetNav('home'); };
+            const uf = updateFavoritesCount;
+            updateFavoritesCount = function () {
+                uf.apply(this, arguments);
+                const el = document.getElementById('favoritesCount');
+                if (el) el.toggleAttribute('data-zero', el.textContent.trim() === '0');
+            };
+        })();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Özetlere dokununca aç/kapat
+            document.addEventListener('click', function (e) {
+                const sm = e.target.closest && e.target.closest('.book-card .book-summary');
+                if (sm) sm.classList.toggle('km-open');
+            });
+            // Yeni eklenen kartlardaki kapaksız kitaplar için kapak ara
+            let t = null;
+            new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => kmResolvePlaceholders(), 120); })
+                .observe(document.body, { childList: true, subtree: true });
+            // Açılışta boş ekran yerine Trend Rafı'nı göster
+            setTimeout(function () {
+                const rn = document.getElementById('results-normal');
+                const rt = document.getElementById('results-trend');
+                const searched = rn && rn.style.display !== 'none' && rn.innerHTML.trim();
+                if (!searched && rt && !rt.innerHTML.trim()) {
+                    Promise.resolve(renderTrendRaft()).then(function () {
+                        // Trend yüklenirken kullanıcı arama yaptıysa sonuçları geri göster
+                        if (rn && rn.innerHTML.trim()) { rn.style.display = 'block'; rt.style.display = 'none'; }
+                    }).catch(function () {});
+                }
+            }, 400);
+        });
+
     </script>
     <script src="./scripts/badges.js?v=2.0.0"></script>
     
@@ -6681,5 +7037,13 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             }
         }
     </script>
+
+    <nav class="km-bottom-nav" aria-label="Ana menü">
+        <button type="button" class="active" data-nav="home" onclick="kmGoHome(event)"><span>🔍</span><small>Ara</small></button>
+        <button type="button" data-nav="trend" onclick="kmNav('trend')"><span>🔥</span><small>Trend</small></button>
+        <button type="button" data-nav="fav" onclick="kmNav('fav')"><span>⭐</span><small>Favoriler</small><b class="badge km-count" id="favoritesCount">0</b></button>
+        <button type="button" id="badgeButton" data-nav="badges" onclick="kmNav('badges')"><span>🏅</span><small>Rozetler</small><i id="badgeNotif" class="badge-notif"></i></button>
+        <a href="blog/index.html" data-nav="blog"><span>📖</span><small>Blog</small></a>
+    </nav>
 </body>
 </html>
