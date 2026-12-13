@@ -61,3 +61,7 @@ tmp/
 # Token içeren dosyalar
 API_ILE_REPO_OLUSTUR.ps1
 
+
+# Temizlik klasörleri (2026-12-13)
+_silinecek/
+_yedek_2026-12-13/

@@ -2,9 +2,17 @@
   "siteUrl": "https://kitapmatik.vercel.app",
   "urls": [
     "/",
-    "/blog",
-    "/iletisim",
-    "/hakkinda"
+    "/blog/",
+    "/blog/listeler/surukleyici-roman-onerileri.html",
+    "/blog/listeler/psikolojik-kitap-onerileri.html",
+    "/blog/listeler/2025-en-iyi-kitaplar.html",
+    "/blog/kitaplar/simyaci.html",
+    "/blog/kitaplar/1984-roman.html",
+    "/blog/kitaplar/hayvan-ciftligi.html",
+    "/blog/kitaplar/suc-ve-ceza.html",
+    "/blog/kitaplar/seker-portakali.html",
+    "/blog/kitaplar/olasiliksiz.html",
+    "/blog/kitaplar/empati.html"
   ],
   "ads": {
     "enabled": true,
@@ -12,7 +20,9 @@
   },
   "robots": {
     "allowAll": true,
-    "disallow": ["/admin", "/test"]
+    "disallow": [
+      "/admin",
+      "/test"
+    ]
   }
 }
-

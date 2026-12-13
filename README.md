@@ -1,127 +1,34 @@
 # 📚 KitapMatik
 
-Kitap arama, fiyat karşılaştırma ve blog sistemi içeren modern bir web uygulaması.
+Kitap arama, mağazalarda karşılaştırma ve kitap blogu içeren web + Android uygulaması.
 
-## ✨ Özellikler
+## Özellikler
+- 🔍 Google Books + Open Library ile kitap arama, YKS/LGS test kitapları için hazır katalog
+- 🛒 Mağazalarda karşılaştır: Kitapyurdu, D&R, BKM, Trendyol, Hepsiburada, Amazon (tek dokunuş; uygulamada Trendyol/Hepsiburada uygulamasına derin bağlantı)
+- 🔥 Trend Rafı, ⭐ Favoriler, 🏅 Rozetler, 🌙 Karanlık mod
+- 📖 Blog: kitap incelemeleri ve okuma listeleri (`android/app/src/main/assets/blog`)
 
-- 🔍 **Kitap Arama**: Google Books API ile kitap arama
-- 💰 **Fiyat Karşılaştırma**: 6 farklı mağazadan gerçek zamanlı fiyat karşılaştırma
-  - Amazon
-  - Kitapyurdu
-  - D&R
-  - Trendyol
-  - Hepsiburada
-  - BKM Kitap
-- 📱 **Deep Link Desteği**: Mobil uygulamalara doğrudan yönlendirme
-- 🛒 **Sepete Ekle**: Tek tıkla sepete ekleme
-- 📖 **Blog Sistemi**: Kitap önerileri ve incelemeler
-- 🎨 **Modern UI**: Responsive ve kullanıcı dostu arayüz
-- ⚡ **Animasyonlu Yükleme**: Gerçek zamanlı fiyat arama durumu
-
-## 🚀 Kurulum
-
-### Gereksinimler
-
-- Node.js 18+ 
-- npm veya yarn
-
-### Adımlar
-
-1. **Projeyi klonlayın**
-```bash
-git clone https://github.com/KULLANICI_ADI/kitapmatik.git
-cd kitapmatik
+## Yapı
+```
+android/app/src/main/assets/   → Uygulamanın kendisi (index.html) + blog. Vercel de burayı yayınlar.
+android/app/src/main/java/...  → MainActivity (WebView + AdMob), NotificationWorker
+api/                           → Vercel fonksiyonları (ads.txt, app-ads.txt, robots, sitemap)
 ```
 
-2. **Server bağımlılıklarını yükleyin**
-```bash
-cd server
-npm install
-```
+## Geliştirme
+- Web önizleme: `npm run web` (live-server, http://localhost:5500)
+- Android: projeyi Android Studio'da `android/` klasöründen açıp derleyin.
+  - compileSdk/targetSdk 36, minSdk 23, AGP 8.10.1, Gradle 8.11.1, JDK 17
+- Blog yazıları `_silinecek` dışındaki tek kaynak: `android/app/src/main/assets/blog`
 
-3. **Server'ı başlatın**
-```bash
-npm start
-# veya
-node index.js
-```
+## Reklam
+- Android: AdMob (banner, geçiş, yerel reklam)
+- Web: AdSense Otomatik Reklamlar (yalnızca web'de yüklenir). Manuel reklam birimleri için
+  `index.html` içindeki `ADSENSE_MANUAL_ENABLED` değerini, gerçek `data-ad-slot` kimliklerini girdikten sonra `true` yapın.
 
-Server `http://localhost:3002` adresinde çalışacaktır.
-
-4. **Frontend'i açın**
-- `android/app/src/main/assets/index.html` dosyasını tarayıcıda açın
-- Veya Android uygulaması olarak çalıştırın
-
-## 📁 Proje Yapısı
-
-```
-kitapmatik/
-├── server/              # Node.js backend (scraping API)
-│   ├── index.js         # Express server
-│   └── package.json
-├── android/             # Android uygulama
-│   └── app/src/main/assets/
-│       ├── index.html   # Ana uygulama
-│       └── blog/        # Blog sistemi
-├── api/                 # Vercel serverless functions
-│   └── price.js        # Fiyat karşılaştırma API
-└── vercel.json         # Vercel yapılandırması
-```
-
-## 🔧 API Kullanımı
-
-### Fiyat Karşılaştırma
-
-```javascript
-GET /api/price?name=KitapAdı
-
-// Response
-{
-  "Amazon": {
-    "price": "129.90",
-    "link": "https://...",
-    "deeplink": null,
-    "cartLink": "https://..."
-  },
-  "Trendyol": {
-    "price": "125.00",
-    "link": "https://...",
-    "deeplink": "trendyol://product-detail/12345",
-    "cartLink": "trendyol://product-detail/12345"
-  }
-  // ... diğer mağazalar
-}
-```
-
-## 🌐 Deployment
-
-### Vercel
-
-1. Vercel hesabınıza giriş yapın
-2. Projeyi import edin
-3. Otomatik deploy başlayacaktır
-
-### Manuel Deploy
-
-```bash
-vercel --prod
-```
-
-## 🛠️ Teknolojiler
-
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Backend**: Node.js, Express
-- **Scraping**: Axios, Cheerio, Puppeteer
-- **Deployment**: Vercel
-
-## 📝 Lisans
-
-MIT License
-
-## 👤 Geliştirici
-
-KitapMatik - Kitap arama ve fiyat karşılaştırma platformu
-
----
-
-⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
+## Sürüm 2.1.0 (Aralık 2026)
+- Çalışmayan proxy tabanlı fiyat kazıma kaldırıldı → mağaza yönlendirme penceresi
+- AdSense yayıncı kimliği düzeltildi, uygulamada AdSense yüklenmiyor
+- Blog yeniden yazıldı (7 inceleme + 3 liste), sitemap güncellendi
+- targetSdk 36 (Google Play Ağustos 2026 şartı), edge-to-edge kenar boşlukları, AdMob SDK 25.4.0
+- Eski React/Capacitor build kopyaları temizlendi (APK varlıkları ~5 MB → ~0,4 MB)

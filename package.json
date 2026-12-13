@@ -2,9 +2,8 @@
   "name": "kitapmatik",
   "version": "1.0.0",
   "type": "module",
-  "description": "KitapMatik - Kitap Arama ve Fiyat Karşılaştırma Uygulaması",
+  "description": "KitapMatik - Kitap Arama ve Mağaza Karşılaştırma",
   "scripts": {
-    "server": "node server/server.js",
     "dev": "live-server android/app/src/main/assets --port=8080",
     "web": "live-server android/app/src/main/assets --port=5500"
   },
@@ -17,7 +16,6 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "express": "^4.22.1",
     "live-server": "^1.2.2"
   }
 }

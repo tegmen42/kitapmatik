@@ -18,10 +18,22 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         <meta charset="UTF-8">
         <meta name="google-site-verification" content="71BV-5hmgGKA50aZUcpz3ESUpO30q9id2KsjXlpw8Ck" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-        <title>Arama Uygulaması</title>
+        <title>KitapMatik – Kitap Ara, Mağazalarda Karşılaştır</title>
+        <meta name="description" content="KitapMatik ile kitap arayın; Kitapyurdu, D&amp;R, BKM, Trendyol, Hepsiburada ve Amazon'da tek dokunuşla karşılaştırın. Trend rafı, favoriler ve kitap önerileri.">
         <link rel="stylesheet" href="./styles/badges.css?v=2.0.0">
         <!-- Google AdSense -->
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxx" crossorigin="anonymous"></script>
+        <script>
+        // AdSense yalnızca web sürümünde yüklenir (Android uygulamasında AdMob kullanılıyor;
+        // AdSense'in uygulama WebView'inde gösterilmesi politika ihlalidir).
+        (function () {
+            if (window.AndroidBridge || location.protocol === 'file:') return;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3650439797347512';
+            s.crossOrigin = 'anonymous';
+            document.head.appendChild(s);
+        })();
+        </script>
     <style>
         * {
             margin: 0;
@@ -1055,6 +1067,22 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         }
 
 
+
+        /* Mağaza karşılaştırma penceresi */
+        .price-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px); }
+        .price-modal .price-content { background: var(--bg-secondary); color: var(--text-primary); border-radius: 18px; width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 60px var(--shadow); }
+        .price-modal h3 { margin: 0 0 8px; font-size: 1.2em; }
+        .price-book-title { font-weight: 700; font-size: 1.05em; }
+        .price-book-author { color: var(--text-secondary); font-size: 0.92em; margin-top: 2px; }
+        .price-hint { color: var(--text-secondary); font-size: 0.85em; margin: 12px 0; line-height: 1.4; }
+        .price-store-list { display: flex; flex-direction: column; gap: 8px; }
+        .price-store-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border: 1px solid var(--border-color); border-left: 5px solid var(--store-color); border-radius: 12px; background: var(--card-bg); color: var(--text-primary); font-size: 1em; cursor: pointer; text-align: left; transition: transform .15s, box-shadow .15s; }
+        .price-store-btn:active { transform: scale(0.98); }
+        .price-store-btn:hover { box-shadow: 0 4px 14px var(--shadow); }
+        .price-store-icon { font-size: 1.3em; }
+        .price-store-name { flex: 1; font-weight: 600; }
+        .price-store-go { color: var(--store-color); font-weight: 700; font-size: 0.9em; }
+        html.no-manual-ads .ad-container { display: none !important; }
         .close-modal {
             margin-top: 15px;
             width: 100%;
@@ -1976,7 +2004,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                                                                                                                 <div class="ad-container ad-banner-top" data-ad-slot="banner-top">
                                                                                                                     <ins class="adsbygoogle"
                                                                                                                          style="display:block"
-                                                                                                                         data-ad-client="ca-pub-xxxxxxxxxx"
+                                                                                                                         data-ad-client="ca-pub-3650439797347512"
                                                                                                                          data-ad-slot="YYYYYYYY"
                                                                                                                          data-ad-format="auto"
                                                                                                                          data-full-width-responsive="true"></ins>
@@ -2024,7 +2052,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                                                                                                                                                                 <div class="ad-container ad-modal-top" data-ad-slot="modal-ad-top">
                                                                                                                                                                     <ins class="adsbygoogle"
                                                                                                                                                                          style="display:block"
-                                                                                                                                                                         data-ad-client="ca-pub-xxxxxxxxxx"
+                                                                                                                                                                         data-ad-client="ca-pub-3650439797347512"
                                                                                                                                                                          data-ad-slot="YYYYYYYY"
                                                                                                                                                                          data-ad-format="auto"
                                                                                                                                                                          data-full-width-responsive="true"></ins>
@@ -2648,7 +2676,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Akıl Fikir Yayınları Uzman Kadro',
                 year: '2025',
                 summary: 'Yeni nesil mantık soruları, konu özetleri ve akıllı ipuçlarıyla güncel TYT matematik müfredatını birebir takip eder.',
-                thumbnail: 'https://dummyimage.com/320x480/1f2933/ffffff&text=TYT+MAT',
+                thumbnail: '',
                 isbn: '9786050000011',
                 tags: ['tyt', 'matematik', 'soru bankası', 'yeni nesil'],
                 examLevels: ['TYT'],
@@ -2661,7 +2689,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Quantum Sınav Atölyesi',
                 year: '2024',
                 summary: 'MEB kazanımlarına göre gruplandırılmış 30 fasikül ve 40 özgün denemeden oluşur, video çözüm QR kodları içerir.',
-                thumbnail: 'https://dummyimage.com/320x480/143041/ffffff&text=AYT+FIZIK',
+                thumbnail: '',
                 isbn: '9786050000028',
                 tags: ['ayt', 'fizik', 'deneme', 'video çözümlü'],
                 examLevels: ['AYT', 'YKS'],
@@ -2674,7 +2702,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Dilhan Yayıncılık Editör Kurulu',
                 year: '2025',
                 summary: 'Paragraf hızını artıran 56 günlük kamp programı, günlük takip çizelgesi ve metin çözüm teknikleriyle desteklenir.',
-                thumbnail: 'https://dummyimage.com/320x480/1b3a4b/ffffff&text=PARAGRAF',
+                thumbnail: '',
                 isbn: '9786050000035',
                 tags: ['tyt', 'yks', 'paragraf', 'kamp programı'],
                 examLevels: ['TYT', 'KPSS'],
@@ -2687,7 +2715,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'LabPlus Akademi',
                 year: '2025',
                 summary: 'Temel kavramlardan ileri organik kimyaya kadar tüm üniteler infografik destekli anlatımla pekiştirilir.',
-                thumbnail: 'https://dummyimage.com/320x480/0f2f3d/ffffff&text=KIMYA',
+                thumbnail: '',
                 isbn: '9786050000042',
                 tags: ['tyt', 'ayt', 'kimya', 'konu anlatımı'],
                 examLevels: ['TYT', 'AYT'],
@@ -2700,7 +2728,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Uzman Kariyer Akademi',
                 year: '2024',
                 summary: 'Öğretim yöntemleri, ölçme ve değerlendirme, gelişim psikolojisi konularında tamamı çözümlü 1200 soru içerir.',
-                thumbnail: 'https://dummyimage.com/320x480/292524/ffffff&text=KPSS+EB',
+                thumbnail: '',
                 isbn: '9786050000059',
                 tags: ['kpss', 'eğitim bilimleri', 'tamamı çözümlü'],
                 examLevels: ['KPSS'],
@@ -2713,7 +2741,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Savunma Akademi',
                 year: '2025',
                 summary: 'MSÜ formatına uygun, 12 modülden oluşan tekrar föyleri ve pratik hız tabloları içerir.',
-                thumbnail: 'https://dummyimage.com/320x480/1c2e3f/ffffff&text=MSU+MAT',
+                thumbnail: '',
                 isbn: '9786050000066',
                 tags: ['msü', 'matematik', 'föy', 'tekrar'],
                 examLevels: ['MSÜ', 'TYT'],
@@ -2726,7 +2754,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Astera Eğitim Platformu',
                 year: '2025',
                 summary: 'Biyoloji, fizik ve kimya konularını tek kitapta toplayan, QR kodlu dijital laboratuvar etkinlikleri içerir.',
-                thumbnail: 'https://dummyimage.com/320x480/102a43/ffffff&text=FEN',
+                thumbnail: '',
                 isbn: '9786050000073',
                 tags: ['tyt', 'fen', 'masterclass', 'video destekli'],
                 examLevels: ['TYT'],
@@ -2739,7 +2767,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Kelime Kulübü',
                 year: '2025',
                 summary: 'Zorluk seviyesine göre renklendirilmiş paragraflar ve hız ölçer sayfalarla süre yönetimini geliştirir.',
-                thumbnail: 'https://dummyimage.com/320x480/2a3d45/ffffff&text=TURKCE',
+                thumbnail: '',
                 isbn: '9786050000080',
                 tags: ['tyt', 'türkçe', 'paragraf', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -2753,7 +2781,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Tonguç Akademi',
                 year: '2025',
                 summary: 'Adım adım konu anlatımı ve bolca soru çözümü ile TYT matematiğe hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/e74c3c/ffffff&text=TONGUC',
+                thumbnail: '',
                 isbn: '9786050100001',
                 tags: ['tyt', 'matematik', 'soru bankası', 'tonguç'],
                 examLevels: ['TYT'],
@@ -2766,7 +2794,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Palme Yayınevi',
                 year: '2025',
                 summary: 'Detaylı konu anlatımı ve örnek sorularla AYT fiziğe kapsamlı hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/27ae60/ffffff&text=PALME',
+                thumbnail: '',
                 isbn: '9786050100002',
                 tags: ['ayt', 'fizik', 'konu anlatımlı'],
                 examLevels: ['AYT'],
@@ -2779,7 +2807,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Limit Yayınları',
                 year: '2025',
                 summary: 'Temel geometriden analitik geometriye tüm konuları kapsayan soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/3498db/ffffff&text=LIMIT',
+                thumbnail: '',
                 isbn: '9786050100003',
                 tags: ['tyt', 'ayt', 'geometri', 'soru bankası'],
                 examLevels: ['TYT', 'AYT'],
@@ -2792,7 +2820,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: '3D Yayınları',
                 year: '2025',
                 summary: '3 boyutlu öğrenme sistemiyle Türkçe dersine farklı bir bakış açısı.',
-                thumbnail: 'https://dummyimage.com/320x480/9b59b6/ffffff&text=3D',
+                thumbnail: '',
                 isbn: '9786050100004',
                 tags: ['tyt', 'türkçe', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -2805,7 +2833,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Benim Hocam Yayınları',
                 year: '2025',
                 summary: 'QR kodlu video çözümlerle desteklenen interaktif soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/e67e22/ffffff&text=BENIM+HOCAM',
+                thumbnail: '',
                 isbn: '9786050100005',
                 tags: ['tyt', 'matematik', 'video çözümlü'],
                 examLevels: ['TYT'],
@@ -2818,7 +2846,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Karekök Yayınları',
                 year: '2025',
                 summary: 'İleri düzey matematik konularını kapsayan kapsamlı soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/1abc9c/ffffff&text=KAREKOK',
+                thumbnail: '',
                 isbn: '9786050100006',
                 tags: ['ayt', 'matematik', 'soru bankası'],
                 examLevels: ['AYT'],
@@ -2831,7 +2859,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'FDD Yayınları',
                 year: '2025',
                 summary: 'Fizik, kimya ve biyoloji konularını bir arada sunan kapsamlı kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/2c3e50/ffffff&text=FDD',
+                thumbnail: '',
                 isbn: '9786050100007',
                 tags: ['tyt', 'fen', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -2844,7 +2872,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Bilfen Yayıncılık',
                 year: '2025',
                 summary: 'LGS sınavına özel hazırlanmış matematik soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/16a085/ffffff&text=BILFEN',
+                thumbnail: '',
                 isbn: '9786050100008',
                 tags: ['lgs', 'matematik', 'soru bankası'],
                 examLevels: ['LGS'],
@@ -2857,7 +2885,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Yargı Yayınları',
                 year: '2025',
                 summary: 'KPSS genel yetenek testine kapsamlı hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/c0392b/ffffff&text=YARGI',
+                thumbnail: '',
                 isbn: '9786050100009',
                 tags: ['kpss', 'genel yetenek', 'soru bankası'],
                 examLevels: ['KPSS'],
@@ -2870,7 +2898,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Pegem Akademi',
                 year: '2025',
                 summary: 'Öğretmenlik sınavlarına kapsamlı hazırlık kaynağı.',
-                thumbnail: 'https://dummyimage.com/320x480/8e44ad/ffffff&text=PEGEM',
+                thumbnail: '',
                 isbn: '9786050100010',
                 tags: ['kpss', 'eğitim bilimleri', 'öğretmenlik'],
                 examLevels: ['KPSS'],
@@ -2883,7 +2911,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Hız ve Renk Yayınları',
                 year: '2025',
                 summary: 'Renkli ve hızlı öğrenme için tasarlanmış föy seti.',
-                thumbnail: 'https://dummyimage.com/320x480/f39c12/ffffff&text=HIZ+RENK',
+                thumbnail: '',
                 isbn: '9786050100011',
                 tags: ['tyt', 'matematik', 'föy'],
                 examLevels: ['TYT'],
@@ -2896,7 +2924,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Okyanus Yayınları',
                 year: '2025',
                 summary: 'LGS sınavına tüm derslerden kapsamlı hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/0984e3/ffffff&text=OKYANUS',
+                thumbnail: '',
                 isbn: '9786050100012',
                 tags: ['lgs', 'tüm dersler', 'soru bankası'],
                 examLevels: ['LGS'],
@@ -2909,7 +2937,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Çap Yayınları',
                 year: '2025',
                 summary: 'AYT kimya konularını kapsayan detaylı soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/6c5ce7/ffffff&text=CAP',
+                thumbnail: '',
                 isbn: '9786050100013',
                 tags: ['ayt', 'kimya', 'soru bankası'],
                 examLevels: ['AYT'],
@@ -2922,7 +2950,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Apotemi Yayınları',
                 year: '2025',
                 summary: 'Geometri konularında uzmanlaşmış kapsamlı kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/00b894/ffffff&text=APOTEMI',
+                thumbnail: '',
                 isbn: '9786050100014',
                 tags: ['tyt', 'ayt', 'geometri'],
                 examLevels: ['TYT', 'AYT'],
@@ -2935,7 +2963,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Bilgi Sarmal Yayınları',
                 year: '2025',
                 summary: 'TYT biyoloji konularını kapsayan soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/00cec9/ffffff&text=BILGI+SARMAL',
+                thumbnail: '',
                 isbn: '9786050100015',
                 tags: ['tyt', 'biyoloji', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -2948,7 +2976,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Antrenman Yayınları',
                 year: '2025',
                 summary: 'Matematik problemlerini çözmek için sistematik antrenman programı.',
-                thumbnail: 'https://dummyimage.com/320x480/fd79a8/ffffff&text=ANTRENMAN',
+                thumbnail: '',
                 isbn: '9786050100016',
                 tags: ['tyt', 'matematik', 'antrenman'],
                 examLevels: ['TYT'],
@@ -2961,7 +2989,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Esen Yayınları',
                 year: '2025',
                 summary: 'Fizik konularında kapsamlı soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/a29bfe/ffffff&text=ESEN',
+                thumbnail: '',
                 isbn: '9786050100017',
                 tags: ['tyt', 'ayt', 'fizik', 'soru bankası'],
                 examLevels: ['TYT', 'AYT'],
@@ -2974,7 +3002,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Açı Yayınları',
                 year: '2025',
                 summary: 'TYT Türkçe denemelerle sınav pratiği.',
-                thumbnail: 'https://dummyimage.com/320x480/fdcb6e/333333&text=ACI',
+                thumbnail: '',
                 isbn: '9786050100018',
                 tags: ['tyt', 'türkçe', 'deneme'],
                 examLevels: ['TYT'],
@@ -2987,7 +3015,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Üç Dört Beş Yayınları',
                 year: '2025',
                 summary: 'Adım adım seviye artışıyla matematik öğrenimi.',
-                thumbnail: 'https://dummyimage.com/320x480/74b9ff/333333&text=345',
+                thumbnail: '',
                 isbn: '9786050100019',
                 tags: ['tyt', 'matematik', 'seviyeli'],
                 examLevels: ['TYT'],
@@ -3000,7 +3028,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Delta Kültür Yayınları',
                 year: '2025',
                 summary: 'LGS fen bilimleri konularına hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/55efc4/333333&text=DELTA',
+                thumbnail: '',
                 isbn: '9786050100020',
                 tags: ['lgs', 'fen', 'soru bankası'],
                 examLevels: ['LGS'],
@@ -3013,7 +3041,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Kültür Yayınları',
                 year: '2025',
                 summary: 'TYT coğrafya konularını kapsayan kapsamlı kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/81ecec/333333&text=KULTUR',
+                thumbnail: '',
                 isbn: '9786050100021',
                 tags: ['tyt', 'coğrafya', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3026,7 +3054,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Birey Yayınları',
                 year: '2025',
                 summary: 'AYT Türk dili ve edebiyatı konularına hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/fab1a0/333333&text=BIREY',
+                thumbnail: '',
                 isbn: '9786050100022',
                 tags: ['ayt', 'edebiyat', 'soru bankası'],
                 examLevels: ['AYT'],
@@ -3039,7 +3067,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Final Yayınları',
                 year: '2025',
                 summary: 'TYT tarih konularını kapsayan soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/ffeaa7/333333&text=FINAL',
+                thumbnail: '',
                 isbn: '9786050100023',
                 tags: ['tyt', 'tarih', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3052,7 +3080,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'İsem Yayıncılık',
                 year: '2025',
                 summary: 'KPSS vatandaşlık konularına kapsamlı hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/dfe6e9/333333&text=ISEM',
+                thumbnail: '',
                 isbn: '9786050100024',
                 tags: ['kpss', 'vatandaşlık', 'soru bankası'],
                 examLevels: ['KPSS'],
@@ -3065,7 +3093,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Yediiklim Yayınları',
                 year: '2025',
                 summary: 'ALES sayısal bölüm hazırlığı için kapsamlı kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/b2bec3/333333&text=YEDIIKLIM',
+                thumbnail: '',
                 isbn: '9786050100025',
                 tags: ['ales', 'sayısal', 'soru bankası'],
                 examLevels: ['ALES'],
@@ -3078,7 +3106,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Nitelik Yayınları',
                 year: '2025',
                 summary: 'LGS İngilizce sınavına hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/636e72/ffffff&text=NITELIK',
+                thumbnail: '',
                 isbn: '9786050100026',
                 tags: ['lgs', 'ingilizce', 'soru bankası'],
                 examLevels: ['LGS'],
@@ -3091,7 +3119,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Fen Bilimleri Yayınları',
                 year: '2025',
                 summary: 'TYT fen bilimleri konularında uzman kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/2d3436/ffffff&text=FEN+BIL',
+                thumbnail: '',
                 isbn: '9786050100027',
                 tags: ['tyt', 'fen', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3104,7 +3132,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Endemik Yayınları',
                 year: '2025',
                 summary: 'AYT biyoloji konularında detaylı soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/00b894/ffffff&text=ENDEMIK',
+                thumbnail: '',
                 isbn: '9786050100028',
                 tags: ['ayt', 'biyoloji', 'soru bankası'],
                 examLevels: ['AYT'],
@@ -3117,7 +3145,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Miray Yayınları',
                 year: '2025',
                 summary: 'Problem çözme becerisini geliştiren kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/e17055/ffffff&text=MIRAY',
+                thumbnail: '',
                 isbn: '9786050100029',
                 tags: ['tyt', 'matematik', 'problem'],
                 examLevels: ['TYT'],
@@ -3130,7 +3158,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Acil Yayınları',
                 year: '2025',
                 summary: 'TYT sınavına hazırlık için deneme seti.',
-                thumbnail: 'https://dummyimage.com/320x480/d63031/ffffff&text=ACIL',
+                thumbnail: '',
                 isbn: '9786050100030',
                 tags: ['tyt', 'deneme', 'sınav'],
                 examLevels: ['TYT'],
@@ -3143,7 +3171,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Gezegen Yayınları',
                 year: '2025',
                 summary: 'LGS formatında deneme sınavları.',
-                thumbnail: 'https://dummyimage.com/320x480/0652DD/ffffff&text=GEZEGEN',
+                thumbnail: '',
                 isbn: '9786050100031',
                 tags: ['lgs', 'deneme', 'sınav'],
                 examLevels: ['LGS'],
@@ -3156,7 +3184,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Örnek Akademi',
                 year: '2025',
                 summary: 'TYT sosyal bilimler konularına hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/1289A7/ffffff&text=ORNEK',
+                thumbnail: '',
                 isbn: '9786050100032',
                 tags: ['tyt', 'sosyal', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3169,7 +3197,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Aydın Yayınları',
                 year: '2025',
                 summary: 'TYT Türkçe soru bankası.',
-                thumbnail: 'https://dummyimage.com/320x480/5758BB/ffffff&text=AYDIN',
+                thumbnail: '',
                 isbn: '9786050100033',
                 tags: ['tyt', 'türkçe', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3182,7 +3210,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Test Okul Yayınları',
                 year: '2025',
                 summary: 'LGS matematik konularına hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/EE5A24/ffffff&text=TEST+OKUL',
+                thumbnail: '',
                 isbn: '9786050100034',
                 tags: ['lgs', 'matematik', 'soru bankası'],
                 examLevels: ['LGS'],
@@ -3195,7 +3223,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Kariyer Meslek Yayınları',
                 year: '2025',
                 summary: 'DGS sınavına sayısal hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/A3CB38/333333&text=KARIYER',
+                thumbnail: '',
                 isbn: '9786050100035',
                 tags: ['dgs', 'sayısal', 'soru bankası'],
                 examLevels: ['DGS'],
@@ -3208,7 +3236,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Yargı Akademi',
                 year: '2025',
                 summary: 'YDS sınavına kapsamlı İngilizce hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/F79F1F/333333&text=YARGI+AK',
+                thumbnail: '',
                 isbn: '9786050100036',
                 tags: ['yds', 'ingilizce', 'soru bankası'],
                 examLevels: ['YDS'],
@@ -3221,7 +3249,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Hocalara Geldik',
                 year: '2025',
                 summary: 'AYT felsefe konularına kapsamlı hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/9980FA/ffffff&text=HG',
+                thumbnail: '',
                 isbn: '9786050100037',
                 tags: ['ayt', 'felsefe', 'soru bankası'],
                 examLevels: ['AYT'],
@@ -3234,7 +3262,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Kırmızı Beyaz Yayınları',
                 year: '2025',
                 summary: 'TYT matematik problemleri için özel hazırlanmış kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/EA2027/ffffff&text=KIRMIZI',
+                thumbnail: '',
                 isbn: '9786050100038',
                 tags: ['tyt', 'matematik', 'problem'],
                 examLevels: ['TYT'],
@@ -3247,7 +3275,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Bilgiküpü Yayınları',
                 year: '2025',
                 summary: 'AYT matematik konularında detaylı kaynak.',
-                thumbnail: 'https://dummyimage.com/320x480/006266/ffffff&text=BILGI',
+                thumbnail: '',
                 isbn: '9786050100039',
                 tags: ['ayt', 'matematik', 'soru bankası'],
                 examLevels: ['AYT'],
@@ -3260,7 +3288,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Rty Rota Yayınları',
                 year: '2025',
                 summary: 'TYT din kültürü ve ahlak bilgisi hazırlığı.',
-                thumbnail: 'https://dummyimage.com/320x480/833471/ffffff&text=RTY',
+                thumbnail: '',
                 isbn: '9786050100040',
                 tags: ['tyt', 'din kültürü', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3273,7 +3301,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Berkay Yayıncılık',
                 year: '2025',
                 summary: 'LGS Türkçe sınavına hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/6F1E51/ffffff&text=BERKAY',
+                thumbnail: '',
                 isbn: '9786050100041',
                 tags: ['lgs', 'türkçe', 'soru bankası'],
                 examLevels: ['LGS'],
@@ -3286,7 +3314,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Puan Yayınları',
                 year: '2025',
                 summary: 'TYT kimya konularına detaylı hazırlık.',
-                thumbnail: 'https://dummyimage.com/320x480/B53471/ffffff&text=PUAN',
+                thumbnail: '',
                 isbn: '9786050100042',
                 tags: ['tyt', 'kimya', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3299,7 +3327,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Orbital Yayınları',
                 year: '2025',
                 summary: 'AYT fizik denemeleri.',
-                thumbnail: 'https://dummyimage.com/320x480/1B1464/ffffff&text=ORBITAL',
+                thumbnail: '',
                 isbn: '9786050100043',
                 tags: ['ayt', 'fizik', 'deneme'],
                 examLevels: ['AYT'],
@@ -3312,7 +3340,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Süper Kitap Yayınları',
                 year: '2025',
                 summary: 'TYT coğrafya hazırlığı.',
-                thumbnail: 'https://dummyimage.com/320x480/182C61/ffffff&text=SUPER',
+                thumbnail: '',
                 isbn: '9786050100044',
                 tags: ['tyt', 'coğrafya', 'soru bankası'],
                 examLevels: ['TYT'],
@@ -3325,7 +3353,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 author: 'Mozaik Yayınları',
                 year: '2025',
                 summary: 'LGS T.C. inkılap tarihi ve Atatürkçülük hazırlığı.',
-                thumbnail: 'https://dummyimage.com/320x480/3B3B98/ffffff&text=MOZAIK',
+                thumbnail: '',
                 isbn: '9786050100045',
                 tags: ['lgs', 'inkılap tarihi', 'soru bankası'],
                 examLevels: ['LGS'],
@@ -5295,7 +5323,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
 
             const cleanTitle = cleanBookTitle(book.title);
             const author = cleanAuthorName(book.author);
-            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isAndroid = !!window.AndroidBridge; // deep link sadece uygulama içinde
             
             // Optimize edilmiş başlık fonksiyonu - ülkeye göre "book" veya "kitap" ekler
             function optimizeTitleForEcommerce(title, authorName, countryCode) {
@@ -5465,349 +5493,59 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             return btn;
         }
 
-        async function showPriceModal(book, links) {
-            const modal = document.createElement("div");
-            modal.className = "price-modal";
-
-            // Ülke kodunu al (cache'den veya default)
-            let countryCode = 'TR';
-            try {
-                if (window.i18n && window.i18n.getCurrentCountry) {
-                    countryCode = window.i18n.getCurrentCountry() || 'TR';
-                }
-            } catch (error) {
-                console.error('Country get failed:', error);
-            }
-
-            // Ülkeye göre mağaza listesi
-            let stores = [];
-            if (countryCode === 'TR') {
-                stores = [
-                { name: "Amazon", key: "Amazon" },
-                { name: "Kitapyurdu", key: "Kitapyurdu" },
-                { name: "D&R", key: "DR" },
-                { name: "Trendyol", key: "Trendyol" },
-                { name: "Hepsiburada", key: "Hepsiburada" },
-                { name: "BKM", key: "BKM" }
-            ];
-            } else if (countryCode === 'DE') {
-                stores = [
-                    { name: "Amazon DE", key: "Amazon" },
-                    { name: "Thalia", key: "Thalia" },
-                    { name: "Hugendubel", key: "Hugendubel" },
-                    { name: "Weltbild", key: "Weltbild" }
-                ];
-            } else if (countryCode === 'FR') {
-                stores = [
-                    { name: "Amazon FR", key: "Amazon" },
-                    { name: "FNAC", key: "FNAC" },
-                    { name: "Decitre", key: "Decitre" },
-                    { name: "Cultura", key: "Cultura" }
-                ];
-            } else if (countryCode === 'ES') {
-                stores = [
-                    { name: "Amazon ES", key: "Amazon" },
-                    { name: "Casa del Libro", key: "CasaDelLibro" },
-                    { name: "El Corte Inglés", key: "ElCorteIngles" },
-                    { name: "FNAC ES", key: "FNAC" }
-                ];
-            } else if (countryCode === 'US') {
-                stores = [
-                    { name: "Amazon US", key: "Amazon" },
-                    { name: "Barnes & Noble", key: "BarnesNoble" },
-                    { name: "Books-A-Million", key: "BooksAMillion" },
-                    { name: "Walmart", key: "Walmart" }
-                ];
-            } else if (countryCode === 'UK' || countryCode === 'GB') {
-                stores = [
-                    { name: "Amazon UK", key: "Amazon" },
-                    { name: "Waterstones", key: "Waterstones" },
-                    { name: "Blackwell's", key: "Blackwells" },
-                    { name: "WHSmith", key: "WHSmith" }
-                ];
-            } else if (countryCode === 'IT') {
-                stores = [
-                    { name: "Amazon IT", key: "Amazon" },
-                    { name: "IBS", key: "IBS" },
-                    { name: "Feltrinelli", key: "Feltrinelli" },
-                    { name: "Mondadori", key: "Mondadori" }
-                ];
-            } else if (countryCode === 'IN') {
-                stores = [
-                    { name: "Amazon IN", key: "Amazon" },
-                    { name: "Flipkart", key: "Flipkart" }
-                ];
+        // Mağaza linkini aç (uygulama içinde deep link, web'de yeni sekme)
+        function openStoreLink(link) {
+            if (!link || link === '#' || link === 'null') return;
+            if (/^(trendyol|hbapp|hepsiburada):\/\//i.test(link)) {
+                window.location.href = link;
             } else {
-                stores = [
-                    { name: "Amazon", key: "Amazon" },
-                    { name: "AbeBooks", key: "AbeBooks" }
-                ];
+                window.open(link, '_blank', 'noopener');
             }
+        }
 
-            // Loading state - dinamik ve animasyonlu
+        // 📌 Mağaza Karşılaştırma Penceresi (yönlendirme modu)
+        async function showPriceModal(book, links) {
+            document.querySelectorAll('.price-modal').forEach(m => m.remove());
+            links = links || {};
+            const stores = [
+                { name: 'Kitapyurdu', icon: '📙', link: links.kitapyurduLink, color: '#f7941d' },
+                { name: 'D&R', icon: '📕', link: links.drLink, color: '#e30613' },
+                { name: 'BKM Kitap', icon: '📘', link: links.bkmLink, color: '#1565c0' },
+                { name: 'Trendyol', icon: '🛍️', link: links.trendyolLink, color: '#f27a1a' },
+                { name: 'Hepsiburada', icon: '🧡', link: links.hepsiburadaLink, color: '#ff6000' },
+                { name: 'Amazon', icon: '📦', link: links.amazonLink, color: '#232f3e' },
+                { name: 'AbeBooks', icon: '📚', link: links.abebooksLink, color: '#b3261e' }
+            ].filter(s => s.link && s.link !== '#');
+
+            const modal = document.createElement('div');
+            modal.className = 'price-modal';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
             modal.innerHTML = `
                 <div class="price-content">
-                    <h3>📊 Fiyat Karşılaştırma</h3>
-                    <div class="price-loading-container">
-                        <div class="price-loading-spinner"></div>
-                        <div class="price-loading-text" id="loadingMainText">Fiyatlar aranıyor...</div>
-                        <div class="price-loading-stores" id="loadingStores">
-                            ${stores.map(store => `
-                                <div class="price-loading-store" data-store="${store.key}">
-                                    <span class="store-name">${store.name}</span>
-                                    <span class="store-status">Aranıyor</span>
-                                </div>
-                            `).join('')}
-                        </div>
+                    <h3>🛒 Mağazalarda Karşılaştır</h3>
+                    <div class="price-book-title">${escapeHtml(book.title || '')}</div>
+                    ${book.author ? `<div class="price-book-author">${escapeHtml(book.author)}</div>` : ''}
+                    <p class="price-hint">Güncel fiyatı ve stok durumunu görmek için mağazaya dokun. Arama sonuçları kitap adına göre hazırlanır.</p>
+                    <div class="price-store-list">
+                        ${stores.map((st, i) => `
+                            <button type="button" class="price-store-btn" data-i="${i}" style="--store-color:${st.color}">
+                                <span class="price-store-icon">${st.icon}</span>
+                                <span class="price-store-name">${escapeHtml(st.name)}</span>
+                                <span class="price-store-go">Fiyata bak ›</span>
+                            </button>`).join('')}
                     </div>
                     <button class="close-modal">Kapat</button>
-                </div>
-            `;
-
+                </div>`;
             document.body.appendChild(modal);
-
-            // Close handlers
-            modal.querySelector(".close-modal").onclick = () => modal.remove();
-            modal.onclick = (e) => {
-                if (e.target === modal) {
-                    modal.remove();
-                }
-            };
-
-            // Dinamik yükleme mesajları
-            const loadingTexts = [
-                "Fiyatlar aranıyor...",
-                "Mağazalar taranıyor...",
-                "En iyi fiyatlar bulunuyor...",
-                "Neredeyse hazır..."
-            ];
-            let textIndex = 0;
-            const mainTextEl = document.getElementById('loadingMainText');
-            let textInterval = null;
-            if (mainTextEl) {
-                textInterval = setInterval(() => {
-                    textIndex = (textIndex + 1) % loadingTexts.length;
-                    mainTextEl.textContent = loadingTexts[textIndex];
-                }, 2000);
-            }
-
-            // Mağaza durumlarını güncelle
-            const updateStoreStatus = (storeKey, status) => {
-                const storeEl = modal.querySelector(`[data-store="${storeKey}"]`);
-                if (storeEl) {
-                    const statusEl = storeEl.querySelector('.store-status');
-                    if (statusEl) {
-                        statusEl.textContent = status;
-                        if (status === 'Bulundu ✓') {
-                            storeEl.classList.add('active');
-                            statusEl.style.color = '#1db954';
-                        } else if (status === 'Aranıyor' || status === 'Aranıyor...') {
-                            statusEl.style.color = '#1db954';
-                        } else if (status === 'Bulunamadı') {
-                            statusEl.style.color = '#999';
-                        }
-                    }
-                }
-            };
-
-            // Mağaza durumlarını başlat (rastgele sırayla)
-            stores.forEach((store, index) => {
-                setTimeout(() => {
-                    updateStoreStatus(store.key, 'Aranıyor...');
-                }, index * 200 + Math.random() * 300);
+            modal.querySelectorAll('.price-store-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const st = stores[Number(btn.dataset.i)];
+                    if (st) openStoreLink(st.link);
+                });
             });
-
-            try {
-                // Tamamen client-side fiyat çekme (API'siz)
-                let prices = {};
-                
-                // TR için client-side fiyat çekme (mevcut fonksiyonlar)
-                if (countryCode === 'TR') {
-                    try {
-                        console.log('🔍 Client-side fiyat çekme başlatılıyor:', book.title);
-                        const clientSideResult = await fetchPricesClientSide(book.title, book.isbn || '');
-                        console.log('📦 Client-side sonuç:', clientSideResult);
-                        
-                        if (clientSideResult && clientSideResult.data) {
-                            // Client-side sonuçları API formatına çevir
-                            const clientPrices = clientSideResult.data.prices || {};
-                            console.log('💰 Çekilen fiyatlar:', clientPrices);
-                            
-                            Object.keys(clientPrices).forEach(key => {
-                                const storeName = {
-                                    'dr': 'D&R',
-                                    'bkm': 'BKM',
-                                    'kitapyurdu': 'Kitapyurdu',
-                                    'hepsiburada': 'Hepsiburada',
-                                    'trendyol': 'Trendyol',
-                                    'amazon': 'Amazon'
-                                }[key] || key;
-                                
-                                const priceValue = clientPrices[key];
-                                if (priceValue && priceValue > 0) {
-                                    prices[storeName] = { price: priceValue.toString() };
-                                    console.log(`✅ ${storeName}: ${priceValue} TL`);
-                                } else {
-                                    prices[storeName] = { price: "-" };
-                                    console.log(`❌ ${storeName}: Fiyat bulunamadı`);
-                                }
-                            });
-                        } else {
-                            console.warn('⚠️ Client-side sonuç başarısız veya boş');
-                        }
-                    } catch (clientError) {
-                        console.error('❌ Client-side price fetch failed:', clientError);
-                        console.error('Hata detayı:', clientError.stack);
-                    }
-                }
-                
-                // Diğer ülkeler için şimdilik fiyat çekme yok, sadece linkler gösterilecek
-                // Tüm mağazalar için fiyat objesi oluştur (bulunamayanlar için "-")
-                stores.forEach(store => {
-                    if (!prices[store.name]) {
-                        prices[store.name] = { price: "-" };
-                    }
-                });
-                
-                console.log('📊 Client-side fiyat çekme tamamlandı:', Object.keys(prices).length, 'mağaza');
-                console.log('📊 Fiyat özeti:', prices);
-                
-                // Yükleme mesajını durdur
-                if (textInterval) {
-                    clearInterval(textInterval);
-                }
-
-                // Fiyatları bulundu olarak işaretle (animasyonlu)
-                Object.entries(prices).forEach(([store, data], index) => {
-                    setTimeout(() => {
-                        const storeKey = stores.find(s => s.name === store)?.key || store;
-                        const price = typeof data === 'object' ? (data?.price || "-") : data;
-                        if (price !== "-" && price !== null && price !== undefined) {
-                            updateStoreStatus(storeKey, 'Bulundu ✓');
-                        } else {
-                            updateStoreStatus(storeKey, 'Bulunamadı');
-                        }
-                    }, index * 150);
-                });
-
-                // Mağaza linklerini hazırla (ülkeye göre)
-                const storeLinks = {};
-                stores.forEach(store => {
-                    const storeName = store.name;
-                    if (storeName.includes('Amazon')) {
-                        storeLinks[storeName] = links.amazonLink || "#";
-                    } else if (storeName.includes('Kitapyurdu')) {
-                        storeLinks[storeName] = links.kitapyurduLink || "#";
-                    } else if (storeName.includes('D&R') || storeName.includes('DR')) {
-                        storeLinks[storeName] = links.drLink || "#";
-                    } else if (storeName.includes('Trendyol')) {
-                        storeLinks[storeName] = links.trendyolLink || "#";
-                    } else if (storeName.includes('Hepsiburada')) {
-                        storeLinks[storeName] = links.hepsiburadaLink || "#";
-                    } else if (storeName.includes('BKM')) {
-                        storeLinks[storeName] = links.bkmLink || "#";
-                    } else if (storeName.includes('Thalia')) {
-                        storeLinks[storeName] = links.thaliaLink || "#";
-                    } else if (storeName.includes('Hugendubel')) {
-                        storeLinks[storeName] = links.hugendubelLink || "#";
-                    } else if (storeName.includes('Weltbild')) {
-                        storeLinks[storeName] = links.weltbildLink || "#";
-                    } else if (storeName.includes('FNAC')) {
-                        storeLinks[storeName] = links.fnacLink || links.fnacEsLink || "#";
-                    } else if (storeName.includes('Decitre')) {
-                        storeLinks[storeName] = links.decitreLink || "#";
-                    } else if (storeName.includes('Cultura')) {
-                        storeLinks[storeName] = links.culturaLink || "#";
-                    } else if (storeName.includes('Casa del Libro')) {
-                        storeLinks[storeName] = links.casaDelLibroLink || "#";
-                    } else if (storeName.includes('El Corte Inglés')) {
-                        storeLinks[storeName] = links.elCorteInglesLink || "#";
-                    } else if (storeName.includes('Barnes')) {
-                        storeLinks[storeName] = links.barnesNobleLink || "#";
-                    } else if (storeName.includes('Books-A-Million')) {
-                        storeLinks[storeName] = links.booksAMillionLink || "#";
-                    } else if (storeName.includes('Walmart')) {
-                        storeLinks[storeName] = links.walmartLink || "#";
-                    } else if (storeName.includes('Waterstones')) {
-                        storeLinks[storeName] = links.waterstonesLink || "#";
-                    } else if (storeName.includes('Blackwell')) {
-                        storeLinks[storeName] = links.blackwellsLink || "#";
-                    } else if (storeName.includes('WHSmith')) {
-                        storeLinks[storeName] = links.whsmithLink || "#";
-                    } else if (storeName.includes('IBS')) {
-                        storeLinks[storeName] = links.ibsLink || "#";
-                    } else if (storeName.includes('Feltrinelli')) {
-                        storeLinks[storeName] = links.feltrinelliLink || "#";
-                    } else if (storeName.includes('Mondadori')) {
-                        storeLinks[storeName] = links.mondadoriLink || "#";
-                    } else if (storeName.includes('Flipkart')) {
-                        storeLinks[storeName] = links.flipkartLink || "#";
-                    } else if (storeName.includes('AbeBooks')) {
-                        storeLinks[storeName] = links.abebooksLink || "#";
-                    } else {
-                        storeLinks[storeName] = "#";
-                    }
-                });
-
-                // Kısa bir gecikme sonra sonuçları göster (animasyon için)
-                setTimeout(() => {
-                    // Modal içeriğini güncelle - Sepete Git butonu ile
-                    modal.innerHTML = `
-                    <div class="price-content">
-                        <h3>📊 Fiyat Karşılaştırma</h3>
-                        ${Object.entries(prices).map(([store, data]) => {
-                            // Eski format (sadece string) veya yeni format (obje) desteği
-                            const price = typeof data === 'string' ? data : (data?.price || "-");
-                            const productLink = typeof data === 'object' ? (data?.link || data?.deeplink || storeLinks[store]) : (storeLinks[store] || "#");
-                            const deeplink = typeof data === 'object' ? (data?.deeplink || data?.link) : null;
-                            const cartLink = typeof data === 'object' ? (data?.cartLink || data?.link) : null;
-                            // Sepete ekleme için öncelik: cartLink > deeplink > productLink
-                            const finalLink = cartLink || deeplink || productLink || "#";
-                            
-                            return `
-                            <div class="price-row">
-                                <span>${escapeHtml(store)}</span>
-                                <strong>${price === "-" ? "-" : "₺" + escapeHtml(price)}</strong>
-                                ${price !== "-" ? `<button class="go-buy-btn" onclick="(function(){const link='${finalLink}';if(link&&(link.startsWith('trendyol://')||link.startsWith('hepsiburada://'))){window.location.href=link;}else if(link&&link!=='#'&&link!=='null'){window.open(link,'_blank');}})()">🛒 Sepete Ekle</button>` : '<span>-</span>'}
-                            </div>
-                        `;
-                        }).join("")}
-                            <button class="close-modal">Kapat</button>
-                        </div>
-                    `;
-
-                    // Close handlers'ı yeniden ekle
-                    modal.querySelector(".close-modal").onclick = () => modal.remove();
-                    modal.onclick = (e) => {
-                        if (e.target === modal) {
-                            modal.remove();
-                        }
-                    };
-                }, 1200);
-            } catch (error) {
-                console.error("Fiyat yükleme hatası:", error);
-                clearInterval(textInterval);
-                
-                // Tüm mağazaları hata olarak işaretle
-                stores.forEach(store => {
-                    updateStoreStatus(store.key, 'Hata ✗');
-                });
-                
-                // Hata durumunda fallback göster
-                setTimeout(() => {
-                    modal.innerHTML = `
-                        <div class="price-content">
-                            <h3>📊 Fiyat Karşılaştırma</h3>
-                            <div style="text-align: center; padding: 20px; color: var(--text-primary);">
-                                <div style="font-size: 2em; margin-bottom: 10px;">⚠️</div>
-                                <div>Fiyatlar yüklenemedi. Lütfen daha sonra tekrar deneyin.</div>
-                            </div>
-                            <button class="close-modal">Kapat</button>
-                        </div>
-                    `;
-                    modal.querySelector(".close-modal").onclick = () => modal.remove();
-                }, 1000);
-            }
+            modal.querySelector('.close-modal').onclick = () => modal.remove();
+            modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
         }
 
         function getBookCoverInitials(title) {
@@ -6230,13 +5968,6 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                         <div class="book-year">Basım Yılı: ${escapeHtml(book.year)}</div>
                         <div class="book-summary">${escapeHtml(book.summary)}</div>
 
-                        <div class="price-comparison-section">
-                            <div id="priceFetchStatus-${index}"></div>
-                            <div id="priceTableContainer-${index}">
-                                ${generatePriceComparisonTable(bookPrices)}
-                            </div>
-                        </div>
-
                         ${createPurchaseLinksHTML(links, book.title, countryCode)}
                     </div>
                 </div>
@@ -6308,1338 +6039,13 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         }
 
 
-        function showAllPricesComparison() {
-            const favorites = getFavorites();
-            const prices = getPrices();
-
-            if (favorites.length === 0) {
-                alert('Karşılaştırılacak favori kitap yok.');
-                return;
-            }
-
-            let comparisonHTML = '<div style="background: white; padding: 30px; border-radius: 15px; margin-top: 20px;"><h2 style="color: #333; margin-bottom: 20px;">📊 Tüm Kitapların Fiyat Karşılaştırması</h2>';
-
-            favorites.forEach((book, bookIndex) => {
-                const bookKey = getBookPriceKey(book);
-                const bookPrices = prices[bookKey] || {};
-
-                const sites = [
-                    { key: 'dr', name: 'D&R' },
-                    { key: 'bkm', name: 'BKM Kitap' },
-                    { key: 'kitapyurdu', name: 'Kitapyurdu' },
-                    { key: 'hepsiburada', name: 'Hepsiburada' },
-                    { key: 'trendyol', name: 'Trendyol' },
-                    { key: 'amazon', name: 'Amazon' }
-                ];
-
-                const validPrices = sites
-                    .map(site => ({
-                        name: site.name,
-                        price: bookPrices[site.key] ? parseFloat(bookPrices[site.key]) : null
-                    }))
-                    .filter(p => p.price !== null && p.price > 0);
-
-                if (validPrices.length === 0) {
-                    return; // Bu kitap için fiyat yoksa atla
-                }
-
-                const minPrice = Math.min(...validPrices.map(p => p.price));
-
-                comparisonHTML += `<div style="margin-bottom: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
-                    <h3 style="color: #333; margin-bottom: 15px;">${escapeHtml(book.title)}</h3>
-                    <table class="price-table" style="width: 100%;">
-                        <thead>
-                            <tr>
-                                <th>Site</th>
-                                <th>Fiyat</th>
-                            </tr>
-                        </thead>
-                        <tbody>`;
-
-                sites.forEach(site => {
-                    const price = bookPrices[site.key] ? parseFloat(bookPrices[site.key]) : null;
-                    if (price && price > 0) {
-                        const isBest = price === minPrice;
-                        const rowClass = isBest ? 'best-price' : '';
-                        comparisonHTML += `<tr class="${rowClass}">
-                            <td><strong>${site.name}</strong></td>
-                            <td class="price-value">${price.toFixed(2)} ₺ ${isBest ? '🏆' : ''}</td>
-                        </tr>`;
-                    }
-                });
-
-                comparisonHTML += `</tbody></table></div>`;
-            });
-
-            comparisonHTML += '</div>';
-
-            // Yeni bir modal veya alert ile göster
-            const comparisonModal = document.createElement('div');
-            comparisonModal.className = 'favorites-modal active';
-            comparisonModal.innerHTML = `
-                <div class="favorites-modal-content">
-                    <div class="modal-header">
-                        <h2>📊 Tüm Fiyat Karşılaştırması</h2>
-                        <button class="close-modal-btn" onclick="this.closest('.favorites-modal').remove()">✕ Kapat</button>
-                    </div>
-                    ${comparisonHTML}
-                </div>
-            `;
-            document.body.appendChild(comparisonModal);
-
-            // Modal dışına tıklandığında kapat
-            comparisonModal.addEventListener('click', function(e) {
-                if (e.target === comparisonModal) {
-                    comparisonModal.remove();
-                }
-            });
-        }
-
-        // Tekil kitap fiyat karşılaştırma modal fonksiyonları
-        async function openPriceComparisonModal(index, isFavoritesView) {
-            if (index >= currentBooks.length) return;
-
-            const book = currentBooks[index];
-            const modal = document.getElementById('singleBookPriceModal');
-            const content = document.getElementById('singleBookPriceContent');
-            const bookKey = getBookPriceKey(book);
-            const bookPrices = getBookPrices(book);
-
-            // Ülke kodunu al (cache'den veya default)
-            let countryCode = 'TR';
-            try {
-                if (window.i18n && window.i18n.getCurrentCountry) {
-                    countryCode = window.i18n.getCurrentCountry() || 'TR';
-                }
-            } catch (error) {
-                console.error('Country get failed:', error);
-            }
-
-            let coverImage = '';
-            if (book.thumbnail) {
-                coverImage = `<img src="${book.thumbnail}" alt="${escapeHtml(book.title)}" class="book-cover" style="max-width: 200px; margin: 0 auto 20px; display: block;">`;
-            } else {
-                const initials = getBookCoverInitials(book.title);
-                coverImage = `<div class="book-cover-placeholder show" style="max-width: 200px; margin: 0 auto 20px;">${escapeHtml(initials)}</div>`;
-            }
-
-            const links = await buildPurchaseLinks(book);
-
-            content.innerHTML = `
-                <div style="text-align: center; margin-bottom: 30px;">
-                    ${coverImage}
-                    <h3 style="color: #333; margin-bottom: 10px;">${escapeHtml(book.title)}</h3>
-                    <p style="color: #666; margin-bottom: 5px;">${escapeHtml(book.author)}</p>
-                    <p style="color: #888; font-size: 0.9em;">Basım Yılı: ${escapeHtml(book.year)}</p>
-                </div>
-
-                <div class="price-comparison-section">
-                    <button class="fetch-prices-btn" id="fetchPricesBtn" onclick="fetchAllPrices('${escapeHtml(bookKey).replace(/'/g, "\\'")}', '${escapeHtml(book.title).replace(/'/g, "\\'")}', '${escapeHtml(book.isbn || '').replace(/'/g, "\\'")}')">
-                        📋 Fiyatları Listele
-                    </button>
-                    <div id="priceFetchStatus"></div>
-                    <div id="singleBookPriceTable">${generatePriceComparisonTable(bookPrices)}</div>
-                </div>
-
-                <div style="margin-top: 30px;">
-                    <h4 style="color: #333; margin-bottom: 15px;">🛒 Satın Al</h4>
-                    ${createPurchaseLinksHTML(links, book.title, countryCode)}
-                </div>
-            `;
-
-            modal.classList.add('active');
-        }
-
         function closeSingleBookPriceModal() {
             const modal = document.getElementById('singleBookPriceModal');
             modal.classList.remove('active');
         }
 
-        // Tüm favori kitaplar için fiyat çekme (API kullanarak)
-        async function fetchAllFavoritesPrices() {
-            const btn = document.getElementById('fetchAllPricesBtn');
-            const statusDiv = document.getElementById('fetchAllPricesStatus');
-
-            if (!btn || btn.disabled) return;
-
-            const favorites = getFavorites();
-            if (favorites.length === 0) {
-                alert('Favori kitap bulunamadı.');
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerHTML = '<span class="price-loading"></span> Tüm fiyatlar çekiliyor...';
-            if (statusDiv) {
-                statusDiv.innerHTML = '<div class="price-status">Tüm kitaplar için fiyatlar çekiliyor, lütfen bekleyin...</div>';
-            }
-
-            let totalFound = 0;
-            let totalProcessed = 0;
-
-            // Her kitap için sırayla fiyat çek (çok fazla istek olmaması için)
-            for (let i = 0; i < favorites.length; i++) {
-                const book = favorites[i];
-                const bookKey = getBookPriceKey(book);
-                const bookTitle = book.title;
-                const isbn = book.isbn || '';
-
-                try {
-                    // Client-side fiyat çekme
-                    const result = await fetchPricesClientSide(bookTitle, isbn);
-
-                    if (result.success && result.data.success && result.data.totalFound > 0) {
-                        const prices = result.data.prices;
-                    saveBookPrices(book, prices);
-                    totalFound += Object.keys(prices).length;
-
-                    // Tabloyu güncelle
-                    const tableContainer = document.getElementById(`priceTableContainer-${i}`);
-                    if (tableContainer) {
-                        tableContainer.innerHTML = generatePriceComparisonTable(prices);
-                    }
-                    }
-                } catch (error) {
-                    console.warn(`Kitap "${bookTitle}" için fiyat çekilemedi:`, error);
-                }
-
-                totalProcessed++;
-
-                // İlerleme durumunu güncelle
-                if (statusDiv) {
-                    statusDiv.innerHTML = `<div class="price-status">İşleniyor: ${totalProcessed}/${favorites.length} kitap... (${totalFound} fiyat bulundu)</div>`;
-                }
-
-                // Her kitap arasında kısa bir bekleme (rate limiting için)
-                if (i < favorites.length - 1) {
-                    await new Promise(resolve => setTimeout(resolve, 500));
-                }
-            }
-
-            // Sonuçları göster
-            if (statusDiv) {
-                if (totalFound > 0) {
-                    statusDiv.innerHTML = `<div class="price-status success">✓ Tamamlandı! ${totalProcessed} kitap için toplam ${totalFound} fiyat bulundu.</div>`;
-                } else {
-                    statusDiv.innerHTML = '<div class="price-status error">Fiyat bulunamadı. Lütfen daha sonra tekrar deneyin.</div>';
-                }
-            }
-
-            btn.disabled = false;
-            btn.innerHTML = '🔄 Tüm Fiyatları Otomatik Çek';
-        }
-
-        // CORS proxy servisleri listesi (daha fazla alternatif)
-        const CORS_PROXIES = [
-            {
-                name: 'allorigins',
-                url: (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
-                parseResponse: async (res) => {
-                    const data = await res.json();
-                    if (data.contents) {
-                        return JSON.parse(data.contents);
-                    }
-                    return data;
-                }
-            },
-            {
-                name: 'cors-anywhere',
-                url: (u) => `https://cors-anywhere.herokuapp.com/${u}`,
-                parseResponse: async (res) => await res.json()
-            },
-            {
-                name: 'codetabs',
-                url: (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
-                parseResponse: async (res) => await res.json()
-            },
-            {
-                name: 'corsproxy',
-                url: (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
-                parseResponse: async (res) => await res.json()
-            }
-        ];
-
-        // CORS proxy ile fetch (file:// protokolü için)
-        function getCorsProxyUrl(url) {
-            // Eğer file:// protokolü kullanılıyorsa CORS proxy kullan
-            if (window.location.protocol === 'file:' || !window.location.origin || window.location.origin === 'null') {
-                // İlk proxy'yi döndür (fallback mekanizması fetchWithTimeout içinde)
-                return CORS_PROXIES[0].url(url);
-            }
-            return url; // Normal URL kullan
-        }
-
-        // Timeout ile fetch wrapper (CORS proxy desteği ile, fallback mekanizması)
-        async function fetchWithTimeout(url, options, timeout = 30000) {
-            const useProxy = window.location.protocol === 'file:' || !window.location.origin || window.location.origin === 'null';
-
-            // Önce direkt deneme (API CORS ayarları düzeltildi, belki çalışır)
-            if (useProxy) {
-                // file:// protokolü için önce direkt deneme yap (bazı API'ler CORS'u düzelttiyse çalışabilir)
-                try {
-                    const directResponse = await new Promise((resolve, reject) => {
-                        const timer = setTimeout(() => reject(new Error('Timeout')), 5000);
-                        fetch(url, options)
-                            .then(res => {
-                                clearTimeout(timer);
-                                resolve(res);
-                            })
-                            .catch(err => {
-                                clearTimeout(timer);
-                                reject(err);
-                            });
-                    });
-                    if (directResponse.ok) {
-                        console.log('✅ Direkt fetch başarılı (CORS çalışıyor)');
-                        return directResponse;
-                    }
-                } catch (e) {
-                    console.log('⚠️ Direkt fetch başarısız, proxy deneniyor...');
-                }
-            } else {
-                // http/https protokolü için direkt fetch
-                return new Promise((resolve, reject) => {
-                    const timer = setTimeout(() => {
-                        reject(new Error('İstek zaman aşımına uğradı'));
-                    }, timeout);
-
-                    fetch(url, options)
-                        .then(response => {
-                            clearTimeout(timer);
-                            resolve(response);
-                        })
-                        .catch(error => {
-                            clearTimeout(timer);
-                            reject(error);
-                        });
-                });
-            }
-
-            // POST istekleri için özel işlem (proxy ile)
-            if (options.method === 'POST' && options.body) {
-                const bodyData = JSON.parse(options.body);
-                const params = new URLSearchParams();
-                params.append('bookTitle', bodyData.bookTitle || '');
-                params.append('isbn', bodyData.isbn || '');
-                const getUrl = url + '?' + params.toString();
-
-                // Önce AllOrigins'i dene (en güvenilir)
-                try {
-                    const allOriginsUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(getUrl)}`;
-                    console.log('🔄 AllOrigins proxy deneniyor...');
-                    console.log('📍 Proxy URL:', allOriginsUrl);
-
-                    const response = await new Promise((resolve, reject) => {
-                        const timer = setTimeout(() => reject(new Error('Timeout')), 20000);
-                        fetch(allOriginsUrl, {
-                            method: 'GET',
-                            headers: { 'Accept': 'application/json' }
-                        })
-                            .then(res => {
-                                clearTimeout(timer);
-                                resolve(res);
-                            })
-                            .catch(err => {
-                                clearTimeout(timer);
-                                reject(err);
-                            });
-                    });
-
-                    if (response.ok) {
-                        const data = await response.json();
-                        console.log('📦 AllOrigins yanıtı:', data);
-
-                        if (data.contents) {
-                            try {
-                                const parsed = JSON.parse(data.contents);
-                                console.log('📦 Parse edilmiş veri:', parsed);
-
-                                if (parsed && (parsed.success !== undefined || parsed.prices || parsed.status || parsed.error)) {
-                                    console.log('✅ AllOrigins proxy başarılı!');
-                                    return {
-                                        ok: true,
-                                        status: 200,
-                                        json: async () => parsed
-                                    };
-                                }
-                            } catch (e) {
-                                console.warn('⚠️ AllOrigins parse hatası:', e.message);
-                                console.warn('📦 Ham içerik:', data.contents);
-
-                                // Eğer "Not Found" hatası varsa, API çalışmıyor demektir
-                                if (data.contents && data.contents.includes('Not Found')) {
-                                    console.error('❌ API bulunamadı - API deploy edilmemiş olabilir');
-                                }
-                            }
-                        } else if (data.status) {
-                            // AllOrigins hata yanıtı
-                            console.warn('⚠️ AllOrigins hata:', data.status);
-                        }
-                    } else {
-                        console.warn('⚠️ AllOrigins HTTP hatası:', response.status, response.statusText);
-                    }
-                } catch (error) {
-                    console.warn('❌ AllOrigins başarısız:', error.message);
-                }
-
-                // Diğer proxy'leri dene
-                for (let i = 1; i < CORS_PROXIES.length; i++) {
-                    try {
-                        const proxy = CORS_PROXIES[i];
-                        let proxyUrl = proxy.url(getUrl);
-
-                        console.log(`🔄 Proxy deneniyor: ${proxy.name}`);
-
-                        const response = await new Promise((resolve, reject) => {
-                            const timer = setTimeout(() => reject(new Error('Timeout')), 15000);
-
-                            fetch(proxyUrl, {
-                                method: 'GET',
-                                headers: {
-                                    'Accept': 'application/json',
-                                    'X-Requested-With': 'XMLHttpRequest'
-                                }
-                            })
-                                .then(res => {
-                                    clearTimeout(timer);
-                                    resolve(res);
-                                })
-                                .catch(err => {
-                                    clearTimeout(timer);
-                                    reject(err);
-                                });
-                        });
-
-                        if (response.ok) {
-                            try {
-                                const data = proxy.parseResponse ? await proxy.parseResponse(response) : await response.json();
-
-                                if (data && (data.success !== undefined || data.prices || data.status)) {
-                                    console.log(`✅ Proxy başarılı: ${proxy.name}`);
-                                    return {
-                                        ok: true,
-                                        status: 200,
-                                        json: async () => data
-                                    };
-                                }
-                            } catch (parseError) {
-                                console.warn(`Proxy ${proxy.name} parse hatası:`, parseError.message);
-                                continue;
-                            }
-                        } else {
-                            console.warn(`Proxy ${proxy.name} HTTP hatası:`, response.status);
-                        }
-                    } catch (error) {
-                        console.warn(`❌ Proxy ${CORS_PROXIES[i].name} başarısız:`, error.message);
-                        continue;
-                    }
-                }
-
-                throw new Error('Tüm proxy servisleri başarısız. Lütfen API\'yi yeniden deploy edin (Render.com dashboard > Redeploy) veya bir web sunucusu üzerinden çalıştırın.');
-            }
-
-            // GET istekleri için proxy denemesi
-            // Önce AllOrigins'i dene
-            try {
-                const allOriginsUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-                console.log('🔄 AllOrigins proxy deneniyor (GET)...');
-
-                const response = await new Promise((resolve, reject) => {
-                    const timer = setTimeout(() => reject(new Error('Timeout')), 20000);
-                    fetch(allOriginsUrl, {
-                        method: 'GET',
-                        headers: { 'Accept': 'application/json' }
-                    })
-                        .then(res => {
-                            clearTimeout(timer);
-                            resolve(res);
-                        })
-                        .catch(err => {
-                            clearTimeout(timer);
-                            reject(err);
-                        });
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data.contents) {
-                        try {
-                            const parsed = JSON.parse(data.contents);
-                            if (parsed && (parsed.status || parsed.success !== undefined)) {
-                                console.log('✅ AllOrigins proxy başarılı (GET)!');
-                                return {
-                                    ok: true,
-                                    status: 200,
-                                    json: async () => parsed
-                                };
-                            }
-                        } catch (e) {
-                            // "Not Found" kontrolü
-                            if (data.contents && data.contents.includes('Not Found')) {
-                                console.error('❌ API bulunamadı (GET)');
-                            }
-                        }
-                    }
-                }
-            } catch (error) {
-                console.warn('AllOrigins başarısız (GET):', error.message);
-            }
-
-            // Diğer proxy'leri dene
-            for (let i = 1; i < CORS_PROXIES.length; i++) {
-                try {
-                    const proxy = CORS_PROXIES[i];
-                    const proxyUrl = proxy.url(url);
-
-                    const response = await new Promise((resolve, reject) => {
-                        const timer = setTimeout(() => reject(new Error('Timeout')), 10000);
-
-                        fetch(proxyUrl, { method: 'GET' })
-                            .then(res => {
-                                clearTimeout(timer);
-                                resolve(res);
-                            })
-                            .catch(err => {
-                                clearTimeout(timer);
-                                reject(err);
-                            });
-                    });
-
-                    if (response.ok) {
-                        return response;
-                    }
-                } catch (error) {
-                    console.warn(`Proxy ${CORS_PROXIES[i].name} başarısız:`, error.message);
-                    continue;
-                }
-            }
-
-            throw new Error('Tüm proxy servisleri başarısız');
-        }
-
-        // API kodları kaldırıldı, direkt client-side kullanılıyor
-        // Client-side fiyat çekme (API olmadan, fallback)
-        async function fetchPricesClientSide(bookTitle, isbn) {
-            console.log('🚀 fetchPricesClientSide başlatıldı:', { bookTitle, isbn });
-            
-            const sites = [
-                { key: 'dr', name: 'D&R', fetchFn: fetchDRPrice },
-                { key: 'bkm', name: 'BKM Kitap', fetchFn: fetchBKMPrice },
-                { key: 'kitapyurdu', name: 'Kitapyurdu', fetchFn: fetchKitapyurduPrice },
-                { key: 'hepsiburada', name: 'Hepsiburada', fetchFn: fetchHepsiburadaPrice },
-                { key: 'trendyol', name: 'Trendyol', fetchFn: fetchTrendyolPrice },
-                { key: 'amazon', name: 'Amazon', fetchFn: fetchAmazonPrice }
-            ];
-
-            const prices = {};
-            const results = [];
-
-            // Paralel olarak tüm sitelerden fiyat çek
-            const fetchPromises = sites.map(async (site) => {
-                try {
-                    console.log(`🔍 ${site.name} fiyat çekiliyor...`);
-                    const price = await site.fetchFn(bookTitle, isbn);
-                    console.log(`💰 ${site.name} sonuç:`, price);
-                    
-                    if (price && price > 0 && !isNaN(price)) {
-                        prices[site.key] = price;
-                        results.push({
-                            site: site.key,
-                            siteName: site.name,
-                            price: price,
-                            success: true
-                        });
-                        console.log(`✅ ${site.name}: ${price} TL bulundu`);
-                    } else {
-                        console.log(`❌ ${site.name}: Fiyat bulunamadı veya geçersiz (${price})`);
-                        results.push({
-                            site: site.key,
-                            siteName: site.name,
-                            price: null,
-                            success: false
-                        });
-                    }
-                } catch (error) {
-                    console.error(`❌ ${site.name} fiyat çekilemedi:`, error);
-                    console.error('Hata detayı:', error.message, error.stack);
-                    results.push({
-                        site: site.key,
-                        siteName: site.name,
-                        price: null,
-                        success: false,
-                        error: error.message
-                    });
-                }
-            });
-
-            await Promise.allSettled(fetchPromises);
-
-            // En iyi fiyatı bul
-            const validPrices = Object.entries(prices).map(([key, price]) => ({
-                site: key,
-                siteName: sites.find(s => s.key === key)?.name || key,
-                price: price
-            }));
-
-            let bestPrice = null;
-            if (validPrices.length > 0) {
-                bestPrice = validPrices.reduce((min, current) =>
-                    current.price < min.price ? current : min
-                );
-            }
-
-            console.log(`📊 Client-side fiyat çekme tamamlandı: ${validPrices.length} fiyat bulundu`);
-            console.log('📊 Bulunan fiyatlar:', prices);
-            console.log('📊 Sonuçlar:', results);
-
-            return {
-                success: validPrices.length > 0,
-                data: {
-                    success: validPrices.length > 0,
-                    bookTitle: bookTitle,
-                    isbn: isbn,
-                    prices: prices,
-                    results: results,
-                    bestPrice: bestPrice,
-                    totalFound: validPrices.length,
-                    timestamp: new Date().toISOString()
-                },
-                error: validPrices.length === 0 ? 'Client-side fiyat çekme başarısız - Tüm sitelerden fiyat çekilmeye çalışıldı ancak sonuç alınamadı' : null
-            };
-        }
-
-        // Favoriler modal'ındaki tek bir kitap için fiyat çekme (API kullanarak)
-        async function fetchPricesForBook(index, bookKey, bookTitle, isbn) {
-            const btn = document.getElementById(`fetchPricesBtn-${index}`);
-            const statusDiv = document.getElementById(`priceFetchStatus-${index}`);
-
-            if (!btn || btn.disabled) return;
-
-            btn.disabled = true;
-            btn.innerHTML = '<span class="price-loading"></span> Fiyatlar çekiliyor...';
-            if (statusDiv) {
-                statusDiv.innerHTML = '<div class="price-status">Fiyatlar çekiliyor, lütfen bekleyin...</div>';
-            }
-
-            try {
-                // Client-side fiyat çekme
-                const result = await fetchPricesClientSide(bookTitle, isbn || '');
-
-                if (!result.success) {
-                    if (result.data && result.data.totalFound === 0) {
-                        throw new Error('Fiyat bulunamadı. Tüm sitelerden fiyat çekilmeye çalışıldı ancak sonuç alınamadı. Lütfen daha sonra tekrar deneyin veya fiyatları manuel olarak kontrol edin.');
-                    }
-                    throw new Error(result.error || 'Fiyat çekme hatası');
-                }
-
-                const data = result.data;
-
-                // API yanıtını kontrol et - farklı formatları destekle
-                let prices = {};
-                let totalFound = 0;
-                let results = [];
-                let bestPrice = null;
-
-                if (data) {
-                    // Format 1: { success: true, prices: {...}, totalFound: ... }
-                    if (data.prices && typeof data.prices === 'object') {
-                        prices = data.prices;
-                        totalFound = Object.keys(prices).filter(k => prices[k] && prices[k] > 0).length;
-                        results = Object.entries(prices)
-                            .filter(([k, v]) => v && v > 0)
-                            .map(([k, v]) => ({ site: k, siteName: k, price: v, success: true }));
-                    }
-                    // Format 2: { success: true, data: { prices: {...} } }
-                    else if (data.data && data.data.prices) {
-                        prices = data.data.prices;
-                        totalFound = data.data.totalFound || Object.keys(prices).filter(k => prices[k] && prices[k] > 0).length;
-                        results = data.data.results || [];
-                    }
-                    // Format 3: Direkt prices objesi
-                    else if (data.success && data.totalFound !== undefined) {
-                        prices = data.prices || {};
-                        totalFound = data.totalFound || 0;
-                        results = data.results || [];
-                        bestPrice = data.bestPrice || null;
-                    }
-                }
-
-                if (totalFound > 0 && Object.keys(prices).length > 0) {
-                    // En iyi fiyatı bul
-                    if (!bestPrice) {
-                        const validPrices = Object.entries(prices)
-                            .filter(([k, v]) => v && v > 0)
-                            .map(([k, v]) => ({ site: k, siteName: k, price: v }));
-                        if (validPrices.length > 0) {
-                            bestPrice = validPrices.reduce((min, current) =>
-                                current.price < min.price ? current : min
-                            );
-                        }
-                    }
-
-                    // Bulunan fiyatları listeleyelim - daha okunabilir format
-                    const foundPricesList = results.length > 0
-                        ? results
-                            .filter(r => r.success && r.price)
-                            .map(r => `<strong>${r.siteName || r.site}</strong>: ${r.price.toFixed(2)} ₺`)
-                            .join(' | ')
-                        : Object.entries(prices)
-                            .filter(([k, v]) => v && v > 0)
-                            .map(([k, v]) => `<strong>${k}</strong>: ${v.toFixed(2)} ₺`)
-                            .join(' | ');
-
-                    if (statusDiv) {
-                        statusDiv.innerHTML = `<div class="price-status success">✓ ${totalFound} siteden fiyat bulundu!<br><div style="margin-top: 8px; font-size: 13px;">${foundPricesList}</div>${bestPrice ? `<br>🏆 <strong>En iyi fiyat:</strong> ${bestPrice.siteName || bestPrice.site} - ${bestPrice.price.toFixed(2)} ₺` : ''}</div>`;
-                    }
-
-                    // Tabloyu güncelle
-                    const tableContainer = document.getElementById(`priceTableContainer-${index}`);
-                    if (tableContainer) {
-                        tableContainer.innerHTML = generatePriceComparisonTable(prices);
-                    }
-
-                    // Otomatik kaydet
-                    const book = currentBooks[index];
-                    if (book) {
-                        saveBookPrices(book, prices);
-                    }
-                } else {
-                    // Fiyat bulunamadı
-                    if (statusDiv) {
-                    statusDiv.innerHTML = `<div class="price-status error">
-                            ❌ Fiyat bulunamadı.<br>
-                        <small style="display: block; margin-top: 8px; color: #666;">
-                            💡 <strong>Çözüm önerileri:</strong><br>
-                            • Fiyatları manuel olarak kontrol etmek için kitap kartındaki site linklerine tıklayın<br>
-                                • Internet bağlantınızı kontrol edin<br>
-                                • Birkaç dakika sonra tekrar deneyin<br>
-                                • Console'da hata mesajlarını kontrol edin (F12)
-                            </small>
-                        </div>`;
-                    }
-                }
-            } catch (error) {
-                console.error('Fiyat çekme hatası:', error);
-                if (statusDiv) {
-                    // file:// protokolü kontrolü
-                    const isFileProtocol = window.location.protocol === 'file:';
-                    let errorMsg = error.message;
-
-                    if (isFileProtocol) {
-                        errorMsg = '⚠️ Dosya doğrudan açıldığı için CORS hatası oluşuyor.';
-                    }
-
-                    statusDiv.innerHTML = `<div class="price-status error">
-                        ❌ ${errorMsg}<br>
-                        <small style="display: block; margin-top: 12px; color: #666; line-height: 1.6;">
-                            ${isFileProtocol ? `
-                            <strong style="color: #d32f2f; display: block; margin-bottom: 8px;">🔴 ÖNEMLİ: Web Sunucusu Gerekli!</strong>
-                            Dosyayı doğrudan açtığınız için (file://) CORS kısıtlamaları nedeniyle fiyatlar çekilemiyor.<br><br>
-                            <strong>✅ Çözüm - Web Sunucusu Kullanın:</strong><br>
-                            <code style="background: #f5f5f5; padding: 4px 8px; border-radius: 4px; display: inline-block; margin: 4px 0;">
-                                cd www<br>
-                                python -m http.server 8000
-                            </code><br><br>
-                            Sonra tarayıcıda şu adresi açın:<br>
-                            <code style="background: #f5f5f5; padding: 4px 8px; border-radius: 4px; display: inline-block; margin: 4px 0;">
-                                http://localhost:8000/index.html
-                            </code>
-                            ` : `
-                            💡 <strong>Otomatik API algılama aktif</strong> - Tüm API'ler deneniyor...<br>
-                            • Birkaç saniye bekleyip tekrar deneyin<br>
-                            • API'ler geçici olarak kullanılamıyor olabilir<br>
-                            • Fiyatları manuel olarak kontrol etmek için site linklerine tıklayın
-                            `}
-                        </small>
-                    </div>`;
-                }
-            }
-
-            btn.disabled = false;
-            btn.innerHTML = '📋 Fiyatları Listele';
-        }
-
-        // Fiyat çekme fonksiyonları (API kullanarak)
-        async function fetchAllPrices(bookKey, bookTitle, isbn) {
-            const btn = document.getElementById('fetchPricesBtn');
-            const statusDiv = document.getElementById('priceFetchStatus');
-
-            if (!btn || btn.disabled) return;
-
-            btn.disabled = true;
-            btn.innerHTML = '<span class="price-loading"></span> Fiyatlar çekiliyor...';
-            statusDiv.innerHTML = '<div class="price-status">Fiyatlar çekiliyor, lütfen bekleyin...</div>';
-
-            try {
-                // Client-side fiyat çekme
-                const result = await fetchPricesClientSide(bookTitle, isbn || '');
-
-                if (!result.success) {
-                    if (result.data && result.data.totalFound === 0) {
-                        throw new Error('Fiyat bulunamadı. Tüm sitelerden fiyat çekilmeye çalışıldı ancak sonuç alınamadı. Lütfen daha sonra tekrar deneyin veya fiyatları manuel olarak kontrol edin.');
-                    }
-                    throw new Error(result.error || 'Fiyat çekme hatası');
-                }
-
-                const data = result.data;
-
-                // API yanıtını kontrol et - farklı formatları destekle
-                let prices = {};
-                let totalFound = 0;
-                let results = [];
-                let bestPrice = null;
-
-                if (data) {
-                    // Format 1: { success: true, prices: {...}, totalFound: ... }
-                    if (data.prices && typeof data.prices === 'object') {
-                        prices = data.prices;
-                        totalFound = Object.keys(prices).filter(k => prices[k] && prices[k] > 0).length;
-                        results = Object.entries(prices)
-                            .filter(([k, v]) => v && v > 0)
-                            .map(([k, v]) => ({ site: k, siteName: k, price: v, success: true }));
-                    }
-                    // Format 2: { success: true, data: { prices: {...} } }
-                    else if (data.data && data.data.prices) {
-                        prices = data.data.prices;
-                        totalFound = data.data.totalFound || Object.keys(prices).filter(k => prices[k] && prices[k] > 0).length;
-                        results = data.data.results || [];
-                    }
-                    // Format 3: Direkt prices objesi
-                    else if (data.success && data.totalFound !== undefined) {
-                        prices = data.prices || {};
-                        totalFound = data.totalFound || 0;
-                        results = data.results || [];
-                        bestPrice = data.bestPrice || null;
-                    }
-                }
-
-                if (totalFound > 0 && Object.keys(prices).length > 0) {
-                    // En iyi fiyatı bul
-                    if (!bestPrice) {
-                        const validPrices = Object.entries(prices)
-                            .filter(([k, v]) => v && v > 0)
-                            .map(([k, v]) => ({ site: k, siteName: k, price: v }));
-                        if (validPrices.length > 0) {
-                            bestPrice = validPrices.reduce((min, current) =>
-                                current.price < min.price ? current : min
-                            );
-                        }
-                    }
-
-                // Bulunan fiyatları listeleyelim - daha okunabilir format
-                    const foundPricesList = results.length > 0
-                        ? results
-                            .filter(r => r.success && r.price)
-                            .map(r => `<strong>${r.siteName || r.site}</strong>: ${r.price.toFixed(2)} ₺`)
-                            .join(' | ')
-                        : Object.entries(prices)
-                            .filter(([k, v]) => v && v > 0)
-                            .map(([k, v]) => `<strong>${k}</strong>: ${v.toFixed(2)} ₺`)
-                            .join(' | ');
-
-                    statusDiv.innerHTML = `<div class="price-status success">✓ ${totalFound} siteden fiyat bulundu!<br><div style="margin-top: 8px; font-size: 13px;">${foundPricesList}</div>${bestPrice ? `<br>🏆 <strong>En iyi fiyat:</strong> ${bestPrice.siteName || bestPrice.site} - ${bestPrice.price.toFixed(2)} ₺` : ''}</div>`;
-
-                // Tabloyu güncelle
-                const tableContainer = document.getElementById('singleBookPriceTable');
-                if (tableContainer) {
-                    tableContainer.innerHTML = generatePriceComparisonTable(prices);
-                }
-
-                // Otomatik kaydet
-                const book = currentBooks.find(b => getBookPriceKey(b) === bookKey);
-                if (book) {
-                    saveBookPrices(book, prices);
-                }
-            } else {
-                    // Fiyat bulunamadı
-                statusDiv.innerHTML = `<div class="price-status error">
-                        ❌ Fiyat bulunamadı.<br>
-                    <small style="display: block; margin-top: 8px; color: #666;">
-                        💡 <strong>Çözüm önerileri:</strong><br>
-                        • Fiyatları manuel olarak kontrol etmek için aşağıdaki site linklerine tıklayın<br>
-                            • API sunucusunun çalıştığından emin olun<br>
-                            • Birkaç dakika sonra tekrar deneyin<br>
-                            • Console'da hata mesajlarını kontrol edin (F12)
-                        </small>
-                    </div>`;
-                }
-            } catch (error) {
-                console.error('Fiyat çekme hatası:', error);
-
-                // file:// protokolü kontrolü
-                const isFileProtocol = window.location.protocol === 'file:';
-                let errorMsg = error.message;
-
-                if (isFileProtocol) {
-                    errorMsg = '⚠️ Dosya doğrudan açıldığı için CORS hatası oluşuyor.';
-                }
-
-                statusDiv.innerHTML = `<div class="price-status error">
-                    ❌ ${errorMsg}<br>
-                    <small style="display: block; margin-top: 12px; color: #666; line-height: 1.6;">
-                        ${isFileProtocol ? `
-                        <strong style="color: #d32f2f; display: block; margin-bottom: 8px;">🔴 ÖNEMLİ: Web Sunucusu Gerekli!</strong>
-                        Dosyayı doğrudan açtığınız için (file://) CORS kısıtlamaları nedeniyle fiyatlar çekilemiyor.<br><br>
-                        <strong>✅ Çözüm - Web Sunucusu Kullanın:</strong><br>
-                        <code style="background: #f5f5f5; padding: 4px 8px; border-radius: 4px; display: inline-block; margin: 4px 0;">
-                            cd www<br>
-                            python -m http.server 8000
-                        </code><br><br>
-                        Sonra tarayıcıda şu adresi açın:<br>
-                        <code style="background: #f5f5f5; padding: 4px 8px; border-radius: 4px; display: inline-block; margin: 4px 0;">
-                            http://localhost:8000/index.html
-                        </code>
-                        ` : `
-                        💡 <strong>Çözüm:</strong><br>
-                        • Render.com dashboard'a gidin<br>
-                        • API servisinizi bulun<br>
-                        • "Redeploy" veya "Manual Deploy" butonuna tıklayın<br>
-                        • Deploy tamamlandıktan sonra tekrar deneyin
-                        `}
-                    </small>
-                </div>`;
-            }
-
-            btn.disabled = false;
-            btn.innerHTML = '📋 Fiyatları Listele';
-        }
-
-        // CORS proxy kullanarak HTML çekme
-        async function fetchWithProxy(url) {
-            // Çalışan ve güvenilir proxy servisleri (CORS sorunlarını minimize etmek için)
-            const proxies = [
-                // 1. AllOrigins (JSON endpoint) - En güvenilir, CORS desteği iyi
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, type: 'json', timeout: 12000 },
-                // 2. CodeTabs Proxy - Güvenilir alternatif
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`, type: 'html', timeout: 10000 },
-                // 3. AllOrigins (raw endpoint) - Hızlı alternatif
-                { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, type: 'html', timeout: 10000 },
-                // 4. CORS Anywhere (public instance)
-                { url: `https://cors-anywhere.herokuapp.com/${encodeURIComponent(url)}`, type: 'html', timeout: 8000 },
-                // 5. AllOrigins (alternatif domain)
-                { url: `https://allorigins.win/get?url=${encodeURIComponent(url)}`, type: 'json', timeout: 10000 },
-                // 6. CORS Proxy
-                { url: `https://corsproxy.io/?${encodeURIComponent(url)}`, type: 'html', timeout: 8000 },
-                // 7. CORS.sh
-                { url: `https://api.cors.sh/${encodeURIComponent(url)}`, type: 'html', timeout: 8000 },
-                // 8. ProxyCORS
-                { url: `https://proxycors.com/api?url=${encodeURIComponent(url)}`, type: 'json', timeout: 8000 },
-                // 9. YACDN
-                { url: `https://yacdn.org/proxy/${encodeURIComponent(url)}`, type: 'html', timeout: 8000 },
-                // 10. ThingProxy
-                { url: `https://thingproxy.freeboard.io/fetch/${encodeURIComponent(url)}`, type: 'html', timeout: 8000 }
-            ];
-
-            // Tüm proxy'leri paralel dene (daha hızlı sonuç için)
-            const promises = proxies.map(async (proxy, index) => {
-                try {
-                    const timeoutPromise = new Promise((_, reject) =>
-                        setTimeout(() => reject(new Error('Timeout')), proxy.timeout)
-                    );
-
-                    const fetchPromise = fetch(proxy.url, {
-                        method: 'GET',
-                        headers: {
-                            'Accept': proxy.type === 'json' ? 'application/json' : 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-                            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                            'Accept-Language': 'tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7'
-                        },
-                        mode: 'cors',
-                        cache: 'no-cache',
-                        credentials: 'omit'
-                    });
-
-                    const response = await Promise.race([fetchPromise, timeoutPromise]);
-
-                    if (response && response.ok) {
-                        let text = await response.text();
-
-                        // JSON endpoint'lerden gelen veriyi parse et
-                        if (proxy.type === 'json') {
-                            try {
-                                const json = JSON.parse(text);
-                                text = json.contents || json.content || json.data || json.body || text;
-                            } catch (e) {
-                                // JSON parse edilemezse olduğu gibi kullan
-                            }
-                        }
-
-                        // ProxyCORS özel parsing
-                        if (proxy.url.includes('proxycors.com')) {
-                            try {
-                                const json = JSON.parse(text);
-                                text = json.data || json.content || json.body || text;
-                            } catch (e) {}
-                        }
-
-                        // CORS.sh özel parsing
-                        if (proxy.url.includes('cors.sh')) {
-                            try {
-                                const json = JSON.parse(text);
-                                text = json.data || json.content || json.html || text;
-                            } catch (e) {}
-                        }
-
-                        // Geçerli HTML içeriği kontrolü
-                        if (text && typeof text === 'string' && text.length > 100) {
-                            return { success: true, text, index: index + 1, proxy: proxy.url.split('/')[2] };
-                        }
-                    }
-                } catch (error) {
-                    // Hataları sessizce yakala, bir sonraki proxy'ye geç
-                    return { success: false, error: error.message, index: index + 1 };
-                }
-                return { success: false, error: 'Invalid response', index: index + 1 };
-            });
-
-            // Tüm sonuçları bekle ve ilk başarılı olanı döndür
-            const results = await Promise.allSettled(promises);
-
-            for (const result of results) {
-                if (result.status === 'fulfilled' && result.value.success) {
-                    console.log(`✓ Proxy başarılı: ${result.value.index}. servis (${result.value.proxy})`);
-                    return result.value.text;
-                }
-            }
-
-            // Tüm proxy'ler başarısız olduysa detaylı hata mesajı
-            const errors = results
-                .filter(r => r.status === 'fulfilled' && !r.value.success)
-                .map(r => `Proxy ${r.value.index}: ${r.value.error}`)
-                .join(', ');
-
-            throw new Error(`Tüm proxy servisleri başarısız oldu. Hatalar: ${errors || 'Bilinmeyen hata'}. Lütfen daha sonra tekrar deneyin veya fiyatları manuel olarak kontrol edin.`);
-        }
-
-        // D&R fiyat çekme
-        async function fetchDRPrice(bookTitle, isbn) {
-            console.log('🔍 D&R fiyat çekme başlatıldı:', { bookTitle, isbn });
-            // Retry mekanizması - 2 kez dene
-            for (let attempt = 0; attempt < 2; attempt++) {
-                try {
-                    const searchUrl = `https://www.dr.com.tr/search?q=${encodeURIComponent(isbn || bookTitle)}`;
-                    console.log('📡 D&R URL:', searchUrl);
-                    const html = await fetchWithProxy(searchUrl);
-                    console.log('📄 D&R HTML alındı, uzunluk:', html?.length || 0);
-                    
-                    if (!html || typeof html !== 'string' || html.length < 100) {
-                        throw new Error('HTML içeriği alınamadı veya yetersiz');
-                    }
-
-                if (!html || html.length < 100) {
-                    throw new Error('HTML içeriği yetersiz');
-                }
-
-                // JSON-LD structured data'dan fiyat çek (en güvenilir)
-                const jsonLdRegex = /<script[^>]*type=["']application\/ld\+json["'][^>]*>(.*?)<\/script>/gis;
-                const jsonMatches = html.match(jsonLdRegex);
-                if (jsonMatches) {
-                    for (const match of jsonMatches) {
-                        try {
-                            const jsonStr = match.replace(/<script[^>]*>|<\/script>/gi, '');
-                            const json = JSON.parse(jsonStr);
-                            if (json.offers && json.offers.price) {
-                                const price = parseFloat(json.offers.price);
-                                if (price > 10 && price < 10000) {
-                                    console.log('D&R JSON fiyat bulundu:', price);
-                                    return price;
-                                }
-                            }
-                            if (json.price) {
-                                const price = parseFloat(json.price);
-                                if (price > 10 && price < 10000) {
-                                    console.log('D&R JSON price bulundu:', price);
-                                    return price;
-                                }
-                            }
-                        } catch (e) {}
-                    }
-                }
-
-                // Daha kapsamlı fiyat regex'leri
-                const pricePatterns = [
-                    /data-price=["']([0-9,\.]+)["']/gi,
-                    /data-price=([0-9,\.]+)/gi,
-                    /"price":\s*"([0-9,\.]+)"/gi,
-                    /"price":\s*([0-9,\.]+)/gi,
-                    /price["']?\s*:\s*["']?([0-9,\.]+)/gi,
-                    /<span[^>]*class[^>]*["']price["'][^>]*>[\s]*([0-9,\.]+)[\s]*(?:TL|₺)?/gi,
-                    /<div[^>]*class[^>]*["']price["'][^>]*>[\s]*([0-9,\.]+)[\s]*(?:TL|₺)?/gi,
-                    /(?:fiyat|price)[^>]*>[\s]*([0-9]{1,4}(?:[.,][0-9]{2})?)[\s]*(?:TL|₺)/gi
-                ];
-
-                const foundPrices = [];
-                for (const pattern of pricePatterns) {
-                    const matches = html.match(pattern);
-                    if (matches) {
-                        for (const match of matches) {
-                            const priceText = match.replace(/[^0-9,.]/g, '').replace(',', '.');
-                            const price = parseFloat(priceText);
-                            if (price > 10 && price < 10000 && !foundPrices.includes(price)) {
-                                foundPrices.push(price);
-                            }
-                        }
-                    }
-                }
-
-                // En yaygın fiyatı bul (en çok geçen)
-                if (foundPrices.length > 0) {
-                    const priceCounts = {};
-                    foundPrices.forEach(p => {
-                        priceCounts[p] = (priceCounts[p] || 0) + 1;
-                    });
-                    const mostCommonPrice = Object.keys(priceCounts).reduce((a, b) =>
-                        priceCounts[a] > priceCounts[b] ? a : b
-                    );
-                    const finalPrice = parseFloat(mostCommonPrice);
-                    console.log('D&R fiyat bulundu:', finalPrice);
-                    return finalPrice;
-                }
-
-                // Genel fiyat arama (son çare) - daha spesifik
-                const generalPriceRegex = /([0-9]{2,4}(?:\.[0-9]{2})?)[\s]*(?:TL|₺|lira|TRY)/gi;
-                const generalMatches = html.match(generalPriceRegex);
-                if (generalMatches) {
-                    const prices = generalMatches.map(m => parseFloat(m.replace(/[^0-9.]/g, '')))
-                        .filter(p => p > 10 && p < 10000);
-                    if (prices.length > 0) {
-                        // Ortalama fiyatı al (daha güvenilir)
-                        const avgPrice = prices.reduce((a, b) => a + b, 0) / prices.length;
-                        console.log('D&R genel fiyat bulundu:', avgPrice);
-                        return Math.round(avgPrice * 100) / 100;
-                    }
-                }
-
-                // Fiyat bulunamadıysa ve son deneme değilse tekrar dene
-                if (attempt < 1) {
-                    await new Promise(resolve => setTimeout(resolve, 1000)); // 1 saniye bekle
-                    continue;
-                }
-                } catch (error) {
-                    console.error(`D&R fiyat çekme hatası (deneme ${attempt + 1}/2):`, error.message);
-                    if (attempt < 1) {
-                        // Son deneme değilse tekrar dene
-                        await new Promise(resolve => setTimeout(resolve, 1000));
-                        continue;
-                    }
-                    // Son deneme de başarısız oldu, sessizce devam et
-                }
-            }
-            return null;
-        }
-
-        // BKM Kitap fiyat çekme
-        async function fetchBKMPrice(bookTitle, isbn) {
-            try {
-                let searchUrl;
-                if (isbn) {
-                    searchUrl = `https://www.bkmkitap.com/kitap/${isbn.replace(/[-\s]/g, '')}`;
-                } else {
-                    searchUrl = `https://www.bkmkitap.com/arama?q=${encodeURIComponent(bookTitle)}`;
-                }
-
-                const html = await fetchWithProxy(searchUrl);
-
-                // JSON-LD structured data'dan fiyat çek (en güvenilir)
-                const jsonLdRegex = /<script[^>]*type=["']application\/ld\+json["'][^>]*>(.*?)<\/script>/gis;
-                const jsonMatches = html.match(jsonLdRegex);
-                if (jsonMatches) {
-                    for (const match of jsonMatches) {
-                        try {
-                            const jsonStr = match.replace(/<script[^>]*>|<\/script>/gi, '');
-                            const json = JSON.parse(jsonStr);
-                            if (json.offers && json.offers.price) {
-                                const price = parseFloat(json.offers.price);
-                                if (price > 10 && price < 10000) {
-                                    console.log('BKM JSON fiyat bulundu:', price);
-                                    return price;
-                                }
-                            }
-                            if (json.price) {
-                                const price = parseFloat(json.price);
-                                if (price > 10 && price < 10000) {
-                                    console.log('BKM JSON price bulundu:', price);
-                                    return price;
-                                }
-                            }
-                        } catch (e) {}
-                    }
-                }
-
-                // BKM fiyat regex'leri
-                const pricePatterns = [
-                    /(?:fiyat|price|amount)[^>]*>[\s]*([0-9]{1,3}(?:\.[0-9]{2})?)[\s]*(?:TL|₺)/gi,
-                    /<span[^>]*class[^>]*price[^>]*>[\s]*([0-9,\.]+)[\s]*(?:TL|₺)/gi,
-                    /data-price=["']([0-9,\.]+)["']/gi,
-                    /"price":\s*"([0-9,\.]+)"/gi,
-                    /"price":\s*([0-9,\.]+)/gi,
-                    /class="price"[^>]*>[\s]*([0-9,\.]+)/gi
-                ];
-
-                for (const pattern of pricePatterns) {
-                    const matches = html.match(pattern);
-                    if (matches) {
-                        for (const match of matches) {
-                            const priceText = match.replace(/[^0-9,.]/g, '').replace(',', '.');
-                            const price = parseFloat(priceText);
-                            if (price > 10 && price < 10000) {
-                                console.log('BKM fiyat bulundu:', price);
-                                return price;
-                            }
-                        }
-                    }
-                }
-            } catch (error) {
-                console.error('BKM fiyat çekme hatası:', error);
-            }
-            return null;
-        }
-
-        // Kitapyurdu fiyat çekme
-        async function fetchKitapyurduPrice(bookTitle, isbn) {
-            try {
-                let searchUrl;
-                if (isbn) {
-                    searchUrl = `https://www.kitapyurdu.com/index.php?route=product/search&filter_name=${encodeURIComponent(isbn)}`;
-                } else {
-                    searchUrl = `https://www.kitapyurdu.com/index.php?route=product/search&filter_name=${encodeURIComponent(bookTitle)}`;
-                }
-
-                const html = await fetchWithProxy(searchUrl);
-
-                // Kitapyurdu fiyat regex'leri
-                const pricePatterns = [
-                    /(?:fiyat|price)[^>]*>[\s]*([0-9]{1,3}(?:\.[0-9]{2})?)[\s]*(?:TL|₺)/gi,
-                    /<span[^>]*class[^>]*price[^>]*>[\s]*([0-9,\.]+)[\s]*(?:TL|₺)/gi,
-                    /data-price=["']([0-9,\.]+)["']/gi,
-                    /"price":\s*"([0-9,\.]+)"/gi,
-                    /class="price"[^>]*>[\s]*([0-9,\.]+)/gi,
-                    /<div[^>]*class[^>]*fiyat[^>]*>[\s]*([0-9,\.]+)/gi
-                ];
-
-                for (const pattern of pricePatterns) {
-                    const matches = html.match(pattern);
-                    if (matches) {
-                        for (const match of matches) {
-                            const priceText = match.replace(/[^0-9,.]/g, '').replace(',', '.');
-                            const price = parseFloat(priceText);
-                            if (price > 10 && price < 10000) {
-                                console.log('Kitapyurdu fiyat bulundu:', price);
-                                return price;
-                            }
-                        }
-                    }
-                }
-            } catch (error) {
-                console.error('Kitapyurdu fiyat çekme hatası:', error);
-            }
-            return null;
-        }
-
-        // Hepsiburada fiyat çekme
-        async function fetchHepsiburadaPrice(bookTitle, isbn) {
-            try {
-                const searchUrl = `https://www.hepsiburada.com/ara?q=${encodeURIComponent(isbn || bookTitle)}`;
-                const html = await fetchWithProxy(searchUrl);
-
-                // Hepsiburada fiyat regex'leri
-                const pricePatterns = [
-                    /(?:fiyat|price|amount)[^>]*>[\s]*([0-9]{1,3}(?:\.[0-9]{2})?)[\s]*(?:TL|₺)/gi,
-                    /<span[^>]*class[^>]*price[^>]*>[\s]*([0-9,\.]+)[\s]*(?:TL|₺)/gi,
-                    /data-price=["']([0-9,\.]+)["']/gi,
-                    /"price":\s*"([0-9,\.]+)"/gi,
-                    /"price":\s*([0-9,\.]+)/gi,
-                    /class="price"[^>]*>[\s]*([0-9,\.]+)/gi
-                ];
-
-                for (const pattern of pricePatterns) {
-                    const matches = html.match(pattern);
-                    if (matches) {
-                        for (const match of matches) {
-                            const priceText = match.replace(/[^0-9,.]/g, '').replace(',', '.');
-                            const price = parseFloat(priceText);
-                            if (price > 10 && price < 10000) {
-                                console.log('Hepsiburada fiyat bulundu:', price);
-                                return price;
-                            }
-                        }
-                    }
-                }
-            } catch (error) {
-                console.error('Hepsiburada fiyat çekme hatası:', error);
-            }
-            return null;
-        }
-
-        // Trendyol fiyat çekme
-        async function fetchTrendyolPrice(bookTitle, isbn) {
-            try {
-                const searchUrl = `https://www.trendyol.com/sr?q=${encodeURIComponent(isbn || bookTitle)}`;
-                const html = await fetchWithProxy(searchUrl);
-
-                // Trendyol fiyat regex'leri
-                const pricePatterns = [
-                    /(?:fiyat|price|amount)[^>]*>[\s]*([0-9]{1,3}(?:\.[0-9]{2})?)[\s]*(?:TL|₺)/gi,
-                    /<span[^>]*class[^>]*price[^>]*>[\s]*([0-9,\.]+)[\s]*(?:TL|₺)/gi,
-                    /data-price=["']([0-9,\.]+)["']/gi,
-                    /"price":\s*"([0-9,\.]+)"/gi,
-                    /"price":\s*([0-9,\.]+)/gi,
-                    /class="price"[^>]*>[\s]*([0-9,\.]+)/gi
-                ];
-
-                for (const pattern of pricePatterns) {
-                    const matches = html.match(pattern);
-                    if (matches) {
-                        for (const match of matches) {
-                            const priceText = match.replace(/[^0-9,.]/g, '').replace(',', '.');
-                            const price = parseFloat(priceText);
-                            if (price > 10 && price < 10000) {
-                                console.log('Trendyol fiyat bulundu:', price);
-                                return price;
-                            }
-                        }
-                    }
-                }
-            } catch (error) {
-                console.error('Trendyol fiyat çekme hatası:', error);
-            }
-            return null;
-        }
-
-        // Amazon fiyat çekme
-        async function fetchAmazonPrice(bookTitle, isbn) {
-            try {
-                const searchUrl = `https://www.amazon.com.tr/s?k=${encodeURIComponent(isbn || bookTitle)}`;
-                const html = await fetchWithProxy(searchUrl);
-
-                // Amazon fiyat regex'leri
-                const pricePatterns = [
-                    /(?:fiyat|price|amount)[^>]*>[\s]*([0-9]{1,3}(?:\.[0-9]{2})?)[\s]*(?:TL|₺)/gi,
-                    /<span[^>]*class[^>]*price[^>]*>[\s]*([0-9,\.]+)[\s]*(?:TL|₺)/gi,
-                    /data-price=["']([0-9,\.]+)["']/gi,
-                    /"price":\s*"([0-9,\.]+)"/gi,
-                    /"price":\s*([0-9,\.]+)/gi,
-                    /class="a-price"[^>]*>[\s]*([0-9,\.]+)/gi
-                ];
-
-                for (const pattern of pricePatterns) {
-                    const matches = html.match(pattern);
-                    if (matches) {
-                        for (const match of matches) {
-                            const priceText = match.replace(/[^0-9,.]/g, '').replace(',', '.');
-                            const price = parseFloat(priceText);
-                            if (price > 10 && price < 10000) {
-                                console.log('Amazon fiyat bulundu:', price);
-                                return price;
-                            }
-                        }
-                    }
-                }
-            } catch (error) {
-                console.error('Amazon fiyat çekme hatası:', error);
-            }
-            return null;
-        }
+        // NOT: Eski proxy tabanlı fiyat kazıma kaldırıldı (ücretsiz CORS proxy'leri kapandı,
+        // mağazalar bot koruması kullanıyor). Artık mağaza yönlendirme modu kullanılıyor.
 
         // Modal dışına tıklandığında kapat
         document.addEventListener('click', function(e) {
@@ -7992,7 +6398,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
     <div class="ad-container ad-footer" data-ad-slot="footer-ad">
         <ins class="adsbygoogle"
              style="display:block"
-             data-ad-client="ca-pub-xxxxxxxxxx"
+             data-ad-client="ca-pub-3650439797347512"
              data-ad-slot="YYYYYYYY"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
@@ -8002,6 +6408,11 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
     
     <!-- AdSense Lazyload & Optimization Script -->
     <script>
+        // Manuel AdSense birimleri: AdSense panelinden gerçek reklam birimi (data-ad-slot) kimliklerini
+        // girdikten sonra true yapın. false iken sadece Otomatik Reklamlar çalışır, boş kutular gizlenir.
+        const ADSENSE_MANUAL_ENABLED = false;
+        if (!ADSENSE_MANUAL_ENABLED) document.documentElement.classList.add('no-manual-ads');
+
         // AdSense yükleme optimizasyonu
         let activeAdCount = 0;
         const MAX_ACTIVE_ADS = 3;
@@ -8115,6 +6526,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         
         // Ad yükleme fonksiyonu
         function loadAd(container) {
+            if (!ADSENSE_MANUAL_ENABLED) return;
             if (activeAdCount >= MAX_ACTIVE_ADS) {
                 adQueue.push(container);
                 return;
@@ -8198,6 +6610,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         
         // Kitap kartları arasına 4. karttan sonra ad ekleme fonksiyonu
         function insertAdAfterCard(container, cardIndex) {
+            if (!ADSENSE_MANUAL_ENABLED) return;
             if (cardIndex === 4) {
                 const adDiv = document.createElement('div');
                 adDiv.className = 'ad-container ad-inline';
@@ -8205,7 +6618,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 adDiv.innerHTML = `
                     <ins class="adsbygoogle"
                          style="display:block"
-                         data-ad-client="ca-pub-xxxxxxxxxx"
+                         data-ad-client="ca-pub-3650439797347512"
                          data-ad-slot="YYYYYYYY"
                          data-ad-format="auto"
                          data-full-width-responsive="true"></ins>
@@ -8243,6 +6656,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         });
         
         function loadExtraAd() {
+            if (!ADSENSE_MANUAL_ENABLED) return;
             const contentArea = document.querySelector("#results-normal") || document.querySelector(".results-container") || document.querySelector(".container");
             if (!contentArea) return;
             
@@ -8252,7 +6666,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 <div class="ad-label">Sponsorlu</div>
                 <ins class="adsbygoogle"
                     style="display:block"
-                    data-ad-client="ca-pub-xxxxxxxxxx"
+                    data-ad-client="ca-pub-3650439797347512"
                     data-ad-slot="33333333"
                     data-ad-format="auto"
                     data-full-width-responsive="true"></ins>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://kitapmatik.vercel.app/</loc>
-    <priority>1.0</priority>
-    <changefreq>daily</changefreq>
-  </url>
+  <url><loc>https://kitapmatik.vercel.app/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/listeler/surukleyici-roman-onerileri.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/listeler/psikolojik-kitap-onerileri.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/listeler/2025-en-iyi-kitaplar.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/kitaplar/simyaci.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/kitaplar/1984-roman.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/kitaplar/hayvan-ciftligi.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/kitaplar/suc-ve-ceza.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/kitaplar/seker-portakali.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/kitaplar/olasiliksiz.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://kitapmatik.vercel.app/blog/kitaplar/empati.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
