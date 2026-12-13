@@ -42,6 +42,19 @@ import com.google.android.gms.ads.nativead.NativeAd;
 import com.google.android.gms.ads.nativead.NativeAdOptions;
 import com.google.android.gms.ads.nativead.NativeAdView;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import android.util.Base64;
+import org.json.JSONObject;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -71,6 +84,7 @@ public class MainActivity extends AppCompatActivity {
                     | WindowInsetsCompat.Type.displayCutout()
                     | WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            v.setBackgroundColor(0xFF0F766E); // durum/gezinme çubuğu alanı: turkuaz
             return WindowInsetsCompat.CONSUMED;
         });
 
@@ -549,6 +563,15 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
                 
+                // Mağaza ve diğer web sayfalarını uygulamadan çıkmadan değil, tarayıcıda / mağaza uygulamasında aç
+                if (url != null && (url.startsWith("https://") || url.startsWith("http://"))) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+                        return true;
+                    } catch (Exception e) {
+                        Log.d("MainActivity", "Harici açılamadı: " + e.getMessage());
+                    }
+                }
                 // Normal URL'ler için WebView'da yükle
                 view.loadUrl(url);
                 return true;
@@ -903,7 +926,94 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    // ---------- Fiyat karşılaştırma: mağaza sayfalarını telefondan çek ----------
+    private final ExecutorService kmFetchPool = Executors.newFixedThreadPool(4);
+    private static final String[] KM_FETCH_HOSTS = {
+            "kitapyurdu.com", "dr.com.tr", "bkmkitap.com", "trendyol.com", "hepsiburada.com", "amazon.com.tr"
+    };
+
+    private static boolean kmAllowedHost(String host) {
+        if (host == null) return false;
+        for (String h : KM_FETCH_HOSTS) {
+            if (host.equals(h) || host.endsWith("." + h)) return true;
+        }
+        return false;
+    }
+
+    private void kmFetch(final String id, final String url) {
+        kmFetchPool.execute(() -> {
+            int status = 0;
+            byte[] body = new byte[0];
+            HttpURLConnection c = null;
+            try {
+                URL u = new URL(url);
+                if (!"https".equals(u.getProtocol()) || !kmAllowedHost(u.getHost())) throw new SecurityException("izin verilmeyen adres");
+                c = (HttpURLConnection) u.openConnection();
+                c.setInstanceFollowRedirects(true);
+                c.setConnectTimeout(8000);
+                c.setReadTimeout(12000);
+                c.setRequestProperty("User-Agent", WebSettings.getDefaultUserAgent(MainActivity.this));
+                c.setRequestProperty("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+                c.setRequestProperty("Accept-Language", "tr-TR,tr;q=0.9,en;q=0.6");
+                status = c.getResponseCode();
+                InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+                if (in != null) {
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    byte[] buf = new byte[16384];
+                    int n, total = 0;
+                    while ((n = in.read(buf)) != -1 && total < 3_000_000) {
+                        out.write(buf, 0, n);
+                        total += n;
+                    }
+                    in.close();
+                    body = out.toByteArray();
+                }
+            } catch (Exception e) {
+                Log.d("KmFetch", "Hata: " + url + " -> " + e.getMessage());
+                status = 0;
+            } finally {
+                if (c != null) c.disconnect();
+            }
+            final String js = "window.kmNativeFetchDone&&window.kmNativeFetchDone(" + JSONObject.quote(id) + "," + status
+                    + ",'" + Base64.encodeToString(body, Base64.NO_WRAP) + "')";
+            runOnUiThread(() -> {
+                if (webView != null) webView.evaluateJavascript(js, null);
+            });
+        });
+    }
+
+    // ---------- ISBN barkod okuma (Google Code Scanner) ----------
+    private void kmScanIsbn() {
+        GmsBarcodeScannerOptions options = new GmsBarcodeScannerOptions.Builder()
+                .setBarcodeFormats(Barcode.FORMAT_EAN_13, Barcode.FORMAT_EAN_8, Barcode.FORMAT_UPC_A)
+                .enableAutoZoom()
+                .build();
+        GmsBarcodeScanner scanner = GmsBarcodeScanning.getClient(this, options);
+        scanner.startScan()
+                .addOnSuccessListener(barcode -> kmSendScan(barcode.getRawValue(), ""))
+                .addOnCanceledListener(() -> kmSendScan("", "cancel"))
+                .addOnFailureListener(e -> kmSendScan("", e.getMessage() == null ? "error" : e.getMessage()));
+    }
+
+    private void kmSendScan(String value, String err) {
+        final String js = "window.kmOnIsbnScanned&&window.kmOnIsbnScanned(" + JSONObject.quote(value == null ? "" : value)
+                + "," + JSONObject.quote(err == null ? "" : err) + ")";
+        runOnUiThread(() -> {
+            if (webView != null) webView.evaluateJavascript(js, null);
+        });
+    }
+
     private class WebAppInterface {
+        @JavascriptInterface
+        public void fetchHtml(String id, String url) {
+            kmFetch(id, url);
+        }
+
+        @JavascriptInterface
+        public void scanIsbn() {
+            runOnUiThread(() -> kmScanIsbn());
+        }
+
         @JavascriptInterface
         public void onSearchTriggered() {
             runOnUiThread(new Runnable() {

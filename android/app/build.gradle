@@ -10,8 +10,8 @@ android {
         applicationId "com.mustafa.KitapMatik"
         minSdk 23
         targetSdk 36
-        versionCode 15
-        versionName "2.2.0"
+        versionCode 16
+        versionName "2.3.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -36,6 +36,9 @@ dependencies {
     
     // Google Mobile Ads SDK
     implementation 'com.google.android.gms:play-services-ads:25.4.0'
+
+    // ISBN barkod okuma (Google Code Scanner: kamera izni gerektirmez)
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
     
     implementation 'androidx.core:core:1.16.0'
 

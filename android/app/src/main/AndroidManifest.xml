@@ -16,7 +16,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.DarkActionBar"
+        android:theme="@style/KitapMatikTheme"
         android:usesCleartextTraffic="false"
         tools:targetApi="31">
         
@@ -24,6 +24,11 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3650439797347512~6693985601"/>
+
+        <!-- Google barkod tarayıcı modülü (ISBN okuma) -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui"/>
 
         <activity
             android:name=".MainActivity"
