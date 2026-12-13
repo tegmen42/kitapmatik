@@ -974,12 +974,42 @@ public class MainActivity extends AppCompatActivity {
             } finally {
                 if (c != null) c.disconnect();
             }
+            byte[] slim = kmSlimHtml(body);
             final String js = "window.kmNativeFetchDone&&window.kmNativeFetchDone(" + JSONObject.quote(id) + "," + status
-                    + ",'" + Base64.encodeToString(body, Base64.NO_WRAP) + "')";
+                    + ",'" + Base64.encodeToString(slim, Base64.NO_WRAP) + "')";
             runOnUiThread(() -> {
                 if (webView != null) webView.evaluateJavascript(js, null);
             });
         });
+    }
+
+    // Büyük mağaza sayfalarını küçült: stil, svg, yorum ve gereksiz script'leri at
+    // (ürün verisi içeren JSON-LD ve "products" script'leri korunur). WebView'e aktarım hızlanır.
+    private static final java.util.regex.Pattern KM_STRIP = java.util.regex.Pattern.compile(
+            "<style[\\s\\S]*?</style>|<svg[\\s\\S]*?</svg>|<!--[\\s\\S]*?-->|<noscript[\\s\\S]*?</noscript>",
+            java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern KM_SCRIPT = java.util.regex.Pattern.compile(
+            "<script\\b[^>]*>[\\s\\S]*?</script>", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    private static byte[] kmSlimHtml(byte[] body) {
+        try {
+            if (body.length < 200_000) return body;
+            String html = new String(body, StandardCharsets.UTF_8);
+            html = KM_STRIP.matcher(html).replaceAll("");
+            java.util.regex.Matcher m = KM_SCRIPT.matcher(html);
+            StringBuilder sb = new StringBuilder(html.length() / 2);
+            int last = 0;
+            while (m.find()) {
+                String tag = m.group();
+                sb.append(html, last, m.start());
+                if (tag.contains("ld+json") || tag.contains("\"products\":[")) sb.append(tag);
+                last = m.end();
+            }
+            sb.append(html.substring(last));
+            return sb.toString().getBytes(StandardCharsets.UTF_8);
+        } catch (Throwable t) {
+            return body;
+        }
     }
 
     // ---------- ISBN barkod okuma (Google Code Scanner) ----------

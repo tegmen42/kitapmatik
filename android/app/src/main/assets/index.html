@@ -1996,6 +1996,41 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
         .km-toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); opacity: 0; transition: all .25s; z-index: 2300; background: #111827; color: #fff;
             padding: 10px 16px; border-radius: 12px; font-size: .88rem; max-width: 90vw; }
         .km-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ---------- 2.4: rozet ve favori pencereleri ---------- */
+        .badges-modal, .favorites-modal.active { align-items: flex-end !important; justify-content: center !important; padding: 0 !important; background: rgba(0, 0, 0, .55) !important; backdrop-filter: blur(3px); }
+        .badges-modal .km-sheet, .favorites-modal-content { width: 100% !important; max-width: 560px !important; max-height: 88vh !important; overflow-y: auto !important; margin: 0 !important;
+            background: var(--km-surface) !important; color: var(--km-text) !important; border-radius: 22px 22px 0 0 !important; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)) !important;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, .25) !important; border: none !important; animation: km-up .25s ease; }
+        @keyframes km-up { from { transform: translateY(40px); opacity: .5; } to { transform: none; opacity: 1; } }
+        .km-sheet-head, .favorites-modal-content .modal-header { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px;
+            margin: 0 0 12px !important; padding: 0 0 10px !important; border-bottom: 1px solid var(--km-border) !important; }
+        .km-sheet-head h2, .favorites-modal-content .modal-header h2 { font-size: 1.2rem !important; margin: 0 !important; color: var(--km-text) !important; display: flex; align-items: center; gap: 8px; }
+        #kmFavCount { background: var(--km-accent); color: #fff; border-radius: 999px; font-size: .75rem; padding: 2px 8px; }
+        #kmFavCount:empty { display: none; }
+        .km-badge-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .km-badge-stats > div { background: var(--km-bg); border-radius: 14px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .km-badge-stats b { font-size: 1rem; color: var(--km-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .km-badge-stats span { font-size: .72rem; color: var(--km-muted); }
+        .km-badge-next { font-size: .88rem; color: var(--km-text); background: var(--km-bg); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; }
+        .km-progress { height: 8px; border-radius: 999px; background: var(--km-border); margin-top: 8px; overflow: hidden; }
+        .km-progress i { display: block; height: 100%; background: var(--km-grad); border-radius: 999px; }
+        .km-badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .km-badge { border-radius: 16px; padding: 12px 6px; text-align: center; border: 1.5px solid var(--km-border); background: var(--km-surface); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .km-badge-ic { font-size: 2rem; line-height: 1.1; }
+        .km-badge-nm { font-size: .8rem; font-weight: 700; color: var(--km-text); }
+        .km-badge small { font-size: .7rem; color: var(--km-muted); }
+        .km-badge.locked { opacity: .55; filter: grayscale(1); }
+        .km-badge.earned { border-color: var(--km-accent); background: linear-gradient(180deg, rgba(20, 184, 166, .10), transparent); }
+        .km-badge.active { box-shadow: 0 0 0 3px rgba(20, 184, 166, .35); }
+        .km-badge button { margin-top: 4px; border: none; border-radius: 999px; padding: 5px 10px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--km-grad); cursor: pointer; }
+        .favorites-modal-content .results-container { margin: 0 !important; }
+        .favorites-modal-content .book-card { box-shadow: none !important; }
+        .km-empty { text-align: center; padding: 30px 10px; color: var(--km-muted); display: flex; flex-direction: column; gap: 6px; align-items: center; }
+        .km-empty div { font-size: 2.4rem; }
+        .km-empty b { color: var(--km-text); font-size: 1rem; }
+        .favorites-modal-content .sponsor-box, .single-book-price-modal .sponsor-box { display: none !important; }
+        #ad-placeholder:empty { display: none !important; }
         .price-modal, .favorites-modal, .badges-modal { z-index: 2100 !important; }
 
 </style>
@@ -2343,8 +2378,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                                                                                                                                     <div id="favoritesModal" class="favorites-modal">
                                                                                                                                         <div class="favorites-modal-content">
                                                                                                                                             <div class="modal-header">
-                                                                                                                                                <h2>⭐ Favorilerim</h2>
-                                                                                                                                                    <button class="close-modal-btn" onclick="closeFavoritesModal()">✕ Kapat</button>
+                                                                                                                                                <h2>⭐ Favorilerim <span id="kmFavCount"></span></h2><button class="km-pm-x" onclick="closeFavoritesModal()" aria-label="Kapat">✕</button>
                                                                                                                                                     </div>
                                                                                                                                                     <div id="favoritesModalContainer" class="results-container"></div>
                                                                                                                                                     </div>
@@ -7160,7 +7194,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             if (!queries.length && isbn) queries.push({ q: isbn, isbn });
             for (const qq of queries) {
                 const url = store.url(qq.q);
-                const res = await kmFetchHtml(url);
+                const res = await kmFetchHtml(url, 9000);
                 if (!res.text) continue;
                 let items = [];
                 try { items = store.parse(res.text, url) || []; } catch (e) { items = []; }
@@ -7233,7 +7267,7 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                         row.classList.toggle('km-best-row', r.price === min && found.length > 1);
                         row.style.order = String(Math.round(r.price * 100));
                     } else {
-                        sub.textContent = 'Fiyat okunamadı — mağazada ara';
+                        sub.textContent = r.timeout ? 'Mağaza yanıt vermedi — mağazada ara' : 'Fiyat okunamadı — mağazada ara';
                         go.innerHTML = 'Mağazaya git ›';
                         row.style.order = '99999999';
                     }
@@ -7251,7 +7285,9 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
             if (cached) { Object.assign(results, cached); paint(); return; }
             await Promise.all(KM_STORES.map(async st => {
                 let r;
-                try { r = await kmFetchStorePrice(st, book); } catch (e) { r = { ok: false }; }
+                try {
+                    r = await Promise.race([kmFetchStorePrice(st, book), new Promise(res => setTimeout(() => res({ ok: false, timeout: true }), 16000))]);
+                } catch (e) { r = { ok: false }; }
                 if (!modal.isConnected) return;
                 results[st.key] = r;
                 paint();
@@ -7397,6 +7433,202 @@ Bu header'lar XSS, clickjacking ve diğer güvenlik açıklarını önlemeye yar
                 return orig.apply(this, arguments);
             };
         })();
+
+    
+        // =====================================================================
+        // KitapMatik 2.4 — güncel test kitapları, rozet/favori pencereleri, blog
+        // =====================================================================
+
+        // ---------- Test kitapları: Kitapyurdu ve BKM'den güncel ürünler ----------
+        function kmParseKyProducts(html, base) {
+            const d = kmDoc(html); const out = [];
+            d.querySelectorAll('.ky-product').forEach(c => {
+                const a = c.querySelector('a.ky-product-title');
+                const p = c.querySelector('.ky-product-sell-price');
+                const img = c.querySelector('a.ky-product-cover img');
+                if (!a) return;
+                out.push({
+                    title: a.textContent.trim(),
+                    publisher: (c.querySelector('.ky-product-publisher') || {}).textContent ? c.querySelector('.ky-product-publisher').textContent.trim() : '',
+                    author: (c.querySelector('.ky-product-author') || {}).textContent ? c.querySelector('.ky-product-author').textContent.trim() : '',
+                    thumbnail: img ? img.getAttribute('src') : '',
+                    price: p ? kmParsePrice(p.textContent) : null,
+                    url: kmAbs(a.getAttribute('href'), base),
+                    store: 'Kitapyurdu'
+                });
+            });
+            return out;
+        }
+        function kmParseBkmProducts(html, base) {
+            const out = [];
+            const blocks = html.match(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi) || [];
+            const visit = n => {
+                if (!n || typeof n !== 'object') return;
+                if (Array.isArray(n)) { n.forEach(visit); return; }
+                const types = [].concat(n['@type'] || []);
+                if (types.includes('ItemList')) (n.itemListElement || []).forEach(e => visit(e.item || e));
+                if (types.includes('Product') || types.includes('Book')) {
+                    const off = [].concat(n.offers || [])[0] || {};
+                    out.push({
+                        title: n.name || '',
+                        publisher: (n.publisher && n.publisher.name) || '',
+                        author: (n.author && (n.author.name || (Array.isArray(n.author) && n.author[0] && n.author[0].name))) || '',
+                        thumbnail: [].concat(n.image || [])[0] || '',
+                        price: kmParseDotPrice(off.price),
+                        url: kmAbs(off.url || n.url || '', base),
+                        isbn: n.isbn || '',
+                        summary: n.description || '',
+                        store: 'BKM Kitap'
+                    });
+                }
+                if (n['@graph']) visit(n['@graph']);
+            };
+            blocks.forEach(b => { try { visit(JSON.parse(b.replace(/^<script[^>]*>|<\/script>$/gi, ''))); } catch (e) {} });
+            return out;
+        }
+        async function kmSearchTestBooks() {
+            if (isSearching) return;
+            const input = document.getElementById('searchInput');
+            const term = input ? input.value.trim() : '';
+            const rn = document.getElementById('results-normal');
+            const rt = document.getElementById('results-trend');
+            const btn = document.getElementById('searchBtn');
+            if (rn) rn.style.display = 'block';
+            if (rt) rt.style.display = 'none';
+            if (!term) {
+                rn.innerHTML = '<div class="no-results" role="status">Ders veya sınav yaz (ör. <b>TYT Matematik</b>, <b>LGS Fen</b>, <b>KPSS Tarih</b>).</div>';
+                return;
+            }
+            isSearching = true;
+            if (btn) { btn.disabled = true; btn.textContent = 'Aranıyor...'; }
+            rn.innerHTML = '<div class="loading" role="status">Güncel test kitapları mağazalardan getiriliyor…</div>';
+            try { addToSearchHistory(term); hideSearchHistory(); } catch (e) {}
+            localStorage.setItem('searchCount', Number(localStorage.getItem('searchCount') || 0) + 1);
+            try { checkForNewBadges(); } catch (e) {}
+            if (window.AndroidBridge && typeof AndroidBridge.onSearchTriggered === 'function') { try { AndroidBridge.onSearchTriggered(); } catch (e) {} }
+            try {
+                const q = /soru|deneme|test|konu|fasik|kitab|kitap|set|anlat/i.test(term) ? term : term + ' soru bankası';
+                const kyUrl = `https://www.kitapyurdu.com/index.php?route=product/search&filter_name=${encodeURIComponent(q)}`;
+                const bkmUrl = `https://www.bkmkitap.com/arama?q=${encodeURIComponent(q)}`;
+                const [ky, bkm] = await Promise.all([kmFetchHtml(kyUrl, 12000), kmFetchHtml(bkmUrl, 12000)]);
+                let items = [];
+                try { items = items.concat(kmParseKyProducts(ky.text || '', kyUrl)); } catch (e) {}
+                try { items = items.concat(kmParseBkmProducts(bkm.text || '', bkmUrl)); } catch (e) {}
+                const toks = kmNorm(term).split(' ').filter(w => w.length > 1);
+                items = items.filter(it => {
+                    const n = ' ' + kmNorm(it.title + ' ' + it.publisher) + ' ';
+                    return toks.filter(w => n.includes(w)).length >= Math.max(1, Math.ceil(toks.length * 0.6));
+                });
+                // Aynı kitap (başlık + yayınevi) iki mağazada varsa birleştir, fiyatları göster
+                const map = new Map();
+                items.forEach(it => {
+                    const key = kmNorm(it.title) + '|' + kmNorm(it.publisher).split(' ')[0];
+                    const cur = map.get(key);
+                    if (!cur) map.set(key, Object.assign({ prices: [] }, it));
+                    const m = map.get(key);
+                    if (it.price) m.prices.push({ store: it.store, price: it.price, url: it.url });
+                    if (!m.thumbnail && it.thumbnail) m.thumbnail = it.thumbnail;
+                    if (!m.isbn && it.isbn) m.isbn = it.isbn;
+                    if (!m.author && it.author) m.author = it.author;
+                    if ((!m.summary || m.summary.length < 20) && it.summary) m.summary = it.summary;
+                });
+                const books = [...map.values()].slice(0, 30).map(m => {
+                    const priceTxt = m.prices.sort((a, b) => a.price - b.price).map(p => `${p.store}: ${kmFormatTL(p.price)}`).join(' • ');
+                    const desc = m.summary ? truncateSummary(String(m.summary).replace(/<[^>]+>/g, ' '), 220) : '';
+                    return {
+                        title: m.title,
+                        author: m.author || m.publisher || 'Yazar bilgisi yok',
+                        publisher: m.publisher,
+                        year: 'Güncel baskı',
+                        summary: [priceTxt, desc].filter(Boolean).join(' — ') || 'Güncel test kitabı.',
+                        thumbnail: m.thumbnail || null,
+                        fallbackUrls: [],
+                        isbn: m.isbn || null,
+                        isTestBook: true,
+                        categories: ['Test Kitabı']
+                    };
+                });
+                if (!books.length) {
+                    currentBooks = [];
+                    rn.innerHTML = `<div class="no-results" role="status">"${escapeHtml(term)}" için güncel test kitabı bulunamadı.<br><small>Farklı yazmayı dene: ör. "TYT Matematik", "AYT Fizik", "LGS Türkçe".</small></div>`;
+                    return;
+                }
+                currentBooks = books;
+                await displayResults(books);
+            } catch (e) {
+                rn.innerHTML = '<div class="no-results" role="status">Test kitapları getirilemedi. İnternet bağlantını kontrol edip tekrar dene.</div>';
+            } finally {
+                isSearching = false;
+                if (btn) { btn.disabled = false; btn.textContent = 'Ara'; }
+            }
+        }
+        (function () {
+            const sb = searchBooks;
+            searchBooks = function () {
+                if (currentFilter === 'test') return kmSearchTestBooks();
+                return sb.apply(this, arguments);
+            };
+        })();
+
+        // ---------- Rozetler penceresi ----------
+        function openBadges() {
+            const modal = document.getElementById('badgesModal');
+            const box = modal.querySelector('.modal-content');
+            const count = Number(localStorage.getItem('searchCount') || 0);
+            const owned = JSON.parse(localStorage.getItem('ownedBadges') || '[]');
+            const next = badges.find(b => count < b.level);
+            const prevLevel = next ? (badges.filter(b => b.level < next.level).pop() || { level: 0 }).level : 0;
+            const pct = next ? Math.round(((count - prevLevel) / (next.level - prevLevel)) * 100) : 100;
+            const active = localStorage.getItem('activeTitle') || '';
+            let hasUnclaimed = false;
+            box.className = 'modal-content km-sheet';
+            box.innerHTML = `
+                <div class="km-sheet-head"><h2>🏅 Rozetlerim</h2><button class="km-pm-x" onclick="closeBadges()" aria-label="Kapat">✕</button></div>
+                <div class="km-badge-stats">
+                    <div><b>${count}</b><span>arama</span></div>
+                    <div><b>${owned.length}/${badges.length}</b><span>rozet</span></div>
+                    <div><b>${escapeHtml(active ? active.split(' ').slice(1).join(' ') : '—')}</b><span>ünvan</span></div>
+                </div>
+                <div class="km-badge-next">${next ? `Sıradaki: <b>${next.icon} ${escapeHtml(next.name)}</b> — ${next.level - count} arama kaldı` : 'Tüm rozetleri kazandın! 🎉'}
+                    <div class="km-progress"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div></div>
+                <div class="km-badge-grid">
+                    ${badges.map(b => {
+                        const earned = count >= b.level, own = owned.includes(b.level);
+                        if (earned && !own) hasUnclaimed = true;
+                        const isActive = active === `${b.icon} ${b.name}`;
+                        return `<div class="km-badge ${earned ? 'earned' : 'locked'} ${isActive ? 'active' : ''}">
+                            <div class="km-badge-ic">${earned ? b.icon : '🔒'}</div>
+                            <div class="km-badge-nm">${escapeHtml(b.name)}</div>
+                            <small>${earned ? (isActive ? 'Kullanılıyor' : (own ? 'Kazanıldı' : 'Yeni!')) : b.level + ' arama'}</small>
+                            ${earned && !isActive ? `<button onclick="claimBadge(${b.level}, '${b.name.replace(/'/g, "\\'")}', '${b.icon}')">${own ? 'Ünvan yap' : 'Rozeti al'}</button>` : ''}
+                        </div>`;
+                    }).join('')}
+                </div>`;
+            modal.style.display = 'flex';
+            const n = document.getElementById('badgeNotif');
+            if (n) n.classList.toggle('active', hasUnclaimed);
+        }
+
+        // ---------- Favoriler penceresi ----------
+        (function () {
+            const df = displayFavoritesInModal;
+            displayFavoritesInModal = async function () {
+                await df.apply(this, arguments);
+                const c = document.getElementById('kmFavCount');
+                if (c) c.textContent = getFavorites().length || '';
+                const box = document.getElementById('favoritesModalContainer');
+                if (box && !getFavorites().length) {
+                    box.innerHTML = '<div class="km-empty"><div>⭐</div><b>Henüz favorin yok</b><span>Kitap kartlarındaki ☆ işaretine dokunarak favorilerine ekleyebilirsin.</span></div>';
+                }
+            };
+        })();
+
+        // ---------- Uygulamada blog yok ----------
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.AndroidBridge) {
+                document.querySelectorAll('.km-bottom-nav [data-nav="blog"], a[href^="blog/"], a[href^="./blog/"]').forEach(el => el.remove());
+            }
+        });
 
     </script>
     <script src="./scripts/badges.js?v=2.0.0"></script>
